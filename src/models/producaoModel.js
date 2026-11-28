@@ -59,6 +59,34 @@ async function listarProducoesPorLote(loteId) {
   return database.executar(sql);
 }
 
+async function listarProducoesPorUnidade(unidadeId) {
+  var sql = `
+        SELECT
+            p.fk_lote,
+            p.fk_sensor,
+            l.codigo AS lote,
+            p.fk_tanque,
+            t.nome AS tanque,
+            c.nome AS cerveja,
+            t.fk_unidade,
+            p.dt_entrada,
+            p.dt_saida
+        FROM producao AS p
+        JOIN lote AS l
+            ON l.id = p.fk_lote
+        JOIN tanque AS t
+            ON t.id = p.fk_tanque
+        JOIN sensor s
+            ON s.id = p.fk_sensor
+        JOIN cerveja AS c
+            ON c.id = l.fk_cerveja
+        WHERE t.fk_unidade = ${unidadeId}
+        ORDER BY p.dt_entrada DESC;
+    `;
+
+  return database.executar(sql);
+}
+
 async function buscarProducao(loteId, tanqueId) {
   var sql = `
         SELECT fk_lote, fk_tanque, dt_entrada, dt_saida
@@ -110,6 +138,7 @@ module.exports = {
   criarProducao,
   listarProducoes,
   listarProducoesPorLote,
+  listarProducoesPorUnidade,
   buscarProducao,
   buscarTanque,
   buscarLote,

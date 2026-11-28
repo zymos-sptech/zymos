@@ -80,6 +80,28 @@ async function listarProducoesPorLote(req, res) {
     });
 }
 
+async function listarProducoesPorUnidade(req, res) {
+  const idUnidade = req.params.idUnidade;
+
+  if (idUnidade == undefined) {
+    return res.status(400).send("ID da unidade inválido.");
+  }
+
+  await producaoModel
+    .listarProducoesPorUnidade(idUnidade)
+    .then(function (response) {
+      res.status(200).json(response);
+    })
+    .catch(function (erro) {
+      console.log(erro);
+      res
+        .status(500)
+        .send(
+          "Erro ao listar produções da unidade. Tente novamente mais tarde.",
+        );
+    });
+}
+
 async function finalizarProducao(req, res) {
   const loteId = req.params.loteId;
   const tanqueId = req.params.tanqueId;
@@ -137,6 +159,7 @@ module.exports = {
   criarProducao,
   listarProducoes,
   listarProducoesPorLote,
+  listarProducoesPorUnidade,
   finalizarProducao,
   deletarProducao,
 };
