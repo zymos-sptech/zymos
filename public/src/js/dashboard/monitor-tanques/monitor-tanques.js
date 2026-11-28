@@ -1,15 +1,13 @@
-import {
-  DATA_REFERENCIA,
-  unidadesData,
-  tanquesData,
-  cervejasData,
-  lotesData,
-  producoesData,
-  leiturasSensoresData,
-  alertasData,
-} from "../../MOCK_DATA/mock_data.js";
-
 import { carregarMonitorTanques } from "../../services/monitor-tanques/fetch.js";
+
+let DATA_REFERENCIA = new Date();
+let unidadesData = [];
+let tanquesData = [];
+let cervejasData = [];
+let lotesData = [];
+let producoesData = [];
+let leiturasSensoresData = [];
+let alertasData = [];
 
 // Busca uma leitura pelo ID.
 function buscarLeitura(idLeitura) {
@@ -1005,14 +1003,32 @@ function atualizarTabelaTanques() {
 // ATUALIZAÇÃO DO MONITOR
 // ============================================================
 
-function atualizarMonitor() {
-  atualizarKPIs();
-  atualizarTabelaTanques();
-  atualizarDesviosPorTanque();
+async function atualizarMonitor(idUnidade) {
+  try {
+    const data = await carregarMonitorTanques(idUnidade);
+
+    DATA_REFERENCIA = new Date();
+    unidadesData = data.unidade;
+    tanquesData = data.tanques;
+    cervejasData = data.cervejas;
+    lotesData = data.lotes;
+    producoesData = data.producao;
+    leiturasSensoresData = data.leituraSensor;
+    alertasData = data.alertas;
+
+    atualizarKPIs();
+    atualizarTabelaTanques();
+    atualizarDesviosPorTanque();
+    carregarMonitorTanques();
+  } catch (error) {
+    console.error("Erro ao carregar monitor de tanques.");
+  }
 }
 
 // Atualiza KPIs, tabela e gráficos ao trocar a unidade.
-document.getElementById("select-unidade").onchange = atualizarMonitor;
+document.getElementById("select-unidade").onchange = function (event) {
+  atualizarMonitor(event.target.value);
+};
 
 // Carregamento inicial.
 atualizarMonitor();
