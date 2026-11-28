@@ -1,0 +1,84 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: helpDesk
+meta:
+  id: wrk_2c1e028594be44e5a6f33eb2917c95ee
+  created: 1795895353389
+  modified: 1795895353389
+  description: ""
+collection:
+  - url: "{{ _.LOCAL_URL }}/helpdesk"
+    name: createHelpDesk
+    meta:
+      id: req_218180b8b0624f399ed25271964a9f7a
+      created: 1795895395497
+      modified: 1795895510626
+      isPrivate: false
+      description: ""
+      sortKey: -1795895395497
+    method: POST
+    body:
+      mimeType: application/json
+      text: >-
+        {
+        	"summary": "Chamado aberto",
+        	"description": "Meu mouse parou de funcionar preciso de ajuda. Mesa 05",
+        	"email": "pedro@teste.com"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.LOCAL_URL }}/contato"
+    name: createLead
+    meta:
+      id: req_f05e14c291aa467185ae716371e7633a
+      created: 1795895727387
+      modified: 1795895913667
+      isPrivate: false
+      description: ""
+      sortKey: -1795895727387
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"nomeLead": "Pedro Contato",
+        	"emailLead": "pedro@gamil.com",
+        	"empresa": "Empresa Fantasma",
+        	"qtdTanques": "10",
+        	"mensagem": "Oi colega"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_81c695988c2e8bb9ff5b40b48615e275ef0c5988
+    created: 1795895353394
+    modified: 1795895353394
+environments:
+  name: Base Environment
+  meta:
+    id: env_81c695988c2e8bb9ff5b40b48615e275ef0c5988
+    created: 1795895353393
+    modified: 1795895382277
+    isPrivate: false
+  data:
+    LOCAL_URL: http://localhost:3333

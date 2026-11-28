@@ -30,6 +30,7 @@ var tanqueRouter = require("./src/routes/tanqueRoute");
 var unidadeRouter = require("./src/routes/unidadeRoute");
 var cervejaRouter = require("./src/routes/cervejaRoute");
 var alertaRouter = require("./src/routes/alertaRoute");
+var helpDeskRouter = require("./src/routes/helpdeskRouter");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -52,6 +53,7 @@ app.use("/tanques", tanqueRouter);
 app.use("/tipos-cerveja", tipoCervejaRouter);
 app.use("/unidades", unidadeRouter);
 app.use("/usuarios", usuarioRouter);
+app.use("/helpdesk", helpDeskRouter);
 
 app.listen(PORTA_APP, function () {
   console.log(`
