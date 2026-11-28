@@ -76,8 +76,31 @@ async function historico(req, res) {
     });
 }
 
+function listarPorUnidade(req, res) {
+  var idUnidade = req.params.idUnidade;
+
+  if (idUnidade == undefined || naoENumero(idUnidade)) {
+    return res.status(400).send("O id da unidade é inválido!");
+  }
+
+  leituraSensorModel
+    .listarPorUnidade(idUnidade)
+    .then(function (resultado) {
+      res.status(200).json(resultado);
+    })
+    .catch(function (erro) {
+      console.log(erro);
+      console.log(
+        "Houve um erro ao buscar as leituras da unidade: ",
+        erro.sqlMessage,
+      );
+      res.status(500).json(erro.sqlMessage);
+    });
+}
+
 module.exports = {
   listar,
   listarPorLote,
+  listarPorUnidade,
   historico,
 };

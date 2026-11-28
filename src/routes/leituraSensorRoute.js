@@ -11,6 +11,10 @@ router.get("/lote/:idLote", function (req, res) {
   leituraSensorController.listarPorLote(req, res);
 });
 
+router.get("/unidade/:idUnidade", function (req, res) {
+  leituraSensorController.listarPorUnidade(req, res);
+});
+
 router.get("/lote/:idLote/historico", function (req, res) {
   leituraSensorController.historico(req, res);
 });
