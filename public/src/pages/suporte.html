@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/x-con"
+      href="../../assets/branding/favicon.png"
+    />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/components/sidebar.css" />
+    <link rel="stylesheet" href="../css/pages/suporte/suporte.css" />
+    <link rel="stylesheet" href="../css/modais.css" />
+
+    <script
+      src="https://kit.fontawesome.com/79924d81b1.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="../js/sidebar/sidebar.js" defer></script>
+    <title>Zymos - Suporte</title>
+  </head>
+  <body class="pagina-fixa">
+    <div id="sidebar"></div>
+    <aside class="modal modal-formulario">
+      <div class="modal-cabecalho">
+        <div class="modal-cabecalho-info">
+          <h1 class="modal-titulo">Teve um problema?</h1>
+          <p class="modal-subtitulo">Entre em contato conosco.</p>
+        </div>
+        <button type="button" class="modal-fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-corpo">
+        <div class="suporte-campo-grupo">
+          <label class="suporte-campo-rotulo" for="iptEmail">Seu email *</label>
+          <input
+            class="suporte-campo-input"
+            type="email"
+            id="iptEmail"
+            name="iptEmail"
+            placeholder="Ex: zymos@suporte.com"
+            required
+          />
+          <p class="suporte-erro" id="erroEmail"></p>
+        </div>
+
+        <div class="suporte-campo-grupo">
+          <label class="suporte-campo-rotulo" for="iptTitulo">Título *</label>
+          <input
+            class="suporte-campo-input"
+            type="text"
+            id="iptTitulo"
+            name="iptTitulo"
+            placeholder="Ex: Os dados da Dashboard não carregam."
+            required
+          />
+          <p class="suporte-erro" id="erroTitulo"></p>
+        </div>
+
+        <div class="suporte-campo-grupo">
+          <label class="suporte-campo-rotulo" for="iptDescricao"
+            >Descrição *</label
+          >
+          <textarea
+            class="suporte-campo-texto-area"
+            id="iptDescricao"
+            name="iptDescricao"
+            rows="4"
+            placeholder="Descreva o problema que você está enfrentando..."
+            required
+          ></textarea>
+          <p class="suporte-erro" id="erroDescricao"></p>
+        </div>
+        <button class="suporte-botao-enviar">Enviar chamado</button>
+      </div>
+    </aside>
+  </body>
+</html>

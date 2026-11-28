@@ -1,40 +1,55 @@
 const ROUTES = {
-  panorama: '/src/pages/dashboard/panorama.html',
-  macro: '/src/pages/dashboard/monitor-tanques.html',
-  micro: '/src/pages/dashboard/dashboard-lote.html',
-  unidades: '/src/pages/dashboard/unidades.html',
-  tanques: '/src/pages/dashboard/tanques.html',
-  lotes: '/src/pages/dashboard/lotes.html',
-  cervejas: '/src/pages/dashboard/cervejas.html',
-  usuarios: '/src/pages/dashboard/usuarios.html',
-  login: '/src/pages/login.html'
+  panorama: "/src/pages/dashboard/panorama.html",
+  macro: "/src/pages/dashboard/monitor-tanques.html",
+  micro: "/src/pages/dashboard/dashboard-lote.html",
+  unidades: "/src/pages/dashboard/unidades.html",
+  tanques: "/src/pages/dashboard/tanques.html",
+  lotes: "/src/pages/dashboard/lotes.html",
+  cervejas: "/src/pages/dashboard/cervejas.html",
+  usuarios: "/src/pages/dashboard/usuarios.html",
+  login: "/src/pages/login.html",
+  suporte: "/src/pages/suporte.html",
 };
 
 const NAV_SECTIONS = [
   {
-    title: 'MONITORAÇÃO & OPERAÇÃO',
+    title: "MONITORAÇÃO & OPERAÇÃO",
     items: [
-      { key: 'panorama', label: 'Panorama', icon: 'fa-regular fa-house' },
-      { key: 'macro', label: 'Monitor de Tanques', icon: 'fa-solid fa-chart-column' },
-      { key: 'micro', label: 'Dashboard do Lote', icon: 'fa-solid fa-chart-line' },
+      { key: "panorama", label: "Panorama", icon: "fa-regular fa-house" },
+      {
+        key: "macro",
+        label: "Monitor de Tanques",
+        icon: "fa-solid fa-chart-column",
+      },
+      {
+        key: "micro",
+        label: "Dashboard do Lote",
+        icon: "fa-solid fa-chart-line",
+      },
     ],
+    button: [],
   },
   {
-    title: 'CADASTROS & CONFIGURAÇÕES',
+    title: "CADASTROS & CONFIGURAÇÕES",
     items: [
-      { key: 'unidades', label: 'Unidades', icon: 'fa-regular fa-building' },
-      { key: 'tanques', label: 'Tanques', icon: 'fa-solid fa-jar' },
-      { key: 'cervejas', label: 'Cervejas', icon: 'fa-solid fa-beer-mug-empty' },
-      { key: 'lotes', label: 'Lotes', icon: 'fa-solid fa-flask' },
-      { key: 'usuarios', label: 'Usuários', icon: 'fa-regular fa-user' },
+      { key: "unidades", label: "Unidades", icon: "fa-regular fa-building" },
+      { key: "tanques", label: "Tanques", icon: "fa-solid fa-jar" },
+      {
+        key: "cervejas",
+        label: "Cervejas",
+        icon: "fa-solid fa-beer-mug-empty",
+      },
+      { key: "lotes", label: "Lotes", icon: "fa-solid fa-flask" },
+      { key: "usuarios", label: "Usuários", icon: "fa-regular fa-user" },
     ],
+    button: [{ key: "suporte", label: "Suporte", icon: "fa-solid fa-headset" }],
   },
 ];
 
 function definirIniciais(nomeCompleto) {
-  if (!nomeCompleto) return '?';
-  const parte = nomeCompleto.trim().split(' ');
-  if (parte.length === 0) return '?';
+  if (!nomeCompleto) return "?";
+  const parte = nomeCompleto.trim().split(" ");
+  if (parte.length === 0) return "?";
   if (parte.length === 1) return parte[0][0].toUpperCase();
   const primeira = parte[0][0];
   const ultima = parte[parte.length - 1][0];
@@ -42,8 +57,8 @@ function definirIniciais(nomeCompleto) {
 }
 
 function buscarUsuario() {
-  const nome = sessionStorage.getItem('NOME') || 'Usuário';
-  const cargo = sessionStorage.getItem('CARGO') || '';
+  const nome = sessionStorage.getItem("NOME") || "Usuário";
+  const cargo = sessionStorage.getItem("CARGO") || "";
 
   return { nome, cargo, initials: definirIniciais(nome) };
 }
@@ -56,20 +71,37 @@ function isActive(key) {
 }
 
 function montarSidebarAberta(user) {
-  const sections = NAV_SECTIONS.map((section) => `
+  const sections = NAV_SECTIONS.map(
+    (section) => `
     <hr class="sidebar-divider" />
     <p class="sidebar-title">${section.title}</p>
     <ul class="sidebar-list">
-      ${section.items.map((item) => `
-        <li class="sidebar-link ${isActive(item.key) ? 'sidebar-link-active' : ''}">
+      ${section.items
+        .map(
+          (item) => `
+        <li class="sidebar-link ${isActive(item.key) ? "sidebar-link-active" : ""}">
           <a href="${ROUTES[item.key]}">
             <i class="${item.icon}"></i>
             <span>${item.label}</span>
           </a>
         </li>
-      `).join('')}
+      `,
+        )
+        .join("")}
+        ${
+          section.button
+            ?.map(
+              (item) =>
+                `<button type="button" class="sidebar-link" id="${item.key}">
+                  <i class="${item.icon}"></i>
+                  <span>${item.label}</span>
+                </button>`,
+            )
+            .join("") ?? ""
+        }
     </ul>
-  `).join('');
+  `,
+  ).join("");
 
   return `
     <aside id="sidebar-open" class="sidebar-container">
@@ -104,13 +136,18 @@ function montarSidebarAberta(user) {
 }
 
 function montarSidebarFechada(user) {
-  const renderItems = (items) => items.map((item) => `
-    <li class="sidebar-link ${isActive(item.key) ? 'sidebar-link-active' : ''}">
+  const renderItems = (items) =>
+    items
+      .map(
+        (item) => `
+    <li class="sidebar-link ${isActive(item.key) ? "sidebar-link-active" : ""}">
       <a href="${ROUTES[item.key]}" title="${item.label}">
         <i class="${item.icon}"></i>
       </a>
     </li>
-  `).join('');
+  `,
+      )
+      .join("");
 
   return `
     <aside id="sidebar-close" class="sidebar-container-close" style="display:none">
@@ -145,17 +182,17 @@ function montarSidebarFechada(user) {
 }
 
 function abrirSidebar() {
-  const open = document.getElementById('sidebar-open');
-  const close = document.getElementById('sidebar-close');
-  if (open) open.style.display = 'flex';
-  if (close) close.style.display = 'none';
+  const open = document.getElementById("sidebar-open");
+  const close = document.getElementById("sidebar-close");
+  if (open) open.style.display = "flex";
+  if (close) close.style.display = "none";
 }
 
 function fecharSidebar() {
-  const open = document.getElementById('sidebar-open');
-  const close = document.getElementById('sidebar-close');
-  if (open) open.style.display = 'none';
-  if (close) close.style.display = 'flex';
+  const open = document.getElementById("sidebar-open");
+  const close = document.getElementById("sidebar-close");
+  if (open) open.style.display = "none";
+  if (close) close.style.display = "flex";
 }
 
 function logout() {
@@ -163,7 +200,7 @@ function logout() {
   // sessionStorage.removeItem('CARGO');
   // sessionStorage.removeItem('EMAIL');
   // sessionStorage.removeItem('PASSWORD');
-  sessionStorage.clear()
+  sessionStorage.clear();
   window.location.href = ROUTES.login;
 }
 
@@ -172,26 +209,32 @@ window.fecharSidebar = fecharSidebar;
 window.logout = logout;
 
 function atribuirEventos(container) {
-  container.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-action]');
+  container.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-action]");
     if (!trigger) return;
 
     switch (trigger.dataset.action) {
-      case 'open': abrirSidebar(); break;
-      case 'close': fecharSidebar(); break;
-      case 'logout': logout(); break;
+      case "open":
+        abrirSidebar();
+        break;
+      case "close":
+        fecharSidebar();
+        break;
+      case "logout":
+        logout();
+        break;
     }
   });
 }
 
 function init() {
-  const mount = document.getElementById('sidebar');
-  if (document.getElementById('sidebar-open')) return;
-  
+  const mount = document.getElementById("sidebar");
+  if (document.getElementById("sidebar-open")) return;
+
   const user = buscarUsuario();
   const html = montarSidebarAberta(user) + montarSidebarFechada(user);
-  
-  const wrapper = document.createElement('div');
+
+  const wrapper = document.createElement("div");
   wrapper.innerHTML = html;
 
   if (mount) {
@@ -203,8 +246,8 @@ function init() {
   }
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
 } else {
   init();
 }
