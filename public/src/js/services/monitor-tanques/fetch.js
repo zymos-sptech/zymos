@@ -22,24 +22,43 @@ export async function getLotesUnidades() {
   return request(`/lotes/unidade/${unidadeId}`);
 }
 
+export async function getProducaoUnidade() {
+  return request(`/producao/unidade/${unidadeId}`);
+}
+
+export async function getLeituraSensorUnidade() {
+  return request(`/leiturasSensor/unidade/${unidadeId}`);
+}
+
 export async function alertasUnidade() {
   return request(`/alertas/unidade/${unidadeId}`);
 }
 
 export async function carregarMonitorTanques() {
   try {
-    const [unidade, tanquesUnidade, cerveja, lotesUnidade, alertasUnidade] =
-      await Promise.all([
-        getUnidade(),
-        getTanquesUnidade(),
-        getCervejas(),
-        getLotesUnidades(),
-        alertasUnidade(),
-      ]);
+    const [
+      unidade,
+      tanquesUnidade,
+      cerveja,
+      producaoUnidade,
+      leituraSensorUnidade,
+      lotesUnidade,
+      alertasUnidade,
+    ] = await Promise.all([
+      getUnidade(),
+      getTanquesUnidade(),
+      getCervejas(),
+      getProducaoUnidade(),
+      getLeituraSensorUnidade(),
+      getLotesUnidades(),
+      alertasUnidade(),
+    ]);
     return {
       unidade: unidade,
       tanques: tanquesUnidade,
       cervejas: cerveja,
+      producao: producaoUnidade,
+      leituraSensor: leituraSensorUnidade,
       lotes: lotesUnidade,
       alertas: alertasUnidade,
     };
