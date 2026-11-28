@@ -9,7 +9,7 @@ import {
   alertasData,
 } from "../../MOCK_DATA/mock_data.js";
 
-import { getUnidades } from "../../services/monitor-tanques/fetch.js";
+import { carregarMonitorTanques } from "../../services/monitor-tanques/fetch.js";
 
 // Busca uma leitura pelo ID.
 function buscarLeitura(idLeitura) {
