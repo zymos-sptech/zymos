@@ -28,19 +28,21 @@ async function criarContato(req, res) {
       .send("O nome da empresa precisa ter entre 2 e 100 caracteres.");
   }
 
-  const projectJira = process.env.JIRA_PROJECT_KEY;
-  const dominio = process.env.JIRA_DOMAIN;
+  const projectKeyJira = process.env.JIRA_PROJECT_KEY;
+  const dominio = process.env.JIRA_HOST;
   const emailJira = process.env.JIRA_EMAIL;
-  const tokenJira = process.env.JIRA_TOKEN_LEAD;
+  const tokenJira = process.env.JIRA_API_TOKEN;
+  const issuetypeId = process.env.JIRA_DEFAULT_ISSUE_TYPE_ID_LEAD;
 
-// https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-events-get
+  // https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-events-get
 
   const bodyData = {
     fields: {
       project: {
-        key: projectJira,
+        key: projectKeyJira,
       },
       issuetype: {
+        id: issuetypeId,
         name: "Tarefa",
       },
       summary: `Novo Lead: ${nomeLead} - ${empresa}`,
@@ -63,7 +65,7 @@ async function criarContato(req, res) {
     },
   };
 
- await fetch(`https://${dominio}/rest/api/3/issue`, {
+  await fetch(`https://${dominio}/rest/api/3/issue`, {
     method: "POST",
     headers: {
       Authorization: `Basic ${Buffer.from(`${emailJira}:${tokenJira}`).toString(
