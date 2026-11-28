@@ -13,15 +13,32 @@ export async function getTanquesUnidade() {
   return request(`/tanques/${unidadeId}`);
 }
 
+export async function getCervejas() {
+  const empresaId = sessionStorage.getItem("ID_EMPRESA");
+  return request(`/cervejas/${empresaId}`);
+}
+
+export async function getLotesUnidades() {
+  return request(`/lotes/unidade/${unidadeId}`);
+}
+
+export async function alertasUnidade() {
+  return request(`/alertas/unidade/${unidadeId}`);
+}
+
 export async function carregarMonitorTanques() {
   try {
-    const [unidade, tanquesUnidade] = await Promise.all([
+    const [unidade, tanquesUnidade, cerveja, lotesUnidade] = await Promise.all([
       getUnidade(),
       getTanquesUnidade(),
+      getCervejas(),
+      getLotesUnidades(),
     ]);
     return {
       unidade: unidade,
       tanques: tanquesUnidade,
+      cervejas: cerveja,
+      lotes: lotesUnidade,
     };
   } catch (error) {
     console.log(error);
