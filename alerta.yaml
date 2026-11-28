@@ -1,0 +1,83 @@
+type: spec.insomnia.rest/5.0
+schema_version: "5.1"
+name: alerta
+meta:
+  id: wrk_555560c009624aa7b703a2555f401dac
+  created: 1795794772318
+  modified: 1795868306318
+  description: ""
+collection:
+  - url: "{{ _.URL_LOCAL }}/alertas/empresa/1"
+    name: listarAlertasEmpresa
+    meta:
+      id: req_f60023fb660f4cf4b6f75765ff59808c
+      created: 1795798424516
+      modified: 1795798562595
+      isPrivate: false
+      description: ""
+      sortKey: -1795798424516
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.URL_LOCAL }}/alertas/unidade/1"
+    name: listarAlertasUnidade
+    meta:
+      id: req_5ff56306b20a4ce78244d17f95d07003
+      created: 1795798560719
+      modified: 1795798640608
+      isPrivate: false
+      description: ""
+      sortKey: -1795798560719
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.URL_LOCAL }}/alertas/lote/100"
+    name: listarAlertasLote
+    meta:
+      id: req_eab9b7754d6e43a3b8fb94bea6910830
+      created: 1795798657891
+      modified: 1795798712104
+      isPrivate: false
+      description: ""
+      sortKey: -1795798657891
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_a77a0b06e20a0661bad81c6adc8f0ab404567a3f
+    created: 1795794772323
+    modified: 1795794772323
+environments:
+  name: Base Environment
+  meta:
+    id: env_a77a0b06e20a0661bad81c6adc8f0ab404567a3f
+    created: 1795794772322
+    modified: 1795798484292
+    isPrivate: false
+  data:
+    URL_LOCAL: http://localhost:3333
+spec:
+  meta:
+    id: spc_b580413141ae4e10bb07e43b47e95f5a
+    created: 1795794786619
+    modified: 1795868282644

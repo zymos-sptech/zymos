@@ -108,6 +108,36 @@ function listarPorLote(idLote, limite_linhas) {
   return database.executar(instrucaoSql);
 }
 
+function listarPorUnidade(idUnidade) {
+  var instrucaoSql = `
+        SELECT
+            ls.id,
+            ls.fk_lote,
+            ls.fk_tanque,
+            l.codigo AS lote,
+            c.nome AS cerveja,
+            t.nome AS tanque,
+            t.fk_unidade,
+            CAST(ls.temperatura AS DOUBLE) AS temperatura,
+            CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
+            CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
+            ls.dt_medicao
+        FROM leitura_sensor ls
+            INNER JOIN producao p
+                ON p.fk_lote = ls.fk_lote AND p.fk_tanque = ls.fk_tanque
+            INNER JOIN lote l
+                ON l.id = ls.fk_lote
+            INNER JOIN cerveja c
+                ON c.id = l.fk_cerveja
+            INNER JOIN tanque t
+                ON t.id = ls.fk_tanque
+        WHERE t.fk_unidade = ${idUnidade}
+        ORDER BY ls.dt_medicao DESC;
+    `;
+  console.log("Executando a instrução SQL: \n" + instrucaoSql);
+  return database.executar(instrucaoSql);
+}
+
 function historico(loteId) {
   var sql = `
     SELECT 
@@ -165,5 +195,6 @@ module.exports = {
   buscarLoteAtivo,
   listar,
   listarPorLote,
+  listarPorUnidade,
   historico,
 };

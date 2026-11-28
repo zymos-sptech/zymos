@@ -15,6 +15,10 @@ route.get("/lote/:loteId", function (req, res) {
   producaoController.listarProducoesPorLote(req, res);
 });
 
+route.get("/unidade/:idUnidade", function (req, res) {
+  producaoController.listarProducoesPorUnidade(req, res);
+});
+
 route.patch("/:loteId/:tanqueId/saida", function (req, res) {
   producaoController.finalizarProducao(req, res);
 });
