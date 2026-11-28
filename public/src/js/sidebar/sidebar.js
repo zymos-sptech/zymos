@@ -92,7 +92,7 @@ function montarSidebarAberta(user) {
           section.button
             ?.map(
               (item) =>
-                `<button type="button" class="sidebar-link" id="${item.key}">
+                `<button onclick="openModalSuporte()" type="button" class="sidebar-link" id="${item.key}">
                   <i class="${item.icon}"></i>
                   <span>${item.label}</span>
                 </button>`,
@@ -169,6 +169,9 @@ function montarSidebarFechada(user) {
           <span class="sidebar-line"></span>
           ${renderItems(NAV_SECTIONS[1].items)}
         </ul>
+        <button onclick="openModalSuporte()" type="button" class="sidebar-link" id="${NAV_SECTIONS[1].button[0]?.key}">
+            <i class="${NAV_SECTIONS[1].button[0]?.icon}"></i>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
