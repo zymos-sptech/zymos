@@ -28,17 +28,20 @@ export async function alertasUnidade() {
 
 export async function carregarMonitorTanques() {
   try {
-    const [unidade, tanquesUnidade, cerveja, lotesUnidade] = await Promise.all([
-      getUnidade(),
-      getTanquesUnidade(),
-      getCervejas(),
-      getLotesUnidades(),
-    ]);
+    const [unidade, tanquesUnidade, cerveja, lotesUnidade, alertasUnidade] =
+      await Promise.all([
+        getUnidade(),
+        getTanquesUnidade(),
+        getCervejas(),
+        getLotesUnidades(),
+        alertasUnidade(),
+      ]);
     return {
       unidade: unidade,
       tanques: tanquesUnidade,
       cervejas: cerveja,
       lotes: lotesUnidade,
+      alertas: alertasUnidade,
     };
   } catch (error) {
     console.log(error);
