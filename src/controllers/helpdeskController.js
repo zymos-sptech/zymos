@@ -109,7 +109,7 @@ async function createTicket(req, res) {
         id: data.id,
         key: data.key,
         reporterEmail: cleanEmail,
-        url: `${JIRA_HOST}/browse/${data.key}`,
+        url: `${dominio}/browse/${data.key}`,
       },
     });
   } catch (error) {

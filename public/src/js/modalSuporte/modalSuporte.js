@@ -1,3 +1,5 @@
+import { createChamado } from "../services/helpDesk/fetch.js";
+
 const modalSuporte = document.getElementById("modal-suporte");
 
 const modal = `
@@ -52,14 +54,18 @@ const modal = `
           ></textarea>
           <p class="suporte-erro" id="erroDescricao"></p>
         </div>
-        <button class="suporte-botao-enviar">Enviar chamado</button>
+        <button onclick="criarChamado()" type="button" class="suporte-botao-enviar">Enviar chamado</button>
       </div>
       </aside>
 `;
 
-
 window.openModalSuporte = () => {
   modalSuporte.innerHTML = modal;
+  const iptEmail = document.getElementById("iptEmail");
+
+  if (iptEmail) {
+    iptEmail.value = sessionStorage.getItem("EMAIL") || "";
+  }
 };
 
 window.closeModalSuporte = () => {
@@ -69,3 +75,63 @@ window.closeModalSuporte = () => {
 document.addEventListener("DOMContentLoaded", () => {
   document.body.append(modalSuporte);
 });
+
+function exibirErroCampo(inputElement, erroElement, mensagem) {
+  erroElement.textContent = mensagem;
+  inputElement.classList.toggle("invalido", mensagem !== "");
+  inputElement.setAttribute("aria-invalid", mensagem !== "" ? "true" : "false");
+}
+
+function validarCamposChamado(iptEmail, iptTitulo, iptDescricao) {
+  const email = iptEmail.value.trim();
+  const titulo = iptTitulo.value.trim();
+  const descricao = iptDescricao.value.trim();
+
+  const erroEmail = document.getElementById("erroEmail");
+  const erroTitulo = document.getElementById("erroTitulo");
+  const erroDescricao = document.getElementById("erroDescricao");
+
+  let msgEmail = "";
+  if (email === "") {
+    msgEmail = "Digite seu e-mail.";
+  } else if (email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msgEmail = "Digite um e-mail válido.";
+  }
+  exibirErroCampo(iptEmail, erroEmail, msgEmail);
+
+  const msgTitulo = titulo === "" ? "Digite o título do chamado." : "";
+  exibirErroCampo(iptTitulo, erroTitulo, msgTitulo);
+
+  const msgDescricao =
+    descricao === "" ? "Descreva o problema enfrentado." : "";
+  exibirErroCampo(iptDescricao, erroDescricao, msgDescricao);
+
+  if (msgEmail !== "" || msgTitulo !== "" || msgDescricao !== "") {
+    return null;
+  }
+
+  return { email, titulo, descricao };
+}
+
+async function criarChamado() {
+  const iptEmail = document.getElementById("iptEmail");
+  const iptTitulo = document.getElementById("iptTitulo");
+  const iptDescricao = document.getElementById("iptDescricao");
+  const dados = validarCamposChamado(iptEmail, iptTitulo, iptDescricao);
+  if (!dados) {
+    const primeiroInvalido = modalSuporte.querySelector(".invalido");
+    if (primeiroInvalido) {
+      primeiroInvalido.focus();
+    }
+    return;
+  }
+
+  const { email, titulo, descricao } = dados;
+
+  const response = await createChamado(email, titulo, descricao);
+  if (response) {
+    window.closeModalSuporte();
+  }
+}
+
+window.criarChamado = criarChamado;
