@@ -1,8 +1,3 @@
-import {
-  DATA_REFERENCIA,
-  lotesData,
-  leiturasSensoresData
-} from "../../MOCK_DATA/mock_data.js";
 import { formatarNumeroPtBr } from "../funcoes-globais.js";
 
 const COR_LOTE_ATUAL = "#426084";
@@ -81,11 +76,11 @@ function obterOuCriarElementosHistorico() {
   return{canvas: canvas, controlesEl: controlesEl, rodapeEl: rodapeEl};
 }
 
-function buscarLotesMesmaReceita(loteAtual) {
+function buscarLotesMesmaReceita(loteAtual, lotes) {
   let candidatos = [];
 
-  for(let i = 0; i < lotesData.length; i++){
-    let candidato = lotesData[i];
+  for(let i = 0; i < lotes.length; i++){
+    let candidato = lotes[i];
     if(candidato.id !== loteAtual.id && candidato.fk_cerveja === loteAtual.fk_cerveja){
       candidatos.push(candidato);
     }
@@ -125,13 +120,13 @@ function calcularDiaRelativo(dtInicio, dtAlvo) {
   return diffDias;
 }
 
-function construirSeriePorDia(lote, totalDias, ateDiaMaximo) {
+function construirSeriePorDia(lote, totalDias, ateDiaMaximo, leituras) {
   let somaPorDia = {};
   let contagemPorDia = {};
   let ultimoValorConhecido = null;
 
-  for(let i = 0; i < leiturasSensoresData.length; i++){
-    let leitura = leiturasSensoresData[i];
+  for(let i = 0; i < leituras.length; i++){
+    let leitura = leituras[i];
     let temp = Number(leitura.temperatura);
 
     if(leitura.fk_lote === lote.id && !isNaN(temp)){
@@ -148,8 +143,9 @@ function construirSeriePorDia(lote, totalDias, ateDiaMaximo) {
     }
   }
 
+  // lote sem leituras: não desenha linha
   if(ultimoValorConhecido === null){
-    ultimoValorConhecido = 20.0;
+    return new Array(totalDias).fill(null);
   }
 
   let mediaPorDia = {};
@@ -261,7 +257,7 @@ function calcularLimitesEixoY(tempMin, tempMax, serieAtual, serieRef) {
   return {min: minY, max: maxY, stepSize: passo};
 }
 
-function atualizarCabecalhoEControles(controlesEl, loteAtual, cerveja, candidatos, loteRef) {
+function atualizarCabecalhoEControles(controlesEl, loteAtual, cerveja, candidatos, loteRef, lotes, leituras) {
   let painel = obterPainelHistorico();
   let subtituloEl = null;
   if(painel){
@@ -317,7 +313,7 @@ function atualizarCabecalhoEControles(controlesEl, loteAtual, cerveja, candidato
     selectRef.onchange = function () {
       let receitaKey = loteAtual.fk_cerveja;
       loteComparativoSelecionadoPorReceita[receitaKey] = Number(selectRef.value);
-      renderizarGraficoHistoricoLote(loteAtual, cerveja);
+      renderizarGraficoHistoricoLote(loteAtual, cerveja, lotes, leituras);
     };
   }
 }
@@ -376,16 +372,16 @@ function buscarLoteReferencia(loteAtual, candidatos) {
   return null;
 }
 
-export function renderizarGraficoHistoricoLote(loteAtual, cerveja) {
+export function renderizarGraficoHistoricoLote(loteAtual, cerveja, lotes = [], leituras = []) {
   if(!loteAtual){
     return;
   }
 
-  let candidatos = buscarLotesMesmaReceita(loteAtual);
+  let candidatos = buscarLotesMesmaReceita(loteAtual, lotes);
   let loteRef = buscarLoteReferencia(loteAtual, candidatos);
 
   let elementos = obterOuCriarElementosHistorico();
-  atualizarCabecalhoEControles(elementos.controlesEl, loteAtual, cerveja, candidatos, loteRef);
+  atualizarCabecalhoEControles(elementos.controlesEl, loteAtual, cerveja, candidatos, loteRef, lotes, leituras);
 
   let canvas = elementos.canvas;
   if(!canvas || typeof Chart === "undefined"){
@@ -402,7 +398,7 @@ export function renderizarGraficoHistoricoLote(loteAtual, cerveja) {
     totalDias = Number(cerveja.tempo_fermentacao_dias);
   }
 
-  let diaAtualLote = calcularDiaRelativo(loteAtual.dt_inicio, DATA_REFERENCIA);
+  let diaAtualLote = calcularDiaRelativo(loteAtual.dt_inicio, new Date());
   if(diaAtualLote > totalDias){
     diaAtualLote = totalDias;
   }
@@ -427,11 +423,11 @@ export function renderizarGraficoHistoricoLote(loteAtual, cerveja) {
     faixaMinArr.push(tempMin);
   }
 
-  let serieAtual = construirSeriePorDia(loteAtual, totalDias, diaAtualLote);
+  let serieAtual = construirSeriePorDia(loteAtual, totalDias, diaAtualLote, leituras);
 
   let serieRef = [];
   if(loteRef){
-    serieRef = construirSeriePorDia(loteRef, totalDias, totalDias);
+    serieRef = construirSeriePorDia(loteRef, totalDias, totalDias, leituras);
   }
 
   let intervalo = Math.abs(tempMax - tempMin);
