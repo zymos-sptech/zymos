@@ -1,36 +1,14 @@
-import {
-    DATA_REFERENCIA,
-    tiposCervejaData,
-    levedurasData,
-    statusLoteData
-} from "../../MOCK_DATA/mock_data.js";
 import { formatarNumeroPtBr } from "../funcoes-globais.js";
 
-function buscarNomeTipoCerveja(idTipo) {
-    for(let i = 0; i < tiposCervejaData.length; i++){
-        if(tiposCervejaData[i].id === idTipo){
-            return tiposCervejaData[i].tipo;
-        }
+// 1 = em andamento, 2 = finalizado
+function buscarNomeStatusLote(lote) {
+    if(lote.fk_status_lote == 2){
+        return "Finalizado";
     }
-    return "—";
-}
-
-function buscarNomeLevedura(idLevedura) {
-    for(let i = 0; i < levedurasData.length; i++){
-        if(levedurasData[i].id === idLevedura){
-            return levedurasData[i].nome;
-        }
+    if(lote.fk_status_lote == 1){
+        return "Em andamento";
     }
-    return "—";
-}
-
-function buscarNomeStatusLote(idStatus) {
-    for(let i = 0; i < statusLoteData.length; i++){
-        if (statusLoteData[i].id === idStatus) {
-            return statusLoteData[i].nome;
-        }
-    }
-    return "Em andamento";
+    return lote.status || "—";
 }
 
 function formatarDataSimples(dataTexto) {
@@ -84,7 +62,7 @@ function calcularTerminoPrevisto(lote, cerveja) {
 }
 
 function calcularDiaAtualPopup(lote, totalDias) {
-    let dataBase = new Date(DATA_REFERENCIA);
+    let dataBase = new Date();
     let dataInicio = new Date(lote.dt_inicio);
 
     let diaAtual = Math.floor((dataBase - dataInicio) / (1000 * 60 * 60 * 24)) + 1;
@@ -116,8 +94,9 @@ export function preencherDetalhesLotePopup(lote, cerveja, unidade, tanque) {
     let totalDias = 14;
 
     if(cerveja){
-        tipoTexto = buscarNomeTipoCerveja(cerveja.fk_tipo_cerveja);
-        leveduraTexto = buscarNomeLevedura(cerveja.fk_levedura);
+        // os nomes precisam vir no retorno de /cervejas (JOIN no model)
+        tipoTexto = cerveja.tipo_cerveja || cerveja.tipo || "—";
+        leveduraTexto = cerveja.nome_levedura || cerveja.levedura || "—";
 
         if(cerveja.nome){
             nomeReceita = cerveja.nome;
@@ -148,7 +127,7 @@ export function preencherDetalhesLotePopup(lote, cerveja, unidade, tanque) {
     }
 
     let diaAtual = calcularDiaAtualPopup(lote, totalDias);
-    let statusTexto = buscarNomeStatusLote(lote.fk_status_lote);
+    let statusTexto = buscarNomeStatusLote(lote);
 
     definirTextoElemento("modal-lote-titulo", "Detalhes do lote · Lote " + lote.codigo);
     definirTextoElemento("detalhe-lote-tipo", tipoTexto);

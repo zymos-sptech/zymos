@@ -1,44 +1,24 @@
-import { DATA_REFERENCIA, unidadesData, lotesData, producoesData, tanquesData, leiturasSensoresData, alertasData, tiposAlertaData } from "../../MOCK_DATA/mock_data.js";
-import { formatarNumeroPtBr, buscarCervejaPorId, buscarLeituraPorId } from "../funcoes-globais.js";
+import { formatarNumeroPtBr } from "../funcoes-globais.js";
+import { carregarDashboardLote, carregarAoVivo } from "../../services/micro/fetch-dashboard-lote.js";
 import { renderizarGraficoTemperaturaReal } from "../micro/grafico-temperatura-real.js";
 import { renderizarGraficoHistoricoLote } from "../micro/grafico-historico-lote.js";
 import { preencherDetalhesLotePopup, configurarEventosPopupLote } from "../micro/popup-detalhes-lote.js";
+
+const INTERVALO_AO_VIVO_MS = 2000;
+
+// dados que vieram da API
+let dados = null;
+let versaoCarregamento = 0;
+let timerAoVivo = null;
 
 // ============================================================
 // FUNÇÕES AUXILIARES DO DASHBOARD DO LOTE
 // ============================================================
 
-function buscarLotePorId(idLote) {
-  for(let i = 0; i < lotesData.length; i++){
-    if(String(lotesData[i].id) === String(idLote)){
-      return lotesData[i];
-    }
-  }
-  return null;
-}
-
-function buscarUnidade(idUnidade) {
-  for(let i = 0; i < unidadesData.length; i++){
-    if(unidadesData[i].id === idUnidade){
-      return unidadesData[i];
-    }
-  }
-  return null;
-}
-
-function buscarTanque(idTanque) {
-  for(let i = 0; i < tanquesData.length; i++){
-    if(tanquesData[i].id === idTanque){
-      return tanquesData[i];
-    }
-  }
-  return null;
-}
-
-function buscarTipoAlertaDescricao(fkTipoAlerta) {
-  for(let i = 0; i < tiposAlertaData.length; i++){
-    if(tiposAlertaData[i].id === fkTipoAlerta){
-      return tiposAlertaData[i].nome;
+function buscarPorId(lista, id) {
+  for(let i = 0; i < lista.length; i++){
+    if(String(lista[i].id) === String(id)){
+      return lista[i];
     }
   }
   return null;
@@ -47,40 +27,30 @@ function buscarTipoAlertaDescricao(fkTipoAlerta) {
 function buscarProducaoDoLote(idLote) {
   let producaoFallback = null;
 
-  for(let i = 0; i < producoesData.length; i++){
-    if(producoesData[i].fk_lote === idLote){
-      if(producoesData[i].dt_saida === null){
-        return producoesData[i];
+  for(let i = 0; i < dados.producoes.length; i++){
+    if(dados.producoes[i].fk_lote == idLote){
+      if(!dados.producoes[i].dt_saida){
+        return dados.producoes[i];
       }
-      producaoFallback = producoesData[i];
+      producaoFallback = dados.producoes[i];
     }
   }
   return producaoFallback;
 }
 
+// as leituras já chegam ordenadas pelo fetch
 function buscarLeiturasDoLote(idLote, idTanque) {
   let leituras = [];
 
-  for(let i = 0; i < leiturasSensoresData.length; i++){
-    let leitura = leiturasSensoresData[i];
-    let mesmoLote = leitura.fk_lote === idLote;
-    let mesmoTanque = false;
-
-    if(idTanque === null || idTanque === undefined){
-      mesmoTanque = true;
-    }else if(leitura.fk_tanque === idTanque){
-      mesmoTanque = true;
-    }
+  for(let i = 0; i < dados.leituras.length; i++){
+    let leitura = dados.leituras[i];
+    let mesmoLote = leitura.fk_lote == idLote;
+    let mesmoTanque = idTanque === null || leitura.fk_tanque === undefined || leitura.fk_tanque == idTanque;
 
     if(mesmoLote && mesmoTanque){
       leituras.push(leitura);
     }
   }
-
-  leituras.sort(function (a, b) {
-    return new Date(a.dt_medicao) - new Date(b.dt_medicao);
-  });
-
   return leituras;
 }
 
@@ -108,9 +78,9 @@ function preencherSelectLotes(loteSelecionadoId) {
 
   let opcoesHTML = "";
 
-  for(let i = 0; i < lotesData.length; i++){
-    let lote = lotesData[i];
-    let cerveja = buscarCervejaPorId(lote.fk_cerveja);
+  for(let i = 0; i < dados.lotes.length; i++){
+    let lote = dados.lotes[i];
+    let cerveja = buscarPorId(dados.cervejas, lote.fk_cerveja);
 
     let nomeCerveja = "";
     if(cerveja && cerveja.nome){
@@ -189,18 +159,18 @@ function atualizarTopo(lote, cerveja, unidade, producao, tanque) {
 function buscarAlertaAbertoDoLote(lote, leiturasLote) {
   let alertaMaisRecente = null;
 
-  for(let i = 0; i < alertasData.length; i++){
-    let alerta = alertasData[i];
+  for(let i = 0; i < dados.alertas.length; i++){
+    let alerta = dados.alertas[i];
 
-    if(alerta.dt_resolucao === null){
-      let leitura = buscarLeituraPorId(alerta.fk_leitura);
+    if(!alerta.dt_resolucao){
+      let leitura = buscarPorId(dados.leituras, alerta.fk_leitura);
       let pertenceAoLote = false;
 
-      if(leitura && leitura.fk_lote === lote.id){
+      if(leitura && leitura.fk_lote == lote.id){
         pertenceAoLote = true;
       }else{
         for(let j = 0; j < leiturasLote.length; j++){
-          if(leiturasLote[j].id === alerta.fk_leitura){
+          if(leiturasLote[j].id == alerta.fk_leitura){
             pertenceAoLote = true;
             break;
           }
@@ -241,7 +211,7 @@ function atualizarKPIAlerta(lote, cerveja, leiturasLote) {
     cardAlertaEl.classList.add("kpi-card--alerta");
   }
 
-  let leituraAlerta = buscarLeituraPorId(alertaAberto.fk_leitura);
+  let leituraAlerta = buscarPorId(dados.leituras, alertaAberto.fk_leitura);
 
   let tempAlerta = null;
   if(leituraAlerta && leituraAlerta.temperatura !== undefined){
@@ -352,7 +322,7 @@ function atualizarKPIProgresso(lote, cerveja) {
     totalDias = Number(cerveja.tempo_fermentacao_dias);
   }
 
-  let dataBase = new Date(DATA_REFERENCIA);
+  let dataBase = new Date();
   let dataInicio = new Date(lote.dt_inicio);
 
   let diaAtual = Math.floor((dataBase - dataInicio) / (1000 * 60 * 60 * 24)) + 1;
@@ -390,16 +360,16 @@ function atualizarKPIs(lote, cerveja, leiturasLote) {
 function buscarAlertasDoLote(lote, leiturasLote) {
   let alertasDoLote = [];
 
-  for(let i = 0; i < alertasData.length; i++){
-    let alerta = alertasData[i];
-    let leitura = buscarLeituraPorId(alerta.fk_leitura);
+  for(let i = 0; i < dados.alertas.length; i++){
+    let alerta = dados.alertas[i];
+    let leitura = buscarPorId(dados.leituras, alerta.fk_leitura);
     let pertenceAoLote = false;
 
-    if(leitura && leitura.fk_lote === lote.id){
+    if(leitura && leitura.fk_lote == lote.id){
       pertenceAoLote = true;
     }else{
       for(let j = 0; j < leiturasLote.length; j++){
-        if(leiturasLote[j].id === alerta.fk_leitura){
+        if(leiturasLote[j].id == alerta.fk_leitura){
           pertenceAoLote = true;
           break;
         }
@@ -454,11 +424,6 @@ function formatarTipoDuasLinhas(alerta) {
     return "Temperatura<br>acima do ideal";
   }
 
-  let descricao = buscarTipoAlertaDescricao(alerta.fk_tipo_alerta);
-  if(descricao){
-    return descricao;
-  }
-
   return "Desvio";
 }
 
@@ -467,7 +432,7 @@ function formatarDuracaoTabela(alerta) {
     return "—";
   }
 
-  if(alerta.dt_resolucao === null){
+  if(!alerta.dt_resolucao){
     return "Em aberto";
   }
 
@@ -524,7 +489,7 @@ function atualizarTabelaDesvios(lote, leiturasLote) {
     }
 
     let duracaoTexto = formatarDuracaoTabela(alerta);
-    let estaAberto = alerta.dt_resolucao === null;
+    let estaAberto = !alerta.dt_resolucao;
     let statusTexto = "Resolvido";
     let statusClasse = "badge-status-desvio badge-status-desvio--resolvido";
     
@@ -549,36 +514,13 @@ function atualizarTabelaDesvios(lote, leiturasLote) {
 // CONTROLE GERAL DO DASHBOARD DO LOTE
 // ============================================================
 
-function obterLoteInicial() {
-  let params = new URLSearchParams(window.location.search);
-  let loteParam = params.get("lote");
-
-  if(loteParam && buscarLotePorId(loteParam)){
-    return loteParam;
-  }
-
-  if(lotesData.length > 0){
-    return lotesData[0].id;
-  }
-  return null;
-}
-
-function atualizarDashboardLote(idLote) {
-  let lote = buscarLotePorId(idLote);
-
-  if(!lote && lotesData.length > 0){
-    lote = lotesData[0];
-  }
-
-  if(!lote){return;}
-
-  let cerveja = buscarCervejaPorId(lote.fk_cerveja);
-  let unidade = buscarUnidade(lote.fk_unidade);
+function montarContextoLote() {
+  let lote = dados.lote;
   let producao = buscarProducaoDoLote(lote.id);
   let tanque = null;
 
   if(producao){
-    tanque = buscarTanque(producao.fk_tanque);
+    tanque = buscarPorId(dados.tanques, producao.fk_tanque);
   }
 
   let idTanque = null;
@@ -586,23 +528,97 @@ function atualizarDashboardLote(idLote) {
     idTanque = tanque.id;
   }
 
-  let leiturasLote = buscarLeiturasDoLote(lote.id, idTanque);
+  return {
+    lote: lote,
+    cerveja: buscarPorId(dados.cervejas, lote.fk_cerveja),
+    producao: producao,
+    tanque: tanque,
+    leiturasLote: buscarLeiturasDoLote(lote.id, idTanque)
+  };
+}
 
-  atualizarTopo(lote, cerveja, unidade, producao, tanque);
-  atualizarKPIs(lote, cerveja, leiturasLote);
-  renderizarGraficoTemperaturaReal(lote, cerveja, tanque, leiturasLote);
-  renderizarGraficoHistoricoLote(lote, cerveja);
-  atualizarTabelaDesvios(lote, leiturasLote);
-  preencherDetalhesLotePopup(lote, cerveja, unidade, tanque);
+// partes que mudam a cada leitura
+function atualizarPartesAoVivo(contexto) {
+  atualizarKPIs(contexto.lote, contexto.cerveja, contexto.leiturasLote);
+  renderizarGraficoTemperaturaReal(contexto.lote, contexto.cerveja, contexto.tanque, contexto.leiturasLote);
+  atualizarTabelaDesvios(contexto.lote, contexto.leiturasLote);
+}
+
+function renderizarDashboardLote() {
+  let contexto = montarContextoLote();
+
+  atualizarTopo(contexto.lote, contexto.cerveja, dados.unidade, contexto.producao, contexto.tanque);
+  atualizarPartesAoVivo(contexto);
+  renderizarGraficoHistoricoLote(contexto.lote, contexto.cerveja, dados.lotes, dados.leituras);
+  preencherDetalhesLotePopup(contexto.lote, contexto.cerveja, dados.unidade, contexto.tanque);
+}
+
+function agendarAoVivo(versao) {
+  timerAoVivo = setTimeout(async function () {
+    try {
+      let idLote = dados.lote.id;
+      let novos = await carregarAoVivo(dados.unidade.id, idLote);
+
+      // o usuário trocou de lote enquanto a requisição estava em andamento
+      if(versao !== versaoCarregamento){
+        return;
+      }
+
+      // troca só as leituras do lote atual e mantém as dos lotes comparados
+      let outrasLeituras = dados.leituras.filter((l) => l.fk_lote != idLote);
+      dados.leituras = outrasLeituras.concat(novos.leituras);
+      dados.alertas = novos.alertas;
+
+      atualizarPartesAoVivo(montarContextoLote());
+    } catch (error) {
+      console.log(error);
+    }
+
+    if(versao === versaoCarregamento){
+      agendarAoVivo(versao);
+    }
+  }, INTERVALO_AO_VIVO_MS);
+}
+
+async function atualizarDashboardLote(idLote) {
+  versaoCarregamento = versaoCarregamento + 1;
+  let versao = versaoCarregamento;
+  clearTimeout(timerAoVivo);
+
+  let idUnidade = null;
+  if(dados){
+    idUnidade = dados.unidade.id;
+  }
+
+  try {
+    let resposta = await carregarDashboardLote(idUnidade, idLote);
+
+    if(versao !== versaoCarregamento){
+      return;
+    }
+
+    if(!resposta){
+      let tituloEl = document.getElementById("lote-titulo");
+      if(tituloEl){
+        tituloEl.textContent = "Nenhum lote encontrado";
+      }
+      return;
+    }
+
+    dados = resposta;
+    preencherSelectLotes(dados.lote.id);
+    renderizarDashboardLote();
+    agendarAoVivo(versao);
+  } catch (error) {
+    console.log(error);
+    let tituloEl = document.getElementById("lote-titulo");
+    if(tituloEl){
+      tituloEl.textContent = "Não foi possível carregar o lote";
+    }
+  }
 }
 
 function inicializarDashboardLote() {
-  let loteInicial = obterLoteInicial();
-
-  if(!loteInicial){return;}
-
-  preencherSelectLotes(loteInicial);
-  atualizarDashboardLote(loteInicial);
   configurarEventosPopupLote();
 
   let selectEl = document.getElementById("lote");
@@ -611,6 +627,9 @@ function inicializarDashboardLote() {
       atualizarDashboardLote(event.target.value);
     });
   }
+
+  // sem id: o fetch usa o ?lote= da URL ou o primeiro em andamento
+  atualizarDashboardLote(null);
 }
 
 inicializarDashboardLote();

@@ -194,6 +194,7 @@ export function renderizarGraficoTemperaturaReal(lote, cerveja, tanque, leituras
     },
     options: {
       responsive: true,
+      animation: false,
       maintainAspectRatio: false,
       layout: {
         padding: { top: 25, right: 20 }
