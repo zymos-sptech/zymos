@@ -21,8 +21,6 @@ window.passwordInvisible = function () {
 const iptEmail = document.getElementById("iptEmail");
 const iptPassword = document.getElementById("iptPassword");
 
-const toastSucesso = document.getElementById("toastSucesso");
-
 const erroEmail = document.getElementById("erroEmail");
 const erroSenha = document.getElementById("erroSenha");
 
@@ -77,27 +75,35 @@ window.handleFormLogin = async () => {
         const data = await response.json();
         sessionStorage.ID_USUARIO = data.id;
         ((sessionStorage.NOME = data.nome),
-        (sessionStorage.EMAIL = data.email));
+          (sessionStorage.EMAIL = data.email));
         sessionStorage.CARGO = data.cargo;
         sessionStorage.NOME_EMPRESA = data.empresa;
         sessionStorage.ID_EMPRESA = data.id_empresa;
         sessionStorage.QTD_UNIDADE = data.qtd_unidade;
         sessionStorage.PLANO = data.plano;
-        console.log(data)
-        
-        toastSucesso.classList.add("ativo");
+        console.log(data);
+
+        exibirNotificacao(
+          "sucesso",
+          "Bem-vindo à Zymos! Redirecionando para o panorama...",
+        );
 
         setTimeout(() => {
           window.location = "../pages/dashboard/panorama.html";
         }, 3000);
       } else {
         mostrarErro(iptEmail, erroEmail, "Email ou senha incorretos.");
+        exibirNotificacao("alerta", "Email ou senha incorretos.");
         iptEmail.focus();
       }
     })
     .catch(function (erro) {
       console.log(erro);
       mostrarErro(iptEmail, erroEmail, "Email ou senha incorretos.");
+      exibirNotificacao(
+        "alerta",
+        "Não foi possível realizar o login. Tente novamente.",
+      );
       iptEmail.focus();
     });
 };
