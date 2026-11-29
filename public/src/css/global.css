@@ -136,6 +136,125 @@ button {
 }
 
 a {
-    text-decoration: none;
-    color: inherit; 
- }
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Componente de Notificação (Toast) */
+.toast {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  width: 360px;
+  max-width: calc(100% - 2rem);
+  padding: 1rem;
+
+  background-color: var(--white);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+  opacity: 0;
+  transform: translateX(120%);
+  transition: all 0.4s ease;
+
+  pointer-events: none;
+}
+
+.toast.ativo {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast-icone {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.toast-sucesso .toast-icone {
+  background-color: #e6f4ea;
+  color: #23834b;
+}
+
+.toast-alerta .toast-icone {
+  background-color: var(--color-alert-light);
+  color: var(--color-alert-red);
+}
+
+.toast-conteudo {
+  flex: 1;
+}
+
+.toast-titulo {
+  color: var(--color-blue-dark);
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.toast-descricao {
+  color: var(--color-green-dark);
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.toast-progresso {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.toast-sucesso .toast-progresso {
+  background-color: #e6f4ea;
+}
+
+.toast-alerta .toast-progresso {
+  background-color: var(--color-alert-light);
+}
+
+.toast-progresso span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+}
+
+.toast-sucesso .toast-progresso span {
+  background-color: #29965a;
+}
+
+.toast-alerta .toast-progresso span {
+  background-color: var(--color-alert-red);
+}
+
+.toast.ativo .toast-progresso span {
+  animation: progressoToast 5s linear forwards;
+}
+
+@keyframes progressoToast {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
