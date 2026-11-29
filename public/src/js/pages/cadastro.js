@@ -47,7 +47,6 @@ const iptEmail = document.getElementById("iptEmail");
 const iptPassword = document.getElementById("iptPassword");
 const iptConfirmPasword = document.getElementById("iptConfirmPassword");
 
-const toastSucesso = document.getElementById("toastSucesso");
 const erroCodigo = document.getElementById("erroCodigo");
 const erroNome = document.getElementById("erroNome");
 const erroEmail = document.getElementById("erroEmail");
@@ -214,15 +213,28 @@ window.handleFormCadastro = async () => {
       empresaId: 1,
       cargoId: 1,
     }),
-  }).then(function (response) {
-    console.log(response);
+  })
+    .then(function (response) {
+      console.log(response);
 
-    if (response.ok) {
-      toastSucesso.classList.add("ativo");
+      if (response.ok) {
+        exibirNotificacao(
+          "sucesso",
+          "Cadastro realizado! Redirecionando para a página de login...",
+        );
 
-      setTimeout(() => {
-        window.location = "../pages/login.html";
-      }, 5000);
-    }
-  });
+        setTimeout(() => {
+          window.location = "../pages/login.html";
+        }, 5000);
+      } else {
+        exibirNotificacao(
+          "alerta",
+          "Não foi possível concluir o cadastro. Tente novamente.",
+        );
+      }
+    })
+    .catch(function (erro) {
+      console.log(erro);
+      exibirNotificacao("alerta", "Erro ao tentar realizar o cadastro.");
+    });
 };

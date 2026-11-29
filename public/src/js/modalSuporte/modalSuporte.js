@@ -1,4 +1,5 @@
 import { createChamado } from "../services/helpDesk/fetch.js";
+import { exibirNotificacao } from "../notificacao/notificacao.js";
 
 const modalSuporte = document.getElementById("modal-suporte");
 
@@ -128,9 +129,26 @@ async function criarChamado() {
 
   const { email, titulo, descricao } = dados;
 
-  const response = await createChamado(email, titulo, descricao);
-  if (response) {
-    window.closeModalSuporte();
+  try {
+    const response = await createChamado(email, titulo, descricao);
+    if (response) {
+      window.closeModalSuporte();
+      exibirNotificacao(
+        "sucesso",
+        "Chamado enviado com sucesso! Nossa equipe entrará em contato.",
+      );
+    } else {
+      exibirNotificacao(
+        "alerta",
+        "Não foi possível enviar o chamado. Tente novamente.",
+      );
+    }
+  } catch (erro) {
+    console.error(erro);
+    exibirNotificacao(
+      "alerta",
+      "Não foi possível enviar o chamado. Tente novamente.",
+    );
   }
 }
 
