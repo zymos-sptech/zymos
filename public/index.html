@@ -19,13 +19,22 @@
 
     <link rel="stylesheet" href="./src/css/components/navbar.css" />
     <link rel="stylesheet" href="./src/css/components/footer.css" />
+    <link rel="stylesheet" href="./src/css/pages/suporte/suporte.css" />
+    <link rel="stylesheet" href="./src/css/tokens.css" />
     <script
       src="https://kit.fontawesome.com/79924d81b1.js"
       crossorigin="anonymous"
     ></script>
+
+    <script
+      type="module"
+      src="./src/js/modalSuporte/modalSuporte.js"
+      defer
+    ></script>
     <title>Zymos - Inicio</title>
   </head>
   <body>
+    <div id="modal-suporte"></div>
     <header class="navBar">
       <img
         class="logo"
@@ -99,49 +108,47 @@
         </p>
       </div>
       <div class="problema-conteiner-baixo-pai">
-          <div class="icon-box">
-            <i
-              class="fa-solid fa-temperature-high"
-              style="color: var(--color-accent)"
-            ></i>
-          </div>
-          <div class="problema-card-item">
-            <span class="problema-conteiner-badge-baixo">Risco Invisível</span>
-            <p class="problema-conteiner-text-baixo">
-              +1.8°C no pico de Fermentação
-            </p>
-          </div>
-
-          <div class="divisor-vertical"></div>
-          <div class="icon-box">
-            <i
-              class="fa-solid fa-triangle-exclamation"
-              style="color: var(--color-accent)"
-            ></i>
-          </div>
-          <div class="problema-card-item">
-            <span class="problema-conteiner-badge-baixo"
-              >Consequência Direta</span
-            >
-            <p class="problema-conteiner-text-baixo">
-              Alteração do Sabor & Aroma
-            </p>
-          </div>
-
-          <div class="divisor-vertical"></div>
-          <div class="icon-box">
-            <i
-              class="fa-regular fa-circle-check"
-              style="color: var(--color-accent)"
-            ></i>
-          </div>
-          <div class="problema-card-item">
-            <span class="problema-conteiner-badge-baixo">Solução Zymos</span>
-            <p class="problema-conteiner-text-baixo">
-              Gestão Térmica Preventiva
-            </p>
-          </div>
+        <div class="icon-box">
+          <i
+            class="fa-solid fa-temperature-high"
+            style="color: var(--color-accent)"
+          ></i>
         </div>
+        <div class="problema-card-item">
+          <span class="problema-conteiner-badge-baixo">Risco Invisível</span>
+          <p class="problema-conteiner-text-baixo">
+            +1.8°C no pico de Fermentação
+          </p>
+        </div>
+
+        <div class="divisor-vertical"></div>
+        <div class="icon-box">
+          <i
+            class="fa-solid fa-triangle-exclamation"
+            style="color: var(--color-accent)"
+          ></i>
+        </div>
+        <div class="problema-card-item">
+          <span class="problema-conteiner-badge-baixo"
+            >Consequência Direta</span
+          >
+          <p class="problema-conteiner-text-baixo">
+            Alteração do Sabor & Aroma
+          </p>
+        </div>
+
+        <div class="divisor-vertical"></div>
+        <div class="icon-box">
+          <i
+            class="fa-regular fa-circle-check"
+            style="color: var(--color-accent)"
+          ></i>
+        </div>
+        <div class="problema-card-item">
+          <span class="problema-conteiner-badge-baixo">Solução Zymos</span>
+          <p class="problema-conteiner-text-baixo">Gestão Térmica Preventiva</p>
+        </div>
+      </div>
     </section>
 
     <section class="section-valores">
@@ -366,6 +373,17 @@
               style="color: var(--color-accent)"
             ></i>
             <p class="text-contato">SP - Brasil</p>
+          </div>
+
+          <div
+            onclick="openModalSuporte()"
+            class="container-row row-margin-bottom"
+          >
+            <i
+              class="fa-solid fa-headset"
+              style="color: var(--color-accent)"
+            ></i>
+            <p>Suporte</p>
           </div>
         </div>
       </div>
