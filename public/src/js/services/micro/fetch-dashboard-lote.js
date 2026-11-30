@@ -28,7 +28,6 @@ export async function getAlertasUnidade(unidadeId) {
 
 export async function getLeituraSensorLote(loteId) {
   const leituras = (await request(`/leiturasSensor/lote/${loteId}`)) || [];
-
   // da mais antiga para a mais nova, já com o id do lote
   return leituras
     .map((l) => ({ ...l, fk_lote: Number(loteId) }))
@@ -38,9 +37,10 @@ export async function getLeituraSensorLote(loteId) {
 export async function carregarDashboardLote(idUnidade, idLote) {
   try {
     const urlParams = new URLSearchParams(window.location.search);
-    const unidadeURL = idUnidade || urlParams.get("unidade");
+    const unidadeURL = 1 || urlParams.get("unidade");
+    console.log(unidadeURL)
     const loteURL = idLote || urlParams.get("lote");
-
+console.log(loteURL, "lote url")
     const unidades = (await getUnidade()) || [];
     const unidadesAtivas = unidades.filter((u) => u.fk_status_unidade == 3);
 
@@ -62,14 +62,16 @@ export async function carregarDashboardLote(idUnidade, idLote) {
     // lotes da mesma receita, para o comparativo
     const mesmaReceita = lotes.filter((l) => l.fk_cerveja == lote.fk_cerveja);
 
-    const [cervejas, tanques, producoes, alertas, leituras] = await Promise.all([
-      getCervejas(),
-      getTanquesUnidade(unidade.id),
-      getProducaoUnidade(unidade.id),
-      getAlertasUnidade(unidade.id),
-      Promise.all(mesmaReceita.map((l) => getLeituraSensorLote(l.id))),
-    ]);
-
+    const [cervejas, tanques, producoes, alertas, leituras] = await Promise.all(
+      [
+        getCervejas(),
+        getTanquesUnidade(unidade.id),
+        getProducaoUnidade(unidade.id),
+        getAlertasUnidade(unidade.id),
+        Promise.all(mesmaReceita.map((l) => getLeituraSensorLote(l.id))),
+      ],
+    );
+    console.log(leituras, "leituras do fetch");
     return {
       unidade,
       lote,

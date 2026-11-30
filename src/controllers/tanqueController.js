@@ -121,9 +121,8 @@ function listarPorUnidade(req, res) {
 
       return tanqueModel.listarPorUnidade(idUnidade).then(function (resultado) {
         if (resultado.length == 0) {
-          return res.status(204).send();
+          return res.status(204).json();
         }
-
         return res.status(200).json(resultado);
       });
     })
