@@ -3,11 +3,11 @@ var database = require("../database/config");
 function buscarUnidade(idUnidade) {
     var instrucaoSql = `
         SELECT
-            u.id,
-            u.fk_status_unidade,
-            u.quantidade_tanques
-        FROM unidade u
-        WHERE u.id = ${idUnidade};
+            id,
+            fk_status_unidade,
+            quantidade_tanques
+        FROM vw_unidade
+        WHERE id = ${idUnidade};
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -16,7 +16,7 @@ function buscarUnidade(idUnidade) {
 function buscarStatusSensor(fkStatusSensor) {
     var instrucaoSql = `
         SELECT id, nome
-        FROM status_sensor
+        FROM vw_status_sensor
         WHERE id = ${fkStatusSensor};
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -26,22 +26,14 @@ function buscarStatusSensor(fkStatusSensor) {
 function buscarPorId(idSensor) {
     var instrucaoSql = `
         SELECT
-            s.id,
-            s.fk_unidade,
-            s.fk_status_sensor,
-            (SELECT COUNT(*)
-                FROM leitura_sensor ls
-                INNER JOIN producao p
-                    ON p.fk_lote = ls.fk_lote AND p.fk_tanque = ls.fk_tanque
-                WHERE p.fk_sensor = s.id) AS leituras,
-            (SELECT COUNT(*)
-                FROM producao p
-                WHERE p.fk_sensor = s.id AND p.dt_saida IS NULL) AS producoes_ativas,
-            (SELECT COUNT(*)
-                FROM producao p
-                WHERE p.fk_sensor = s.id) AS producoes_historico
-        FROM sensor s
-        WHERE s.id = ${idSensor};
+            id,
+            fk_unidade,
+            fk_status_sensor,
+            leituras,
+            producoes_ativas,
+            producoes_historico
+        FROM vw_sensor_resumo
+        WHERE id = ${idSensor};
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -60,28 +52,20 @@ function cadastrar(idUnidade, modelo) {
 function listarPorUnidade(idUnidade) {
     var instrucaoSql = `
         SELECT
-            s.id,
-            s.id AS idSensor,
-            s.fk_unidade,
-            s.fk_status_sensor,
-            ss.nome AS status_sensor,
-            s.modelo,
-            s.dt_instalacao,
-            p.fk_tanque,
-            t.nome AS tanque,
-            p.fk_lote,
-            l.codigo AS lote
-        FROM sensor s
-            INNER JOIN status_sensor ss
-                ON ss.id = s.fk_status_sensor
-            LEFT JOIN producao p
-                ON p.fk_sensor = s.id AND p.dt_saida IS NULL
-            LEFT JOIN tanque t
-                ON t.id = p.fk_tanque
-            LEFT JOIN lote l
-                ON l.id = p.fk_lote AND l.fk_status_lote = 1
-        WHERE s.fk_unidade = ${idUnidade}
-        ORDER BY s.id;
+            id,
+            idSensor,
+            fk_unidade,
+            fk_status_sensor,
+            status_sensor,
+            modelo,
+            dt_instalacao,
+            fk_tanque,
+            tanque,
+            fk_lote,
+            lote
+        FROM vw_sensor_detalhado
+        WHERE fk_unidade = ${idUnidade}
+        ORDER BY id;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -90,30 +74,20 @@ function listarPorUnidade(idUnidade) {
 function listarPorEmpresa(idEmpresa) {
     var instrucaoSql = `
         SELECT
-            s.id,
-            s.id AS idSensor,
-            s.fk_unidade,
-            s.fk_status_sensor,
-            ss.nome AS status_sensor,
-            s.modelo,
-            s.dt_instalacao,
-            p.fk_tanque,
-            t.nome AS tanque,
-            p.fk_lote,
-            l.codigo AS lote
-        FROM sensor s
-            INNER JOIN unidade u
-                ON u.id = s.fk_unidade
-            INNER JOIN status_sensor ss
-                ON ss.id = s.fk_status_sensor
-            LEFT JOIN producao p
-                ON p.fk_sensor = s.id AND p.dt_saida IS NULL
-            LEFT JOIN tanque t
-                ON t.id = p.fk_tanque
-            LEFT JOIN lote l
-                ON l.id = p.fk_lote AND l.fk_status_lote = 1
-        WHERE u.fk_empresa = ${idEmpresa}
-        ORDER BY s.fk_unidade, s.id;
+            id,
+            idSensor,
+            fk_unidade,
+            fk_status_sensor,
+            status_sensor,
+            modelo,
+            dt_instalacao,
+            fk_tanque,
+            tanque,
+            fk_lote,
+            lote
+        FROM vw_sensor_detalhado
+        WHERE fk_empresa = ${idEmpresa}
+        ORDER BY fk_unidade, id;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);

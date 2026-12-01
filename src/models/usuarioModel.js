@@ -26,19 +26,10 @@ async function buscarUsuario(usuarioId, email, nome) {
 
   var sql = `
       SELECT 
-        u.id, u.nome, u.email, c.nome cargo, e.id id_empresa, e.nome empresa, p.nome plano,
-        COUNT(un.id) qtd_unidade
-      FROM usuario u
-        LEFT JOIN cargo c
-      ON c.id = u.fk_cargo
-        LEFT JOIN empresa e
-      ON e.id = u.fk_empresa
-        LEFT JOIN plano p
-      ON p.id = e.fk_plano
-        LEFT JOIN unidade un
-      ON e.id = un.fk_empresa   
-      WHERE ${valores}
-      GROUP BY u.id, u.nome, u.email, c.nome, e.id, e.nome, p.nome;`;
+        u.id, u.nome, u.email, u.cargo, u.id_empresa, u.empresa, u.plano,
+        u.qtd_unidade
+      FROM vw_usuario_detalhado u
+      WHERE ${valores};`;
 
   return database.executar(sql);
 }
@@ -46,7 +37,7 @@ async function buscarUsuario(usuarioId, email, nome) {
 async function autenticar(email, senha) {
   console.log(email, senha, "ema senh");
   var sqlAutenticar = `
-      SELECT id FROM usuario WHERE email = "${email}" AND senha = SHA2("${senha}", 256);
+      SELECT id FROM vw_usuario_autenticacao WHERE email = "${email}" AND senha = SHA2("${senha}", 256);
       `;
 
   const validarUsuario = await database.executar(sqlAutenticar);

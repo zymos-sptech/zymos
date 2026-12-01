@@ -17,14 +17,14 @@ function criarPlano(
 async function listarPlanos() {
   var sql = `
         SELECT id, nome, tanques_min, tanques_max, valor_setup_tanque, valor_mensal_tanque
-        FROM plano;
+        FROM vw_plano;
     `;
 
   return database.executar(sql);
 }
 
 async function buscarPlano(planoId) {
-  var sql = `SELECT id FROM plano WHERE id = ${planoId}`;
+  var sql = `SELECT id FROM vw_plano WHERE id = ${planoId}`;
 
   return database.executar(sql);
 }

@@ -12,7 +12,7 @@ function criarLevedura(nome) {
 async function listarLeveduras() {
   var sql = `
         SELECT id, nome
-        FROM levedura
+        FROM vw_levedura
         ORDER BY nome;
     `;
 
@@ -22,7 +22,7 @@ async function listarLeveduras() {
 async function buscarLevedura(leveduraId) {
   var sql = `
         SELECT id, nome
-        FROM levedura
+        FROM vw_levedura
         WHERE id = ${leveduraId};
     `;
 
