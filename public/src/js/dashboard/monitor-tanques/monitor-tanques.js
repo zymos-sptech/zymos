@@ -699,7 +699,7 @@ function atualizarKPIs() {
         }
 
         ${
-          alertasAbaixo > 0
+          alertasAbaixo > 0 ? `
             <span class="tag tag--alerta">
                 <span class="tag-ponto tag-ponto--alerta"></span>
                 ${alertasAbaixo} Abaixo do ideal
