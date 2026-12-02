@@ -451,12 +451,12 @@
 
 /* Ajustes apenas do modo compacto */
 @media (max-width: 1700px) {
-  .painel__titulo {
+  .painel-titulo {
     font-size: var(--text-16);
   }
 
-  .painel__subtitulo,
-  .painel__rodape {
+  .painel-subtitulo,
+  .painel-rodape {
     font-size: var(--text-12);
   }
 

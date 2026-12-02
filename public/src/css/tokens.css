@@ -12,7 +12,7 @@
   --color-accent: #d0a06f; /* laranja: alerta, barra de desvio, destaque */
   --color-accent-dark: #50453b; /* marrom: tag sobre fundo laranja */
 
-  --color-page: #F1F4F8; /* fundo da página */
+  --color-page: #FFFF; /* fundo da página */
   --color-surface: #ffffff; /* fundo dos painéis */
   --color-border: #E2E8F0; /* borda dos painéis */
   --color-surface-muted: #e9edf1; /* cabeçalho da tabela, rodapé "tempo médio" */

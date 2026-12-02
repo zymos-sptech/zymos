@@ -269,11 +269,11 @@ function atualizarPanorama(dados) {
   document.getElementById("kpi-unidades-valor").textContent = unidadesAtivas.length;
   document.getElementById("kpi-unidades-tags").innerHTML = `
   <span class="tag">
-    <span class="tag__ponto"></span>
+    <span class="tag-ponto"></span>
     ${unidadesEstaveisCount} ${unidadesEstaveisCount === 1 ? "estável" : "estáveis"}
   </span>
   <span class="tag ${unidadesEmDesvioCount > 0 ? "tag--alerta" : ""}">
-    <span class="tag__ponto ${unidadesEmDesvioCount > 0 ? "tag__ponto--alerta" : ""}"></span>
+    <span class="tag-ponto ${unidadesEmDesvioCount > 0 ? "tag-ponto--alerta" : ""}"></span>
     ${unidadesEmDesvioCount} com desvios
   </span>`;
 
@@ -289,11 +289,11 @@ function atualizarPanorama(dados) {
   document.getElementById("kpi-ocorrencias-valor").textContent = alertasUltimas24h.length;
   document.getElementById("kpi-ocorrencias-tags").innerHTML = `
   <span class="tag">
-    <span class="tag__ponto"></span>
+    <span class="tag-ponto"></span>
     ${resolvidos24hCount} resolvidos
   </span>
   <span class="tag">
-    <span class="tag__ponto tag__ponto--alerta"></span>
+    <span class="tag-ponto tag-ponto--alerta"></span>
     ${abertos24hCount} em aberto
   </span>`;
 
@@ -315,8 +315,8 @@ function atualizarPanorama(dados) {
   document.getElementById("kpi-alerta-valor").textContent = abertos.length;
   document.getElementById("kpi-alerta-complemento").textContent = abertos.length === 1 ? "alerta" : "alertas";
   document.getElementById("kpi-alerta-tags").innerHTML = `
-    ${acimaCount > 0 ? `<span class="tag tag--alerta"><span class="tag__ponto tag__ponto--alerta"></span>${acimaCount} Acima do ideal</span>` : ""}
-    ${abaixoCount > 0 ? `<span class="tag tag--alerta"><span class="tag__ponto tag__ponto--alerta"></span>${abaixoCount} Abaixo do ideal</span>` : ""}
+    ${acimaCount > 0 ? `<span class="tag tag--alerta"><span class="tag-ponto tag-ponto--alerta"></span>${acimaCount} Acima do ideal</span>` : ""}
+    ${abaixoCount > 0 ? `<span class="tag tag--alerta"><span class="tag-ponto tag-ponto--alerta"></span>${abaixoCount} Abaixo do ideal</span>` : ""}
   `;
 
   if (alertaMaisAntigoGeral) {
@@ -335,7 +335,7 @@ function atualizarPanorama(dados) {
   
   let tabelaHTML = "";
   if (unidadesEmDesvioLista.length === 0) {
-    tabelaHTML = `<tr class="tabela__vazio"><td colspan="5">Nenhuma unidade em desvio no momento.</td></tr>`;
+    tabelaHTML = `<tr class="tabela-vazio"><td colspan="5">Nenhuma unidade em desvio no momento.</td></tr>`;
   } else {
     tabelaHTML = unidadesEmDesvioLista.map(u => {
       let tagsTanquesHTML = u.tanquesEmDesvio.map(tanque => {
@@ -351,20 +351,20 @@ function atualizarPanorama(dados) {
       let tempoMsg = u.minutosDesdeMaisAntigos !== null ? `(há ${u.minutosDesdeMaisAntigos} min)` : "";
 
       return `
-      <tr class="tabela__linha">
+      <tr class="tabela-linha">
         <td>${u.nome}</td>
         <td>${u.volumeEmRisco.toLocaleString("pt-BR")} L</td>
         <td>${u.alertasAbertosCount} em aberto ${tempoMsg}</td>
         <td><span class="status status--desvio">Em desvio</span></td>
         <td>
-          <a class="tabela__link" href="./monitor-tanques.html?unidade=${u.id}">
+          <a class="tabela-link" href="./monitor-tanques.html?unidade=${u.id}">
             Ver tanques <i class="fa-solid fa-arrow-right"></i>
           </a>
         </td>
       </tr>
-      <tr class="tabela__tanques">
+      <tr class="tabela-tanques">
         <td colspan="5">
-          <div class="tabela__tanques-conteudo">${tagsTanquesHTML}</div>
+          <div class="tabela-tanques-conteudo">${tagsTanquesHTML}</div>
         </td>
       </tr>`;
     }).join('');
@@ -393,18 +393,18 @@ function atualizarPanorama(dados) {
   } else {
     let desviosHTML = todasUnidadesOrdenadas.map((u, index) => {
       let larguraBarra = maxDesvios > 0 ? Math.round((u.totalDesvios / maxDesvios) * 100) : 0;
-      let destaque = (index === 0 && u.totalDesvios > 0) ? " barra__preenchimento--destaque" : "";
+      let destaque = (index === 0 && u.totalDesvios > 0) ? " barra-preenchimento--destaque" : "";
       
-      return `
-      <div class="desvio-barra">
-        <p class="desvio-barra__nome">${u.nome}</p>
-        <div class="desvio-barra__linha">
-          <div class="barra barra--grossa">
-            <div class="barra__preenchimento${destaque}" style="width: ${larguraBarra}%"></div>
-          </div>
-          <span class="desvio-barra__contagem">${u.totalDesvios}</span>
-        </div>
-      </div>`;
+       return `
+       <div class="desvio-barra">
+         <p class="desvio-barra-nome">${u.nome}</p>
+         <div class="desvio-barra-linha">
+           <div class="barra barra--grossa">
+             <div class="barra-preenchimento${destaque}" style="width: ${larguraBarra}%"></div>
+           </div>
+           <span class="desvio-barra-contagem">${u.totalDesvios}</span>
+         </div>
+       </div>`;
     }).join('');
     listaDesviosEl.innerHTML = desviosHTML;
   }

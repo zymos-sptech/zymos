@@ -30,69 +30,69 @@
   <div id="modal-suporte"></div>
   <main class="panorama">
     <header class="topo">
-      <div class="topo__saudacao">
-        <h1 class="topo__titulo" id="topo-titulo"></h1>
-        <p class="topo__subtitulo" id="topo-subtitulo"></p>
+      <div class="topo-saudacao">
+        <h1 class="topo-titulo" id="topo-titulo"></h1>
+        <p class="topo-subtitulo" id="topo-subtitulo"></p>
       </div>
-      <div class="topo__badges">
+      <div class="topo-badges">
         <span class="badge" id="badge-plano"></span>
         <span class="badge" id="badge-unidades"></span>
         <span class="badge" id="badge-tanques"></span>
       </div>
     </header>
 
-    <section class="kpis">
-      <article class="kpi-card" id="kpi-unidades">
-        <p class="kpi-card__rotulo">Unidades ativas</p>
-        <p class="kpi-card__valor">
+      <section class="kpis">
+        <article class="kpi-card" id="kpi-unidades">
+         <p class="kpi-card-rotulo">Unidades ativas</p>
+         <p class="kpi-card-valor">
           <strong id="kpi-unidades-valor"></strong>
           <span>unidades</span>
         </p>
-        <div class="kpi-card__tags" id="kpi-unidades-tags"></div>
-        <p class="kpi-card__rodape">Todas unidades</p>
+         <div class="kpi-card-tags" id="kpi-unidades-tags"></div>
+         <p class="kpi-card-rodape">Todas unidades</p>
       </article>
 
-      <article class="kpi-card" id="kpi-ocupacao">
-        <p class="kpi-card__rotulo">Ocupação dos tanques</p>
-        <p class="kpi-card__valor">
+       <article class="kpi-card" id="kpi-ocupacao">
+         <p class="kpi-card-rotulo">Ocupação dos tanques</p>
+         <p class="kpi-card-valor">
           <strong id="kpi-ocupacao-valor"></strong>
           <span id="kpi-ocupacao-complemento"></span>
         </p>
-        <div class="barra barra--no-kpi">
-          <div class="barra__preenchimento" id="kpi-ocupacao-barra"></div>
-        </div>
-        <p class="kpi-card__rodape" id="kpi-ocupacao-rodape"></p>
+         <div class="barra barra--no-kpi">
+           <div class="barra-preenchimento" id="kpi-ocupacao-barra"></div>
+         </div>
+         <p class="kpi-card-rodape" id="kpi-ocupacao-rodape"></p>
       </article>
 
-      <article class="kpi-card" id="kpi-ocorrencias">
-        <p class="kpi-card__rotulo">Fora da Faixa Ideal</p>
-        <p class="kpi-card__valor">
+       <article class="kpi-card" id="kpi-ocorrencias">
+         <p class="kpi-card-rotulo">Fora da Faixa Ideal</p>
+         <p class="kpi-card-valor">
           <strong id="kpi-ocorrencias-valor"></strong>
           <span>ocorrências</span>
         </p>
-        <div class="kpi-card__tags" id="kpi-ocorrencias-tags"></div>
-        <p class="kpi-card__rodape">Últimas 24 horas</p>
+         <div class="kpi-card-tags" id="kpi-ocorrencias-tags"></div>
+         <p class="kpi-card-rodape">Últimas 24 horas</p>
       </article>
 
-      <article class="kpi-card" id="kpi-alerta">
-        <p class="kpi-card__rotulo">Alerta pendente</p>
-        <p class="kpi-card__valor">
+       <article class="kpi-card" id="kpi-alerta">
+         <p class="kpi-card-rotulo">Alerta pendente</p>
+         <p class="kpi-card-valor">
           <strong id="kpi-alerta-valor"></strong>
           <span id="kpi-alerta-complemento"></span>
         </p>
-        <div class="kpi-card__tags" id="kpi-alerta-tags"></div>
-        <p class="kpi-card__rodape" id="kpi-alerta-rodape"></p>
+         <div class="kpi-card-tags" id="kpi-alerta-tags"></div>
+         <p class="kpi-card-rodape" id="kpi-alerta-rodape"></p>
       </article>
     </section>
 
     <div class="conteudo">
       <section class="painel painel--tabela">
-        <header class="painel__cabecalho">
-          <div class="painel__titulos painel__titulos--linha">
-            <h2 class="painel__titulo" id="titulo-unidades">
+        <header class="painel-cabecalho">
+          <div class="painel-titulos painel-titulos--linha">
+            <h2 class="painel-titulo" id="titulo-unidades">
               Unidades em desvio
             </h2>
-            <p class="painel__subtitulo">
+            <p class="painel-subtitulo">
               Só o que exige ação · status do dia em tempo real
             </p>
           </div>
@@ -100,7 +100,7 @@
         </header>
 
         <div class="tabela-unidades">
-          <table class="tabela-unidades__tabela">
+          <table class="tabela-unidades-tabela">
             <thead>
               <tr>
                 <th>Unidade</th>
@@ -114,19 +114,19 @@
           </table>
         </div>
 
-        <footer class="painel__rodape">
+        <footer class="painel-rodape">
           <p id="tabela-rodape-resumo"></p>
           <p id="tabela-rodape-ao-vivo">Ao vivo · 2s</p>
         </footer>
       </section>
 
       <aside class="lateral">
-        <section class="painel painel--desvios">
-          <header class="painel__titulos">
-            <h2 class="painel__titulo" id="titulo-desvios">
+          <section class="painel painel--desvios">
+           <header class="painel-titulos">
+             <h2 class="painel-titulo" id="titulo-desvios">
               Desvios por unidade
             </h2>
-            <p class="painel__subtitulo">
+            <p class="painel-subtitulo">
               Todas as unidades · últimas 24 horas
             </p>
           </header>

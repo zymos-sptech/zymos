@@ -34,7 +34,7 @@ function obterOuCriarCanvas() {
 }
 
 function atualizarCabecalhoELegenda(lote, cerveja, tanque, tempMin, tempMax) {
-  let tituloEl = document.querySelector(".lote-grafico-principal .painel__titulo");
+  let tituloEl = document.querySelector(".lote-grafico-principal .painel-titulo");
   let subtituloEl = document.getElementById("grafico-real-subtitulo");
   let controlesEl = document.getElementById("grafico-real-controles");
 
@@ -61,7 +61,7 @@ function atualizarCabecalhoELegenda(lote, cerveja, tanque, tempMin, tempMax) {
         sufixoLote = sufixoLote + " (" + nomeCerveja + ")";
       }
     }
-    tituloEl.innerHTML = "Temperatura real × Faixa ideal" + sufixoLote + ' <span class="tag"><span class="tag__ponto"></span>AO VIVO</span>';
+    tituloEl.innerHTML = "Temperatura real × Faixa ideal" + sufixoLote + ' <span class="tag"><span class="tag-ponto"></span>AO VIVO</span>';
   }
 
   if(subtituloEl){

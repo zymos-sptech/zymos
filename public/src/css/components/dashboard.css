@@ -11,14 +11,14 @@
   border-radius: var(--radius-lg);
 }
 
-.topo__saudacao {
+.topo-saudacao {
   display: flex;
   align-items: baseline;
   gap: var(--space-md);
   min-width: 0;
 }
 
-.topo__titulo {
+.topo-titulo {
   font-family: var(--font-primary);
   font-size: var(--text-18);
   font-weight: var(--weight-bold);
@@ -27,7 +27,7 @@
   white-space: nowrap;
 }
 
-.topo__subtitulo {
+.topo-subtitulo {
   font-size: var(--text-14);
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -35,7 +35,7 @@
   text-overflow: ellipsis;
 }
 
-.topo__badges {
+.topo-badges {
   display: flex;
   gap: var(--space-sm);
   flex-shrink: 0;
@@ -69,7 +69,7 @@
   box-sizing: border-box;
 }
 
-.kpi-card__rotulo {
+.kpi-card-rotulo {
   font-family: var(--font-numeric);
   font-size: var(--text-10);
   font-weight: var(--weight-medium);
@@ -79,7 +79,7 @@
   margin: 0;
 }
 
-.kpi-card__valor {
+.kpi-card-valor {
   display: flex;
   align-items: baseline;
   gap: var(--space-xs);
@@ -88,17 +88,17 @@
   margin: 0;
 }
 
-.kpi-card__valor strong {
+.kpi-card-valor strong {
   font-size: var(--text-24);
   font-weight: var(--weight-extrabold);
 }
 
-.kpi-card__valor span {
+.kpi-card-valor span {
   font-size: var(--text-13);
   font-weight: var(--weight-regular);
 }
 
-.kpi-card__tags {
+.kpi-card-tags {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -111,7 +111,7 @@
   margin: 0.4375rem 0;
 }
 
-.kpi-card__rodape {
+.kpi-card-rodape {
   margin: 0;
   font-size: var(--text-12);
   line-height: 1.2;
@@ -127,7 +127,7 @@
   background: var(--color-tag-on-accent);
 }
 
-.kpi-card--alerta .kpi-card__rodape {
+.kpi-card--alerta .kpi-card-rodape {
   opacity: 1;
 }
 
@@ -146,14 +146,14 @@
   white-space: nowrap;
 }
 
-.tag__ponto {
+.tag-ponto {
   width: 0.375rem;
   height: 0.375rem;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.6);
 }
 
-.tag__ponto--alerta {
+.tag-ponto--alerta {
   background: var(--color-accent);
 }
 
@@ -165,14 +165,14 @@
   overflow: hidden;
 }
 
-.barra__preenchimento {
+.barra-preenchimento {
   height: 100%;
   background: var(--color-primary);
   border-radius: var(--radius-full);
   transition: width 0.4s ease;
 }
 
-.barra__preenchimento--destaque {
+.barra-preenchimento--destaque {
   background-color: #D0A06F;
 }
 
@@ -180,7 +180,7 @@
   background: var(--color-primary-dark);
 }
 
-.barra--no-kpi .barra__preenchimento {
+.barra--no-kpi .barra-preenchimento {
   background: var(--color-accent);
 }
 
@@ -202,26 +202,26 @@
   overflow: hidden;
 }
 
-.painel__cabecalho {
+.painel-cabecalho {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
 }
 
-.painel__titulos {
+.painel-titulos {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
 }
 
-.painel__titulos--linha {
+.painel-titulos--linha {
   flex-direction: row;
   align-items: baseline;
   gap: var(--space-sm);
 }
 
-.painel__titulo {
+.painel-titulo {
   font-family: var(--font-primary);
   font-size: var(--text-18);
   font-weight: var(--weight-semibold);
@@ -229,12 +229,12 @@
   white-space: nowrap;
 }
 
-.painel__subtitulo {
+.painel-subtitulo {
   font-size: var(--text-14);
   color: var(--color-text-muted);
 }
 
-.painel__rodape {
+.painel-rodape {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -243,7 +243,7 @@
   color: var(--color-text-muted);
 }
 
-.painel__rodape strong {
+.painel-rodape strong {
   font-weight: var(--weight-bold);
   color: var(--color-text);
 }

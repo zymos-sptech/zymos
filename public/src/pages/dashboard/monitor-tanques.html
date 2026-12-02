@@ -82,69 +82,69 @@
       <!-- Indicadores principais -->
       <section class="kpis-macro">
         <article class="kpi-card" id="card-lotes-andamento">
-          <p class="kpi-card__rotulo">Tanques em uso</p>
-          <p class="kpi-card__valor">
+          <p class="kpi-card-rotulo">Tanques em uso</p>
+          <p class="kpi-card-valor">
             <strong id="kpi-lotes-qtd"></strong>
             <span id="kpi-ocupacao-total"></span>
           </p>
-          <div class="kpi-card__tags">
+          <div class="kpi-card-tags">
             <span class="tag" id="tag-lotes-ale"></span>
             <span class="tag" id="tag-lotes-lager"></span>
           </div>
-          <p class="kpi-card__rodape" id="kpi-ocupacao-taxa"></p>
+          <p class="kpi-card-rodape" id="kpi-ocupacao-taxa"></p>
         </article>
         <article class="kpi-card" id="card-alerta-mais-antigo">
-          <p class="kpi-card__rotulo">Alerta mais antigo</p>
-          <p class="kpi-card__valor">
+          <p class="kpi-card-rotulo">Alerta mais antigo</p>
+          <p class="kpi-card-valor">
             <strong id="kpi-antigo-tanque">—</strong>
             <span id="kpi-antigo-tempo"></span>
           </p>
-          <div class="kpi-card__tags">
+          <div class="kpi-card-tags">
             <span class="tag" id="kpi-antigo-tag"></span>
           </div>
-          <p class="kpi-card__rodape" id="kpi-antigo-rodape"></p>
+          <p class="kpi-card-rodape" id="kpi-antigo-rodape"></p>
         </article>
         <article class="kpi-card" id="card-desvios-periodo">
-          <p class="kpi-card__rotulo">Fora da faixa ideal</p>
-          <p class="kpi-card__valor">
+          <p class="kpi-card-rotulo">Fora da faixa ideal</p>
+          <p class="kpi-card-valor">
             <strong id="kpi-desvios-qtd">0</strong>
             <span>ocorrências</span>
           </p>
-          <div class="kpi-card__tags">
+          <div class="kpi-card-tags">
             <span class="tag">
-              <span class="tag__ponto"></span>
+              <span class="tag-ponto"></span>
               <span id="kpi-desvios-resolvidos">0 resolvidos</span>
             </span>
             <span class="tag">
-              <span class="tag__ponto tag__ponto--alerta"></span>
+              <span class="tag-ponto tag-ponto--alerta"></span>
               <span id="kpi-desvios-abertos">0 em aberto</span>
             </span>
           </div>
-          <p class="kpi-card__rodape" id="kpi-desvios-unidade"></p>
+          <p class="kpi-card-rodape" id="kpi-desvios-unidade"></p>
         </article>
         <article class="kpi-card kpi-card--alerta" id="card-alertas-pendentes">
-          <p class="kpi-card__rotulo">Alertas pendentes</p>
-          <p class="kpi-card__valor">
+          <p class="kpi-card-rotulo">Alertas pendentes</p>
+          <p class="kpi-card-valor">
             <strong id="kpi-alertas-qtd">0</strong>
             <span>alertas</span>
           </p>
-          <div class="kpi-card__tags">
+          <div class="kpi-card-tags">
             <span class="tag" id="kpi-alerta-tag-acima"></span>
             <span class="tag" id="kpi-alerta-tag-abaixo"></span>
           </div>
-          <p class="kpi-card__rodape" id="kpi-alerta-tempo"></p>
+          <p class="kpi-card-rodape" id="kpi-alerta-tempo"></p>
         </article>
       </section>
 
       <!-- Conteúdo principal -->
       <div class="conteudo-macro">
         <section class="painel painel--tanques">
-          <header class="painel__cabecalho">
-            <div class="painel__titulos painel__titulos--linha">
-              <h2 class="painel__titulo" id="card-title">
+          <header class="painel-cabecalho">
+            <div class="painel-titulos painel-titulos--linha">
+              <h2 class="painel-titulo" id="card-title">
                 Tanques e lotes da unidade
               </h2>
-              <p class="painel__subtitulo">
+              <p class="painel-subtitulo">
                 Acompanhamento por tanque · status em tempo real
               </p>
             </div>
@@ -169,7 +169,7 @@
               <tbody id="tabela-tanques-body"></tbody>
             </table>
           </div>
-          <footer class="painel__rodape">
+          <footer class="painel-rodape">
             <p id="tabela-tanques-rodape"></p>
             <p>Ao vivo · 2s</p>
           </footer>
@@ -181,9 +181,9 @@
             class="painel painel--desvios-tanque"
             id="card-desvios-tanque"
           >
-            <header class="painel__titulos">
-              <h2 class="painel__titulo">Desvios por tanque</h2>
-              <p class="painel__subtitulo" id="desvio-tanque-unidade"></p>
+            <header class="painel-titulos">
+              <h2 class="painel-titulo">Desvios por tanque</h2>
+              <p class="painel-subtitulo" id="desvio-tanque-unidade"></p>
             </header>
             <div class="desvios-lista-tanques" id="lista-desvios-tanques"></div>
             <p class="desvios-demais" id="desvios-demais-tanques"></p>

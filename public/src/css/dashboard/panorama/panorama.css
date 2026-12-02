@@ -67,23 +67,23 @@
   gap: var(--space-2xs);
 }
 
-.desvio-barra__nome {
+.desvio-barra-nome {
   font-size: var(--text-14);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
 }
 
-.desvio-barra__linha {
+.desvio-barra-linha {
   display: flex;
   align-items: center;
   gap: 0.375rem;
 }
 
-.desvio-barra__linha .barra {
+.desvio-barra-linha .barra {
   flex: 1;
 }
 
-.desvio-barra__contagem {
+.desvio-barra-contagem {
   min-width: 1.5rem;
   text-align: right;
   font-size: var(--text-14);
@@ -141,13 +141,13 @@
   background: var(--color-surface);
 }
 
-.tabela-unidades__tabela {
+.tabela-unidades-tabela {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
 }
 
-.tabela-unidades__tabela thead th {
+.tabela-unidades-tabela thead th {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -164,13 +164,13 @@
   white-space: nowrap;
 }
 
-.tabela-unidades__tabela th:nth-child(1) { width: 26%; }
-.tabela-unidades__tabela th:nth-child(2) { width: 17%; }
-.tabela-unidades__tabela th:nth-child(3) { width: 26%; }
-.tabela-unidades__tabela th:nth-child(4) { width: 14%; }
-.tabela-unidades__tabela th:nth-child(5) { width: 17%; }
+.tabela-unidades-tabela th:nth-child(1) { width: 26%; }
+.tabela-unidades-tabela th:nth-child(2) { width: 17%; }
+.tabela-unidades-tabela th:nth-child(3) { width: 26%; }
+.tabela-unidades-tabela th:nth-child(4) { width: 14%; }
+.tabela-unidades-tabela th:nth-child(5) { width: 17%; }
 
-.tabela__linha td {
+.tabela-linha td {
   height: 3rem;
   padding: var(--space-sm) var(--space-md) var(--space-xs);
   font-size: var(--text-14);
@@ -178,32 +178,32 @@
   vertical-align: middle;
 }
 
-.tabela__linha td:first-child {
+.tabela-linha td:first-child {
   font-weight: var(--weight-semibold);
 }
 
-.tabela__linha td:nth-child(2) {
+.tabela-linha td:nth-child(2) {
   font-family: var(--font-numeric);
   white-space: nowrap;
 }
 
-.tabela__tanques td {
+.tabela-tanques td {
   padding: 0 var(--space-md) var(--space-sm);
   border-bottom: 1px solid var(--color-border);
 }
 
-.tabela__tanques:last-child td {
+.tabela-tanques:last-child td {
   border-bottom: none;
 }
 
-.tabela__tanques-conteudo {
+.tabela-tanques-conteudo {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-xs) var(--space-sm);
 }
 
-.tabela__tanques-rotulo {
+.tabela-tanques-rotulo {
   font-family: var(--font-numeric);
   font-size: var(--text-11);
   font-weight: var(--weight-semibold);
@@ -257,7 +257,7 @@
   color: var(--color-text-on-dark);
 }
 
-.tabela__link {
+.tabela-link {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -268,11 +268,11 @@
   white-space: nowrap;
 }
 
-.tabela__link:hover {
+.tabela-link:hover {
   text-decoration: underline;
 }
 
-.tabela__vazio td {
+.tabela-vazio td {
   padding: var(--space-lg);
   text-align: center;
   font-size: var(--text-14);
@@ -281,9 +281,9 @@
 
 /* Ajustes apenas do modo compacto (sem repetir o que não muda) */
 @media (max-width: 1700px) {
-  .painel__titulo { font-size: var(--text-16); }
-  .painel__subtitulo,
-  .painel__rodape { font-size: var(--text-12); }
+  .painel-titulo { font-size: var(--text-16); }
+  .painel-subtitulo,
+  .painel-rodape { font-size: var(--text-12); }
 
   .botao-contador {
     height: 1.5rem;
@@ -291,21 +291,21 @@
     font-size: var(--text-12);
   }
 
-  .tabela-unidades__tabela thead th {
+  .tabela-unidades-tabela thead th {
     height: 2.125rem;
     padding: 0 var(--space-sm);
     font-size: var(--text-10);
     font-weight: 510;
   }
 
-  .tabela__linha td {
+  .tabela-linha td {
     padding: var(--space-sm) var(--space-sm) var(--space-xs);
     font-size: var(--text-13);
   }
 
-  .tabela__tanques td { padding: 0 var(--space-sm) var(--space-sm); }
-  .tabela__tanques-conteudo { gap: var(--space-xs) var(--space-sm); }
-  .tabela__tanques-rotulo { font-size: var(--text-11); }
+  .tabela-tanques td { padding: 0 var(--space-sm) var(--space-sm); }
+  .tabela-tanques-conteudo { gap: var(--space-xs) var(--space-sm); }
+  .tabela-tanques-rotulo { font-size: var(--text-11); }
 
   .tag-tanque {
     height: 1.5rem;
@@ -319,11 +319,11 @@
     font-size: var(--text-12);
   }
 
-  .tabela__link { font-size: var(--text-13); }
+  .tabela-link { font-size: var(--text-13); }
 
   .lista-desvios { gap: var(--space-sm); }
-  .desvio-barra__nome,
-  .desvio-barra__contagem,
+  .desvio-barra-nome,
+  .desvio-barra-contagem,
   .desvios-mais { font-size: var(--text-12); }
   .barra--grossa { height: 0.625rem; }
 
@@ -333,4 +333,3 @@
     font-size: var(--text-12);
   }
 }
-

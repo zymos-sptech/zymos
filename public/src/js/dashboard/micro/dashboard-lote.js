@@ -295,12 +295,9 @@ function atualizarKPIAlerta(lote, cerveja, leiturasLote) {
     }
   }
 
-  if (tagTexto) {
-    tagsEl.innerHTML =
-      '<span class="tag"><span class="tag__ponto tag__ponto--alerta"></span>' +
-      tagTexto +
-      "</span>";
-  } else {
+  if(tagTexto){
+    tagsEl.innerHTML = '<span class="tag"><span class="tag-ponto tag-ponto--alerta"></span>' + tagTexto + "</span>";
+  }else{
     tagsEl.innerHTML = "";
   }
 
