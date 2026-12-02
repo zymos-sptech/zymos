@@ -16,44 +16,44 @@ const modal = `
       </div>
       <div class="modal-corpo">
         <div class="suporte-campo-grupo">
-          <label class="suporte-campo-rotulo" for="iptEmail">Seu email *</label>
+          <label class="suporte-campo-rotulo" for="iptEmailSuporte">Seu email *</label>
           <input
             class="suporte-campo-input"
             type="email"
-            id="iptEmail"
-            name="iptEmail"
+            id="iptEmailSuporte"
+            name="iptEmailSuporte"
             placeholder="Ex: zymos@suporte.com"
             required
           />
-          <p class="suporte-erro" id="erroEmail"></p>
+          <p class="suporte-erro" id="erroEmailSuporte"></p>
         </div>
 
         <div class="suporte-campo-grupo">
-          <label class="suporte-campo-rotulo" for="iptTitulo">Título *</label>
+          <label class="suporte-campo-rotulo" for="iptTituloSuporte">Título *</label>
           <input
             class="suporte-campo-input"
             type="text"
-            id="iptTitulo"
-            name="iptTitulo"
+            id="iptTituloSuporte"
+            name="iptTituloSuporte"
             placeholder="Ex: Os dados da Dashboard não carregam."
             required
           />
-          <p class="suporte-erro" id="erroTitulo"></p>
+          <p class="suporte-erro" id="erroTituloSuporte"></p>
         </div>
 
         <div class="suporte-campo-grupo">
-          <label class="suporte-campo-rotulo" for="iptDescricao"
+          <label class="suporte-campo-rotulo" for="iptDescricaoSuporte"
             >Descrição *</label
           >
           <textarea
             class="suporte-campo-texto-area"
-            id="iptDescricao"
-            name="iptDescricao"
+            id="iptDescricaoSuporte"
+            name="iptDescricaoSuporte"
             rows="4"
             placeholder="Descreva o problema que você está enfrentando..."
             required
           ></textarea>
-          <p class="suporte-erro" id="erroDescricao"></p>
+          <p class="suporte-erro" id="erroDescricaoSuporte"></p>
         </div>
         <button onclick="criarChamado()" type="button" class="suporte-botao-enviar">Enviar chamado</button>
       </div>
@@ -62,7 +62,7 @@ const modal = `
 
 window.openModalSuporte = () => {
   modalSuporte.innerHTML = modal;
-  const iptEmail = document.getElementById("iptEmail");
+  const iptEmail = modalSuporte.querySelector("#iptEmailSuporte");
 
   if (iptEmail) {
     iptEmail.value = sessionStorage.getItem("EMAIL") || "";
@@ -88,9 +88,9 @@ function validarCamposChamado(iptEmail, iptTitulo, iptDescricao) {
   const titulo = iptTitulo.value.trim();
   const descricao = iptDescricao.value.trim();
 
-  const erroEmail = document.getElementById("erroEmail");
-  const erroTitulo = document.getElementById("erroTitulo");
-  const erroDescricao = document.getElementById("erroDescricao");
+  const erroEmail = modalSuporte.querySelector("#erroEmailSuporte");
+  const erroTitulo = modalSuporte.querySelector("#erroTituloSuporte");
+  const erroDescricao = modalSuporte.querySelector("#erroDescricaoSuporte");
 
   let msgEmail = "";
   if (email === "") {
@@ -115,9 +115,9 @@ function validarCamposChamado(iptEmail, iptTitulo, iptDescricao) {
 }
 
 async function criarChamado() {
-  const iptEmail = document.getElementById("iptEmail");
-  const iptTitulo = document.getElementById("iptTitulo");
-  const iptDescricao = document.getElementById("iptDescricao");
+  const iptEmail = modalSuporte.querySelector("#iptEmailSuporte");
+  const iptTitulo = modalSuporte.querySelector("#iptTituloSuporte");
+  const iptDescricao = modalSuporte.querySelector("#iptDescricaoSuporte");
   const dados = validarCamposChamado(iptEmail, iptTitulo, iptDescricao);
   if (!dados) {
     const primeiroInvalido = modalSuporte.querySelector(".invalido");
@@ -131,6 +131,7 @@ async function criarChamado() {
 
   try {
     const response = await createChamado(email, titulo, descricao);
+    console.log(response, "response");
     if (response) {
       window.closeModalSuporte();
       exibirNotificacao(
