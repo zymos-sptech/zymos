@@ -10,7 +10,7 @@ async function criarCargo(nome, permissao) {
 }
 
 async function listarCargo() {
-  var sql = `SELECT id, nome, permisionamento FROM vw_cargo;`;
+  var sql = `SELECT id, nome, permissionamento FROM vw_cargo;`;
 
   return database.executar(sql);
 }
@@ -23,9 +23,9 @@ async function buscarCargo(cargoId) {
   return database.executar(sql);
 }
 
-async function atualizarCargo(cargoId, nome, permisionamento) {
+async function atualizarCargo(cargoId, nome, permissionamento) {
   var sql = `
-    UPDATE cargo SET nome = '${nome}', permisionamento = ${permisionamento} WHERE id = ${cargoId};
+    UPDATE cargo SET nome = '${nome}', permissionamento = ${permissionamento} WHERE id = ${cargoId};
   `;
 
   return database.executar(sql);
