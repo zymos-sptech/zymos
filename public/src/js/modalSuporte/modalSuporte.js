@@ -131,7 +131,6 @@ async function criarChamado() {
 
   try {
     const response = await createChamado(email, titulo, descricao);
-    console.log(response, "response");
     if (response) {
       window.closeModalSuporte();
       exibirNotificacao(

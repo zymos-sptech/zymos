@@ -1,7 +1,6 @@
 import request from "../request.js";
 
 export async function createChamado(email, titulo, descricao) {
-  console.log("entrou no fetch")
   const body = {
     summary: titulo,
     description: descricao,
