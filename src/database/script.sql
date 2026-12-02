@@ -630,4 +630,577 @@ ORDER BY p.dt_entrada DESC LIMIT 1;
 -- 	se alerta	insert alerta (se necessario)	POST
 -- 	se voltar pra ideal	update alerta 			PATCH (inserir dt_resolucao --> NOW() )
 
+-- Usada nas consultas por empresa e por unidade
+CREATE OR REPLACE VIEW vw_alerta_detalhado AS
+SELECT
+    a.id,
+    a.fk_leitura,
+    a.fk_tipo_alerta,
+    ta.nome AS tipo_alerta,
+    a.descricao,
+    a.dt_alerta,
+    a.dt_resolucao,
+    CASE
+        WHEN a.dt_resolucao IS NULL THEN 'Aberto'
+        ELSE 'Resolvido'
+    END AS status_alerta,
+    CAST(ls.temperatura AS DOUBLE) AS temperatura,
+    ls.fk_lote,
+    l.codigo AS codigo_lote,
+    l.volume_litros,
+    ls.fk_tanque,
+    t.nome AS nome_tanque,
+    t.fk_unidade,
+    un.nome AS nome_unidade,
+    un.fk_empresa
+FROM alerta AS a
+    INNER JOIN tipo_alerta AS ta
+        ON ta.id = a.fk_tipo_alerta
+    INNER JOIN leitura_sensor AS ls
+        ON ls.id = a.fk_leitura
+    INNER JOIN lote AS l
+        ON l.id = ls.fk_lote
+    INNER JOIN tanque AS t
+        ON t.id = ls.fk_tanque
+    INNER JOIN unidade AS un
+        ON un.id = t.fk_unidade;
 
+
+-- Usada na consulta por lote
+CREATE OR REPLACE VIEW vw_alerta_lote AS
+SELECT
+    a.id,
+    a.fk_leitura,
+    ls.fk_lote,
+    l.codigo AS codigo_lote,
+    ls.fk_tanque,
+    t.nome AS nome_tanque,
+    a.fk_tipo_alerta,
+    CASE
+        WHEN a.fk_tipo_alerta = 2 THEN 'Temperatura acima do ideal'
+        ELSE 'Temperatura abaixo do ideal'
+    END AS tipo_alerta,
+    a.descricao,
+    CAST(ls.temperatura AS DOUBLE) AS temperatura,
+    CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
+    CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
+    CAST(
+        CASE
+            WHEN a.fk_tipo_alerta = 2 THEN ROUND(ls.temperatura - c.temperatura_max, 1)
+            WHEN a.fk_tipo_alerta = 1 THEN ROUND(c.temperatura_min - ls.temperatura, 1)
+            ELSE 0
+        END AS DOUBLE
+    ) AS desvio_graus,
+    a.dt_alerta,
+    a.dt_resolucao,
+    TIMESTAMPDIFF(MINUTE, a.dt_alerta, a.dt_resolucao) AS duracao_minutos,
+    CASE
+        WHEN a.dt_resolucao IS NULL THEN 'Aberto'
+        ELSE 'Resolvido'
+    END AS status_alerta
+FROM alerta AS a
+    INNER JOIN leitura_sensor AS ls
+        ON ls.id = a.fk_leitura
+    INNER JOIN lote AS l
+        ON l.id = ls.fk_lote
+    INNER JOIN cerveja AS c
+        ON c.id = l.fk_cerveja
+    INNER JOIN tanque AS t
+        ON t.id = ls.fk_tanque;
+        
+CREATE OR REPLACE VIEW vw_cargo AS
+SELECT
+    id,
+    nome,
+    permisionamento
+FROM cargo;
+
+CREATE OR REPLACE VIEW vw_cerveja_empresa AS
+SELECT
+    c.id,
+    c.fk_tipo_cerveja,
+    c.fk_levedura,
+    c.fk_usuario_criador,
+    c.nome,
+    c.temperatura_min,
+    c.temperatura_max,
+    c.tempo_fermentacao_dias,
+    u.fk_empresa
+FROM cerveja AS c
+    INNER JOIN usuario AS u
+        ON u.id = c.fk_usuario_criador;
+        
+CREATE OR REPLACE VIEW vw_empresa AS
+SELECT
+    id
+FROM empresa;
+
+-- buscarSensor
+CREATE OR REPLACE VIEW vw_sensor AS
+SELECT
+    id,
+    fk_unidade,
+    fk_status_sensor
+FROM sensor;
+
+
+-- buscarLote
+CREATE OR REPLACE VIEW vw_lote AS
+SELECT
+    id
+FROM lote;
+
+
+-- buscarLoteAtivo
+CREATE OR REPLACE VIEW vw_lote_ativo AS
+SELECT
+    s.id AS fk_sensor,
+    l.id AS idLote,
+    l.codigo AS lote,
+    t.id AS idTanque,
+    t.nome AS tanque,
+    CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
+    CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
+    p.dt_entrada
+FROM sensor AS s
+    INNER JOIN producao AS p
+        ON p.fk_sensor = s.id
+    INNER JOIN lote AS l
+        ON l.id = p.fk_lote
+    INNER JOIN tanque AS t
+        ON t.id = p.fk_tanque
+    INNER JOIN cerveja AS c
+        ON c.id = l.fk_cerveja
+WHERE l.fk_status_lote = 1
+    AND p.dt_entrada <= NOW()
+    AND (p.dt_saida IS NULL OR p.dt_saida >= NOW());
+
+
+-- listar, listarPorLote e listarPorUnidade
+CREATE OR REPLACE VIEW vw_leitura_sensor AS
+SELECT
+    ls.id,
+    ls.fk_lote,
+    ls.fk_tanque,
+    l.codigo AS lote,
+    c.nome AS cerveja,
+    t.nome AS tanque,
+    t.fk_unidade,
+    CAST(ls.temperatura AS DOUBLE) AS temperatura,
+    CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
+    CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
+    ls.dt_medicao,
+    p.dt_entrada,
+    p.dt_saida
+FROM leitura_sensor AS ls
+    INNER JOIN producao AS p
+        ON p.fk_lote = ls.fk_lote AND p.fk_tanque = ls.fk_tanque
+    INNER JOIN lote AS l
+        ON l.id = ls.fk_lote
+    INNER JOIN cerveja AS c
+        ON c.id = l.fk_cerveja
+    INNER JOIN tanque AS t
+        ON t.id = ls.fk_tanque;
+
+-- historico
+CREATE OR REPLACE VIEW vw_historico_lote AS
+SELECT
+    l.id,
+    CONCAT('Lote ', l.codigo) AS nome,
+    c.nome AS tipo,
+    tc.tipo AS estilo,
+    CAST(c.temperatura_min AS DOUBLE) AS faixa_min,
+    CAST(c.temperatura_max AS DOUBLE) AS faixa_max,
+    c.tempo_fermentacao_dias AS duracao,
+    COALESCE(
+        (
+            SELECT JSON_ARRAYAGG(d.temp_media)
+            FROM (
+                SELECT ROUND(AVG(ls.temperatura), 1) AS temp_media
+                FROM leitura_sensor AS ls
+                WHERE ls.fk_lote = l.id
+                GROUP BY DATEDIFF(ls.dt_medicao, l.dt_inicio)
+                ORDER BY DATEDIFF(ls.dt_medicao, l.dt_inicio) ASC
+            ) AS d
+        ),
+        JSON_ARRAY()
+    ) AS data,
+    COALESCE(
+        (
+            SELECT JSON_ARRAYAGG(h.temp_media)
+            FROM (
+                SELECT ROUND(AVG(ls2.temperatura), 1) AS temp_media
+                FROM leitura_sensor AS ls2
+                WHERE ls2.fk_lote = l.id
+                    AND ls2.dt_medicao >= DATE_SUB(
+                        (SELECT MAX(ls3.dt_medicao)
+                         FROM leitura_sensor AS ls3
+                         WHERE ls3.fk_lote = l.id),
+                        INTERVAL 24 HOUR
+                    )
+                GROUP BY DATE_FORMAT(ls2.dt_medicao, '%Y-%m-%d %H:00:00')
+                ORDER BY DATE_FORMAT(ls2.dt_medicao, '%Y-%m-%d %H:00:00') ASC
+            ) AS h
+        ),
+        JSON_ARRAY()
+    ) AS data_24h
+FROM lote AS l
+    INNER JOIN cerveja AS c
+        ON c.id = l.fk_cerveja
+    INNER JOIN tipo_cerveja AS tc
+        ON tc.id = c.fk_tipo_cerveja;
+        
+CREATE OR REPLACE VIEW vw_levedura AS
+SELECT
+    id,
+    nome
+FROM levedura;
+
+-- listarLotes, listarLotesPorEmpresa, listarLotesPorUnidade e buscarLote
+CREATE OR REPLACE VIEW vw_lote_detalhado AS
+SELECT
+    l.id,
+    l.codigo,
+    l.volume_litros,
+    l.fk_cerveja,
+    c.nome AS cerveja,
+    c.fk_tipo_cerveja,
+    tc.tipo AS estilo,
+    c.fk_levedura,
+    lv.nome AS levedura,
+    CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
+    CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
+    c.tempo_fermentacao_dias,
+    l.fk_unidade,
+    un.nome AS nome_unidade,
+    (
+        SELECT p.fk_tanque
+        FROM producao AS p
+        WHERE p.fk_lote = l.id
+        ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
+        LIMIT 1
+    ) AS fk_tanque,
+    (
+        SELECT t.nome
+        FROM producao AS p
+        INNER JOIN tanque AS t
+            ON t.id = p.fk_tanque
+        WHERE p.fk_lote = l.id
+        ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
+        LIMIT 1
+    ) AS nome_tanque,
+    l.fk_usuario_criador,
+    u.nome AS usuario_criador,
+    l.fk_status_lote,
+    sl.nome AS status_lote,
+    l.dt_inicio,
+    l.dt_fim,
+    DATE_ADD(l.dt_inicio, INTERVAL c.tempo_fermentacao_dias DAY) AS dt_termino_previsto,
+    (
+        SELECT ROUND(
+            (SUM(CASE
+                    WHEN ls.temperatura BETWEEN c.temperatura_min AND c.temperatura_max THEN 1
+                    ELSE 0
+                END) / COUNT(*)) * 100,
+            1
+        )
+        FROM leitura_sensor AS ls
+        WHERE ls.fk_lote = l.id
+    ) AS aderencia_termica,
+    un.fk_empresa
+FROM lote AS l
+    INNER JOIN cerveja AS c
+        ON c.id = l.fk_cerveja
+    INNER JOIN tipo_cerveja AS tc
+        ON tc.id = c.fk_tipo_cerveja
+    INNER JOIN levedura AS lv
+        ON lv.id = c.fk_levedura
+    INNER JOIN unidade AS un
+        ON un.id = l.fk_unidade
+    INNER JOIN usuario AS u
+        ON u.id = l.fk_usuario_criador
+    INNER JOIN status_lote AS sl
+        ON sl.id = l.fk_status_lote;
+
+
+-- contarProducoesDoLote
+CREATE OR REPLACE VIEW vw_producao_lote AS
+SELECT
+    fk_lote
+FROM producao;
+
+CREATE OR REPLACE VIEW vw_plano AS
+SELECT
+    id,
+    nome,
+    tanques_min,
+    tanques_max,
+    valor_setup_tanque,
+    valor_mensal_tanque
+FROM plano;
+
+-- listarProducoes, listarProducoesPorLote e listarProducoesPorUnidade
+CREATE OR REPLACE VIEW vw_producao_detalhada AS
+SELECT
+    p.fk_lote,
+    p.fk_sensor,
+    l.codigo AS lote,
+    p.fk_tanque,
+    t.nome AS tanque,
+    c.nome AS cerveja,
+    t.fk_unidade,
+    p.dt_entrada,
+    p.dt_saida
+FROM producao AS p
+    INNER JOIN lote AS l
+        ON l.id = p.fk_lote
+    INNER JOIN tanque AS t
+        ON t.id = p.fk_tanque
+    INNER JOIN sensor AS s
+        ON s.id = p.fk_sensor
+    INNER JOIN cerveja AS c
+        ON c.id = l.fk_cerveja;
+
+
+-- buscarProducao
+CREATE OR REPLACE VIEW vw_producao AS
+SELECT
+    fk_lote,
+    fk_tanque,
+    dt_entrada,
+    dt_saida
+FROM producao;
+
+
+-- buscarTanque
+CREATE OR REPLACE VIEW vw_tanque AS
+SELECT
+    id
+FROM tanque;
+
+
+-- buscarUnidade
+CREATE OR REPLACE VIEW vw_unidade AS
+SELECT
+    id,
+    fk_status_unidade,
+    quantidade_tanques
+FROM unidade;
+
+
+-- buscarStatusSensor
+CREATE OR REPLACE VIEW vw_status_sensor AS
+SELECT
+    id,
+    nome
+FROM status_sensor;
+
+
+-- buscarPorId
+CREATE OR REPLACE VIEW vw_sensor_resumo AS
+SELECT
+    s.id,
+    s.fk_unidade,
+    s.fk_status_sensor,
+    (
+        SELECT COUNT(*)
+        FROM leitura_sensor AS ls
+        INNER JOIN producao AS p
+            ON p.fk_lote = ls.fk_lote AND p.fk_tanque = ls.fk_tanque
+        WHERE p.fk_sensor = s.id
+    ) AS leituras,
+    (
+        SELECT COUNT(*)
+        FROM producao AS p
+        WHERE p.fk_sensor = s.id AND p.dt_saida IS NULL
+    ) AS producoes_ativas,
+    (
+        SELECT COUNT(*)
+        FROM producao AS p
+        WHERE p.fk_sensor = s.id
+    ) AS producoes_historico
+FROM sensor AS s;
+
+
+-- listarPorUnidade e listarPorEmpresa
+CREATE OR REPLACE VIEW vw_sensor_detalhado AS
+SELECT
+    s.id,
+    s.id AS idSensor,
+    s.fk_unidade,
+    s.fk_status_sensor,
+    ss.nome AS status_sensor,
+    s.modelo,
+    s.dt_instalacao,
+    p.fk_tanque,
+    t.nome AS tanque,
+    p.fk_lote,
+    l.codigo AS lote,
+    u.fk_empresa
+FROM sensor AS s
+    INNER JOIN unidade AS u
+        ON u.id = s.fk_unidade
+    INNER JOIN status_sensor AS ss
+        ON ss.id = s.fk_status_sensor
+    LEFT JOIN producao AS p
+        ON p.fk_sensor = s.id AND p.dt_saida IS NULL
+    LEFT JOIN tanque AS t
+        ON t.id = p.fk_tanque
+    LEFT JOIN lote AS l
+        ON l.id = p.fk_lote AND l.fk_status_lote = 1;
+        
+-- buscarUnidade
+CREATE OR REPLACE VIEW vw_unidade_tanques AS
+SELECT
+    u.id,
+    u.fk_status_unidade,
+    u.quantidade_tanques,
+    p.tanques_max,
+    (
+        SELECT COUNT(*)
+        FROM tanque AS t
+        WHERE t.fk_unidade = u.id
+    ) AS tanques_unidade,
+    (
+        SELECT COUNT(*)
+        FROM tanque AS t
+        INNER JOIN unidade AS u2
+            ON u2.id = t.fk_unidade
+        WHERE u2.fk_empresa = u.fk_empresa
+    ) AS tanques_empresa
+FROM unidade AS u
+    INNER JOIN empresa AS e
+        ON e.id = u.fk_empresa
+    INNER JOIN plano AS p
+        ON p.id = e.fk_plano;
+
+
+-- buscarPorId
+CREATE OR REPLACE VIEW vw_tanque_resumo AS
+SELECT
+    t.id,
+    t.fk_unidade,
+    (
+        SELECT COUNT(*)
+        FROM producao AS p
+        INNER JOIN lote AS l
+            ON l.id = p.fk_lote
+        WHERE p.fk_tanque = t.id
+            AND p.dt_saida IS NULL
+            AND l.fk_status_lote = 1
+    ) AS lotes_ativos,
+    (
+        SELECT COUNT(*)
+        FROM producao AS p
+        WHERE p.fk_tanque = t.id
+    ) AS producoes
+FROM tanque AS t;
+
+
+-- buscarPorNome e buscarTanque (model de produção)
+CREATE OR REPLACE VIEW vw_tanque AS
+SELECT
+    id,
+    fk_unidade,
+    nome
+FROM tanque;
+
+
+-- listarPorUnidade e listarPorTanque
+CREATE OR REPLACE VIEW vw_tanque_producao AS
+SELECT
+    t.id,
+    t.id AS idTanque,
+    t.fk_unidade,
+    t.fk_usuario_criador,
+    t.nome,
+    t.capacidade,
+    t.fk_status_tanque,
+    st.nome AS status_tanque,
+    l.id AS fk_lote,
+    l.codigo AS lote,
+    c.id AS fk_cerveja,
+    c.nome AS cerveja
+FROM tanque AS t
+    INNER JOIN status_tanque AS st
+        ON st.id = t.fk_status_tanque
+    LEFT JOIN producao AS p
+        ON p.fk_tanque = t.id AND p.dt_saida IS NULL
+    LEFT JOIN lote AS l
+        ON l.id = p.fk_lote AND l.fk_status_lote = 1
+    LEFT JOIN cerveja AS c
+        ON c.id = l.fk_cerveja;
+
+
+-- listarTanqueEmpresa
+CREATE OR REPLACE VIEW vw_tanque_empresa AS
+SELECT
+    t.id,
+    t.id AS idTanque,
+    t.fk_unidade,
+    t.fk_usuario_criador,
+    t.fk_status_tanque,
+    st.nome AS status_tanque,
+    t.nome,
+    t.capacidade,
+    un.fk_empresa
+FROM tanque AS t
+    INNER JOIN unidade AS un
+        ON un.id = t.fk_unidade
+    INNER JOIN status_tanque AS st
+        ON st.id = t.fk_status_tanque;
+        
+CREATE OR REPLACE VIEW vw_tipo_cerveja AS
+SELECT
+    id,
+    tipo
+FROM tipo_cerveja;
+
+var database = require("../database/config");
+
+async function listarUnidadeEmpresa(empresaId) {
+  var sql = `
+    SELECT 
+        u.id, u.fk_empresa, fk_usuario_criador, u.fk_status_unidade,
+        u.quantidade_tanques, u.cnpj, u.nome, u.cidade, u.uf
+    FROM unidade u
+    WHERE u.fk_empresa = ${empresaId};
+    `;
+
+  return database.executar(sql);
+}
+
+module.exports = {
+  listarUnidadeEmpresa,
+};
+
+-- buscarUsuario
+CREATE OR REPLACE VIEW vw_usuario_detalhado AS
+SELECT
+    u.id,
+    u.nome,
+    u.email,
+    c.nome AS cargo,
+    e.id AS id_empresa,
+    e.nome AS empresa,
+    p.nome AS plano,
+    COUNT(un.id) AS qtd_unidade
+FROM usuario AS u
+    LEFT JOIN cargo AS c
+        ON c.id = u.fk_cargo
+    LEFT JOIN empresa AS e
+        ON e.id = u.fk_empresa
+    LEFT JOIN plano AS p
+        ON p.id = e.fk_plano
+    LEFT JOIN unidade AS un
+        ON un.fk_empresa = e.id
+GROUP BY u.id, u.nome, u.email, c.nome, e.id, e.nome, p.nome;
+
+
+-- autenticar
+CREATE OR REPLACE VIEW vw_usuario_autenticacao AS
+SELECT
+    id,
+    email,
+    senha
+FROM usuario;
