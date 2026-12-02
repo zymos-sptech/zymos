@@ -35,20 +35,20 @@
   flex-shrink: 0;
 }
 
-.topo__esquerda {
+.topo-esquerda {
   display: flex;
   align-items: center;
   gap: var(--space-md);
   min-width: 0;
 }
 
-.topo__divisor {
+.topo-divisor {
   font-size: var(--text-14);
   font-weight: var(--weight-regular);
   color: var(--color-border);
 }
 
-.topo__detalhes {
+.topo-detalhes {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
@@ -59,7 +59,7 @@
 }
 
 /* Seletor de lote no topo */
-.topo__seletor {
+.topo-seletor {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -67,7 +67,7 @@
   flex-shrink: 0;
 }
 
-.topo__seletor .filtro-select {
+.topo-seletor .filtro-select {
   width: 100%;
   height: 2.0625rem;
   padding-left: var(--space-sm);
@@ -85,7 +85,7 @@
   cursor: pointer;
 }
 
-.topo__seletor .filtro-seta {
+.topo-seletor .filtro-seta {
   position: absolute;
   right: var(--space-sm);
   top: 50%;
@@ -187,12 +187,12 @@
 
 /* Modo compacto */
 @media (max-width: 1700px) {
-  .painel__titulo {
+  .painel-titulo {
     font-size: var(--text-16);
   }
 
-  .painel__subtitulo,
-  .painel__rodape {
+  .painel-subtitulo,
+  .painel-rodape {
     font-size: var(--text-12);
   }
 }
@@ -345,7 +345,7 @@
   color: var(--color-text);
 }
 
-.modal-lote-overlay {
+.modal-detalhes-lote-overlay {
   position: fixed;
   inset: 0;
   background-color: color-mix(in srgb, var(--color-primary-dark) 25%, transparent);
@@ -358,11 +358,11 @@
   z-index: 999;
 }
 
-.modal-lote-overlay[hidden] {
+.modal-detalhes-lote-overlay[hidden] {
   display: none;
 }
 
-.modal-lote-caixa {
+.modal-detalhes-lote-caixa {
   width: 100%;
   max-width: calc(var(--sidebar-largura) * 2.65);
   background-color: var(--color-surface);
@@ -373,21 +373,21 @@
   overflow: hidden;
 }
 
-.modal-lote-cabecalho {
+.modal-detalhes-lote-cabecalho {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--space-md);
 }
 
-.modal-lote-titulo {
+.modal-detalhes-lote-titulo {
   font-family: var(--font-primary);
   font-size: var(--text-14);
   font-weight: var(--weight-bold);
   color: var(--color-text);
 }
 
-.modal-lote-fechar {
+.modal-detalhes-lote-fechar {
   background: transparent;
   border: none;
   color: var(--color-text-muted);
@@ -398,26 +398,26 @@
   border-radius: var(--radius-sm);
 }
 
-.modal-lote-fechar:hover {
+.modal-detalhes-lote-fechar:hover {
   background-color: var(--color-surface-muted);
   color: var(--color-text);
 }
 
-.modal-lote-grid {
+.modal-detalhes-lote-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-md) var(--space-sm);
   margin-bottom: var(--space-lg);
 }
 
-.modal-lote-campo {
+.modal-detalhes-lote-campo {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
   min-width: 0;
 }
 
-.modal-lote-rotulo {
+.modal-detalhes-lote-rotulo {
   font-family: var(--font-primary);
   font-size: var(--text-11);
   font-weight: var(--weight-bold);
@@ -425,7 +425,7 @@
   text-transform: uppercase;
 }
 
-.modal-lote-valor {
+.modal-detalhes-lote-valor {
   font-family: var(--font-primary);
   font-size: var(--text-13);
   font-weight: var(--weight-semibold);
@@ -433,21 +433,21 @@
   overflow-wrap: break-word;
 }
 
-.modal-lote-rodape {
+.modal-detalhes-lote-rodape {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
   flex-wrap: wrap;
 }
 
-.modal-lote-resumo {
+.modal-detalhes-lote-resumo {
   font-family: var(--font-primary);
   font-size: var(--text-13);
   font-weight: var(--weight-regular);
   color: var(--color-text-muted);
 }
 
-.modal-lote-status {
+.modal-detalhes-lote-status {
   background-color: var(--color-primary);
   color: var(--color-text-on-dark);
   font-family: var(--font-primary);

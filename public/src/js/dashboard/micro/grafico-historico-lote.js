@@ -33,7 +33,7 @@ function obterOuCriarElementosHistorico() {
   if(!controlesEl && painel){
     controlesEl = document.createElement("div");
     controlesEl.id = "comparativo-filtros";
-    let cabecalho = painel.querySelector(".painel__cabecalho");
+    let cabecalho = painel.querySelector(".painel-cabecalho");
     if(cabecalho){
       cabecalho.appendChild(controlesEl);
     }else{
@@ -69,7 +69,7 @@ function obterOuCriarElementosHistorico() {
   if(!rodapeEl && painel){
     rodapeEl = document.createElement("div");
     rodapeEl.id = "comparativo-rodape";
-    rodapeEl.className = "painel__rodape";
+    rodapeEl.className = "painel-rodape";
     painel.appendChild(rodapeEl);
   }
 
@@ -260,8 +260,8 @@ function calcularLimitesEixoY(tempMin, tempMax, serieAtual, serieRef) {
 function atualizarCabecalhoEControles(controlesEl, loteAtual, cerveja, candidatos, loteRef, lotes, leituras) {
   let painel = obterPainelHistorico();
   let subtituloEl = null;
-  if(painel){
-    subtituloEl = painel.querySelector(".painel__subtitulo");
+    if(painel){
+    subtituloEl = painel.querySelector(".painel-subtitulo");
   }
 
   let nomeReceita = "Receita";

@@ -638,11 +638,11 @@ function atualizarKPIs() {
     `${taxaOcupacao}% de ocupação`;
 
   document.getElementById("tag-lotes-ale").innerHTML = `
-        <span class="tag__ponto"></span>
+        <span class="tag-ponto"></span>
         ${lotesAle} Ale`;
 
   document.getElementById("tag-lotes-lager").innerHTML = `
-        <span class="tag__ponto"></span>
+        <span class="tag-ponto"></span>
         ${lotesLager} Lager`;
 
   // ========================================================
@@ -685,14 +685,14 @@ function atualizarKPIs() {
     cardAlertas.classList.remove("kpi-card--alerta");
   }
 
-  let tagsAlertas = cardAlertas.querySelector(".kpi-card__tags");
+  let tagsAlertas = cardAlertas.querySelector(".kpi-card-tags");
 
   tagsAlertas.innerHTML = `
         ${
           alertasAcima > 0
             ? `
             <span class="tag tag--alerta">
-                <span class="tag__ponto tag__ponto--alerta"></span>
+                <span class="tag-ponto tag-ponto--alerta"></span>
                 ${alertasAcima} Acima do ideal
             </span>`
             : ""
@@ -700,9 +700,8 @@ function atualizarKPIs() {
 
         ${
           alertasAbaixo > 0
-            ? `
             <span class="tag tag--alerta">
-                <span class="tag__ponto tag__ponto--alerta"></span>
+                <span class="tag-ponto tag-ponto--alerta"></span>
                 ${alertasAbaixo} Abaixo do ideal
             </span>`
             : ""
@@ -767,7 +766,7 @@ function atualizarKPIs() {
     let desvio = buscarDesvioAtual(tanqueMaisAntigo.id);
 
     document.getElementById("kpi-antigo-tag").innerHTML = `
-            <span class="tag__ponto tag__ponto--alerta"></span>
+            <span class="tag-ponto tag-ponto--alerta"></span>
             ${desvio == "Acima" ? "Acima do ideal" : "Abaixo do ideal"}
         `;
 
