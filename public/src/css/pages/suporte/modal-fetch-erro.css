@@ -1,0 +1,20 @@
+#modal-fetch:not(:empty) {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#modal-fetch .modal-alerta-rodape {
+  flex-wrap: wrap;
+}
+
+.modal-fetch-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}

@@ -1,3 +1,5 @@
+import { exibirNotificacao } from "../notificacao/notificacao.js";
+
 // URL base do backend
 const APP_HOST = window.APP_HOST || "localhost";
 const APP_PORT = window.APP_PORT || "3333";
@@ -16,6 +18,8 @@ export default async function request(endpoint, options = {}) {
     ...options.headers,
   };
 
+  let sessaoExpirada = false;
+
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
       ...options,
@@ -24,13 +28,14 @@ export default async function request(endpoint, options = {}) {
     });
 
     if (response.status === 401) {
+      sessaoExpirada = true;
       sessionStorage.clear();
       window.location.href = "/login.html";
       throw new Error("Sessão expirada. Faça login novamente.");
     }
 
     if (!response.ok) {
-      throw new Error(`Erro HTTP: ${response.status} - ${response.statusText}`);
+      exibirNotificacao("alerta", "Erro ao carregar os dados.");
     }
 
     if (response.status === 204) {
@@ -50,10 +55,22 @@ export default async function request(endpoint, options = {}) {
         endpoint,
         response: text,
       });
-
-      throw new Error(`O servidor retornou um JSON inválido: ${endpoint}`);
+      exibirNotificacao("alerta", "Erro ao carregar os dados.");
+      throw error;
     }
   } catch (error) {
+    if (!sessaoExpirada && endpoint !== "/helpdesk") {
+      if (error.name === "AbortError") {
+        window.openModalFetchErro?.(
+          "Tempo limite para tentar carregar os dados, tente novamente mais tarde. Ou entre em contato com o suporte.",
+        );
+      } else {
+        window.openModalFetchErro?.(
+          "Erro ao tentar carregar os dados, tente novamente mais tarde ou entre em contato com o nosso suporte.",
+        );
+      }
+    }
+
     if (error.name === "AbortError") {
       throw new Error(
         "Tempo limite de requisição excedido. Verifique sua conexão.",
