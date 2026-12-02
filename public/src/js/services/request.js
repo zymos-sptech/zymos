@@ -1,5 +1,3 @@
-import { exibirNotificacao } from "../notificacao/notificacao.js";
-
 // URL base do backend
 const APP_HOST = window.APP_HOST || "localhost";
 const APP_PORT = window.APP_PORT || "3333";
@@ -35,7 +33,7 @@ export default async function request(endpoint, options = {}) {
     }
 
     if (!response.ok) {
-      exibirNotificacao("alerta", "Erro ao carregar os dados.");
+      throw new Error(`Erro HTTP: ${response.status} - ${response.statusText}`);
     }
 
     if (response.status === 204) {
@@ -55,7 +53,6 @@ export default async function request(endpoint, options = {}) {
         endpoint,
         response: text,
       });
-      exibirNotificacao("alerta", "Erro ao carregar os dados.");
       throw error;
     }
   } catch (error) {
