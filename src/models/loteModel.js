@@ -18,64 +18,32 @@ function criarLote(
 async function listarLotes() {
   var sql = `
         SELECT
-            l.id,
-            l.codigo,
-            l.volume_litros,
-            l.fk_cerveja,
-            c.nome AS cerveja,
-            c.fk_tipo_cerveja,
-            tc.tipo AS estilo,
-            c.fk_levedura,
-            lv.nome AS levedura,
-            CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
-            CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
-            c.tempo_fermentacao_dias,
-            l.fk_unidade,
-            un.nome AS nome_unidade,
-            (
-                SELECT p.fk_tanque
-                FROM producao p
-                WHERE p.fk_lote = l.id
-                ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
-                LIMIT 1
-            ) AS fk_tanque,
-            (
-                SELECT t.nome
-                FROM producao p
-                JOIN tanque t ON t.id = p.fk_tanque
-                WHERE p.fk_lote = l.id
-                ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
-                LIMIT 1
-            ) AS nome_tanque,
-            l.fk_usuario_criador,
-            u.nome AS usuario_criador,
-            l.fk_status_lote,
-            sl.nome AS status_lote,
-            l.dt_inicio,
-            l.dt_fim,
-            DATE_ADD(l.dt_inicio, INTERVAL c.tempo_fermentacao_dias DAY) AS dt_termino_previsto,
-            (
-                SELECT ROUND(
-                    (SUM(CASE WHEN ls.temperatura BETWEEN c.temperatura_min AND c.temperatura_max THEN 1 ELSE 0 END) / COUNT(*)) * 100,
-                    1
-                )
-                FROM leitura_sensor ls
-                WHERE ls.fk_lote = l.id
-            ) AS aderencia_termica
-        FROM lote AS l
-        JOIN cerveja AS c
-            ON c.id = l.fk_cerveja
-        JOIN tipo_cerveja AS tc
-            ON tc.id = c.fk_tipo_cerveja
-        JOIN levedura AS lv
-            ON lv.id = c.fk_levedura
-        JOIN unidade AS un
-            ON un.id = l.fk_unidade
-        JOIN usuario AS u
-            ON u.id = l.fk_usuario_criador
-        JOIN status_lote AS sl
-            ON sl.id = l.fk_status_lote
-        ORDER BY l.dt_inicio DESC;
+            id,
+            codigo,
+            volume_litros,
+            fk_cerveja,
+            cerveja,
+            fk_tipo_cerveja,
+            estilo,
+            fk_levedura,
+            levedura,
+            temperatura_min,
+            temperatura_max,
+            tempo_fermentacao_dias,
+            fk_unidade,
+            nome_unidade,
+            fk_tanque,
+            nome_tanque,
+            fk_usuario_criador,
+            usuario_criador,
+            fk_status_lote,
+            status_lote,
+            dt_inicio,
+            dt_fim,
+            dt_termino_previsto,
+            aderencia_termica
+        FROM vw_lote_detalhado
+        ORDER BY dt_inicio DESC;
     `;
 
   return database.executar(sql);
@@ -84,65 +52,33 @@ async function listarLotes() {
 async function listarLotesPorEmpresa(idEmpresa) {
   var sql = `
         SELECT
-            l.id,
-            l.codigo,
-            l.volume_litros,
-            l.fk_cerveja,
-            c.nome AS cerveja,
-            c.fk_tipo_cerveja,
-            tc.tipo AS estilo,
-            c.fk_levedura,
-            lv.nome AS levedura,
-            CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
-            CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
-            c.tempo_fermentacao_dias,
-            l.fk_unidade,
-            un.nome AS nome_unidade,
-            (
-                SELECT p.fk_tanque
-                FROM producao p
-                WHERE p.fk_lote = l.id
-                ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
-                LIMIT 1
-            ) AS fk_tanque,
-            (
-                SELECT t.nome
-                FROM producao p
-                JOIN tanque t ON t.id = p.fk_tanque
-                WHERE p.fk_lote = l.id
-                ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
-                LIMIT 1
-            ) AS nome_tanque,
-            l.fk_usuario_criador,
-            u.nome AS usuario_criador,
-            l.fk_status_lote,
-            sl.nome AS status_lote,
-            l.dt_inicio,
-            l.dt_fim,
-            DATE_ADD(l.dt_inicio, INTERVAL c.tempo_fermentacao_dias DAY) AS dt_termino_previsto,
-            (
-                SELECT ROUND(
-                    (SUM(CASE WHEN ls.temperatura BETWEEN c.temperatura_min AND c.temperatura_max THEN 1 ELSE 0 END) / COUNT(*)) * 100,
-                    1
-                )
-                FROM leitura_sensor ls
-                WHERE ls.fk_lote = l.id
-            ) AS aderencia_termica
-        FROM lote AS l
-        JOIN cerveja AS c
-            ON c.id = l.fk_cerveja
-        JOIN tipo_cerveja AS tc
-            ON tc.id = c.fk_tipo_cerveja
-        JOIN levedura AS lv
-            ON lv.id = c.fk_levedura
-        JOIN unidade AS un
-            ON un.id = l.fk_unidade
-        JOIN usuario AS u
-            ON u.id = l.fk_usuario_criador
-        JOIN status_lote AS sl
-            ON sl.id = l.fk_status_lote
-        WHERE un.fk_empresa = ${idEmpresa}
-        ORDER BY l.dt_inicio DESC;
+            id,
+            codigo,
+            volume_litros,
+            fk_cerveja,
+            cerveja,
+            fk_tipo_cerveja,
+            estilo,
+            fk_levedura,
+            levedura,
+            temperatura_min,
+            temperatura_max,
+            tempo_fermentacao_dias,
+            fk_unidade,
+            nome_unidade,
+            fk_tanque,
+            nome_tanque,
+            fk_usuario_criador,
+            usuario_criador,
+            fk_status_lote,
+            status_lote,
+            dt_inicio,
+            dt_fim,
+            dt_termino_previsto,
+            aderencia_termica
+        FROM vw_lote_detalhado
+        WHERE fk_empresa = ${idEmpresa}
+        ORDER BY dt_inicio DESC;
     `;
 
   return database.executar(sql);
@@ -151,65 +87,33 @@ async function listarLotesPorEmpresa(idEmpresa) {
 async function listarLotesPorUnidade(idUnidade) {
   var sql = `
         SELECT
-            l.id,
-            l.codigo,
-            l.volume_litros,
-            l.fk_cerveja,
-            c.nome AS cerveja,
-            c.fk_tipo_cerveja,
-            tc.tipo AS estilo,
-            c.fk_levedura,
-            lv.nome AS levedura,
-            CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
-            CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
-            c.tempo_fermentacao_dias,
-            l.fk_unidade,
-            un.nome AS nome_unidade,
-            (
-                SELECT p.fk_tanque
-                FROM producao p
-                WHERE p.fk_lote = l.id
-                ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
-                LIMIT 1
-            ) AS fk_tanque,
-            (
-                SELECT t.nome
-                FROM producao p
-                JOIN tanque t ON t.id = p.fk_tanque
-                WHERE p.fk_lote = l.id
-                ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
-                LIMIT 1
-            ) AS nome_tanque,
-            l.fk_usuario_criador,
-            u.nome AS usuario_criador,
-            l.fk_status_lote,
-            sl.nome AS status_lote,
-            l.dt_inicio,
-            l.dt_fim,
-            DATE_ADD(l.dt_inicio, INTERVAL c.tempo_fermentacao_dias DAY) AS dt_termino_previsto,
-            (
-                SELECT ROUND(
-                    (SUM(CASE WHEN ls.temperatura BETWEEN c.temperatura_min AND c.temperatura_max THEN 1 ELSE 0 END) / COUNT(*)) * 100,
-                    1
-                )
-                FROM leitura_sensor ls
-                WHERE ls.fk_lote = l.id
-            ) AS aderencia_termica
-        FROM lote AS l
-        JOIN cerveja AS c
-            ON c.id = l.fk_cerveja
-        JOIN tipo_cerveja AS tc
-            ON tc.id = c.fk_tipo_cerveja
-        JOIN levedura AS lv
-            ON lv.id = c.fk_levedura
-        JOIN unidade AS un
-            ON un.id = l.fk_unidade
-        JOIN usuario AS u
-            ON u.id = l.fk_usuario_criador
-        JOIN status_lote AS sl
-            ON sl.id = l.fk_status_lote
-        WHERE l.fk_unidade = ${idUnidade}
-        ORDER BY l.dt_inicio DESC;
+            id,
+            codigo,
+            volume_litros,
+            fk_cerveja,
+            cerveja,
+            fk_tipo_cerveja,
+            estilo,
+            fk_levedura,
+            levedura,
+            temperatura_min,
+            temperatura_max,
+            tempo_fermentacao_dias,
+            fk_unidade,
+            nome_unidade,
+            fk_tanque,
+            nome_tanque,
+            fk_usuario_criador,
+            usuario_criador,
+            fk_status_lote,
+            status_lote,
+            dt_inicio,
+            dt_fim,
+            dt_termino_previsto,
+            aderencia_termica
+        FROM vw_lote_detalhado
+        WHERE fk_unidade = ${idUnidade}
+        ORDER BY dt_inicio DESC;
     `;
 
   return database.executar(sql);
@@ -218,64 +122,32 @@ async function listarLotesPorUnidade(idUnidade) {
 async function buscarLote(loteId) {
   var sql = `
         SELECT
-            l.id,
-            l.codigo,
-            l.volume_litros,
-            l.fk_cerveja,
-            c.nome AS cerveja,
-            c.fk_tipo_cerveja,
-            tc.tipo AS estilo,
-            c.fk_levedura,
-            lv.nome AS levedura,
-            CAST(c.temperatura_min AS DOUBLE) AS temperatura_min,
-            CAST(c.temperatura_max AS DOUBLE) AS temperatura_max,
-            c.tempo_fermentacao_dias,
-            l.fk_unidade,
-            un.nome AS nome_unidade,
-            (
-                SELECT p.fk_tanque
-                FROM producao p
-                WHERE p.fk_lote = l.id
-                ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
-                LIMIT 1
-            ) AS fk_tanque,
-            (
-                SELECT t.nome
-                FROM producao p
-                JOIN tanque t ON t.id = p.fk_tanque
-                WHERE p.fk_lote = l.id
-                ORDER BY p.dt_saida IS NULL DESC, p.dt_entrada DESC
-                LIMIT 1
-            ) AS nome_tanque,
-            l.fk_usuario_criador,
-            u.nome AS usuario_criador,
-            l.fk_status_lote,
-            sl.nome AS status_lote,
-            l.dt_inicio,
-            l.dt_fim,
-            DATE_ADD(l.dt_inicio, INTERVAL c.tempo_fermentacao_dias DAY) AS dt_termino_previsto,
-            (
-                SELECT ROUND(
-                    (SUM(CASE WHEN ls.temperatura BETWEEN c.temperatura_min AND c.temperatura_max THEN 1 ELSE 0 END) / COUNT(*)) * 100,
-                    1
-                )
-                FROM leitura_sensor ls
-                WHERE ls.fk_lote = l.id
-            ) AS aderencia_termica
-        FROM lote AS l
-        JOIN cerveja AS c
-            ON c.id = l.fk_cerveja
-        JOIN tipo_cerveja AS tc
-            ON tc.id = c.fk_tipo_cerveja
-        JOIN levedura AS lv
-            ON lv.id = c.fk_levedura
-        JOIN unidade AS un
-            ON un.id = l.fk_unidade
-        JOIN usuario AS u
-            ON u.id = l.fk_usuario_criador
-        JOIN status_lote AS sl
-            ON sl.id = l.fk_status_lote
-        WHERE l.id = ${loteId};
+            id,
+            codigo,
+            volume_litros,
+            fk_cerveja,
+            cerveja,
+            fk_tipo_cerveja,
+            estilo,
+            fk_levedura,
+            levedura,
+            temperatura_min,
+            temperatura_max,
+            tempo_fermentacao_dias,
+            fk_unidade,
+            nome_unidade,
+            fk_tanque,
+            nome_tanque,
+            fk_usuario_criador,
+            usuario_criador,
+            fk_status_lote,
+            status_lote,
+            dt_inicio,
+            dt_fim,
+            dt_termino_previsto,
+            aderencia_termica
+        FROM vw_lote_detalhado
+        WHERE id = ${loteId};
     `;
 
   return database.executar(sql);
@@ -319,7 +191,7 @@ async function cancelarLote(loteId) {
 }
 
 async function contarProducoesDoLote(loteId) {
-  var sql = `SELECT COUNT(*) AS total FROM producao WHERE fk_lote = ${loteId};`;
+  var sql = `SELECT COUNT(*) AS total FROM vw_producao_lote WHERE fk_lote = ${loteId};`;
 
   return database.executar(sql);
 }

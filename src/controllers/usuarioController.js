@@ -5,6 +5,8 @@ var empresaModel = require("../models/empresaModel");
 async function criarUsuario(req, res) {
   const data = req.body;
 
+  console.log(data);
+
   const nome = data.nome;
   const email = data.email;
   const senha = data.senha;

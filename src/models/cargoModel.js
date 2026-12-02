@@ -10,14 +10,14 @@ async function criarCargo(nome, permissao) {
 }
 
 async function listarCargo() {
-  var sql = `SELECT id, nome, permisionamento FROM cargo;`;
+  var sql = `SELECT id, nome, permisionamento FROM vw_cargo;`;
 
   return database.executar(sql);
 }
 
 async function buscarCargo(cargoId) {
   var sql = `
-  SELECT id FROM cargo WHERE id = ${cargoId};
+  SELECT id FROM vw_cargo WHERE id = ${cargoId};
   `;
 
   return database.executar(sql);

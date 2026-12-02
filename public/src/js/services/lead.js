@@ -109,15 +109,16 @@ async function criarLead() {
         nomeEmpresa.value = "";
         descricaoLead.value = "";
         chkConsentimento.checked = false;
-        alert("Contato enviado com sucesso!");
+        exibirNotificacao("sucesso", "Contato enviado com sucesso!");
       } else {
         const textoErro = await response.text();
         console.log("Erro ao enviar contato:", textoErro);
+        exibirNotificacao("alerta", "Erro ao enviar contato.");
       }
     })
 
     .catch(function (erro) {
-      alert("Erro ao enviar contato.");
+      exibirNotificacao("alerta", "Erro ao enviar contato.");
       console.log(erro);
     });
 }

@@ -37,21 +37,21 @@ function simular() {
 
   // Verificação de campos preenchidos
   if (tipoCerveja == "") {
-    alert("Selecione o tipo da produção");
+    exibirNotificacao("alerta", "Selecione o tipo da produção");
   } else if (producaoLitros == "") {
-    alert("Insira o valor da produção");
+    exibirNotificacao("alerta", "Insira o valor da produção");
   } else if (producaoLitros <= 0) {
-    alert("A produção deve ser positiva");
+    exibirNotificacao("alerta", "A produção deve ser positiva");
   } else if (precoLitro == "") {
-    alert("Insira o valor de venda por litro");
+    exibirNotificacao("alerta", "Insira o valor de venda por litro");
   } else if (precoLitro <= 0) {
-    alert("O valor de venda por litro não pode ser negativo");
+    exibirNotificacao("alerta", "O valor de venda por litro não pode ser negativo");
   } else if (custoProducao == "") {
-    alert("Insira o custo de produção");
+    exibirNotificacao("alerta", "Insira o custo de produção");
   } else if (custoProducao <= 0) {
-    alert("O custo de produção não pode ser negativo");
+    exibirNotificacao("alerta", "O custo de produção não pode ser negativo");
   } else if (taxaDesperdicio < 0) {
-    alert("A taxa de descarte deve ser positiva");
+    exibirNotificacao("alerta", "A taxa de descarte deve ser positiva");
   } else {
     let litrosDesperdiciados = 0;
 

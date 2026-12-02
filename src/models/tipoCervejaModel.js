@@ -12,7 +12,7 @@ function criarTipoCerveja(tipo) {
 async function listarTiposCerveja() {
   var sql = `
         SELECT id, tipo
-        FROM tipo_cerveja
+        FROM vw_tipo_cerveja
         ORDER BY tipo;
     `;
 
@@ -22,7 +22,7 @@ async function listarTiposCerveja() {
 async function buscarTipoCerveja(tipoCervejaId) {
   var sql = `
         SELECT id, tipo
-        FROM tipo_cerveja
+        FROM vw_tipo_cerveja
         WHERE id = ${tipoCervejaId};
     `;
 

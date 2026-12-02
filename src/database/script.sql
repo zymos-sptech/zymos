@@ -358,7 +358,7 @@ INSERT INTO plano (nome, tanques_min, tanques_max, valor_setup_tanque, valor_men
 ('Padrao', 10, 49, 900.00, 240.00),
 ('Industrial', 50, NULL, 600.00, 190.00);
 
-INSERT INTO cargo (nome, permisionamento) VALUES
+INSERT INTO cargo (nome, permissionamento) VALUES
 ('Administrador', 1),
 ('Mestre Cervejeiro', 2),
 ('Operador', 3),

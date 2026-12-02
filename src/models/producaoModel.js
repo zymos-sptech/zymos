@@ -12,24 +12,16 @@ function criarProducao(loteId, tanqueId, sensorId) {
 async function listarProducoes() {
   var sql = `
         SELECT
-            p.fk_lote,
-            p.fk_sensor,
-            l.codigo AS lote,
-            p.fk_tanque,
-            t.nome AS tanque,
-            c.nome AS cerveja,
-            p.dt_entrada,
-            p.dt_saida
-        FROM producao AS p
-        JOIN lote AS l
-            ON l.id = p.fk_lote
-        JOIN tanque AS t
-            ON t.id = p.fk_tanque
-        JOIN sensor s 
-            ON s.id = p.fk_sensor
-        JOIN cerveja AS c
-            ON c.id = l.fk_cerveja
-        ORDER BY p.dt_entrada DESC;
+            fk_lote,
+            fk_sensor,
+            lote,
+            fk_tanque,
+            tanque,
+            cerveja,
+            dt_entrada,
+            dt_saida
+        FROM vw_producao_detalhada
+        ORDER BY dt_entrada DESC;
     `;
 
   return database.executar(sql);
@@ -38,22 +30,16 @@ async function listarProducoes() {
 async function listarProducoesPorLote(loteId) {
   var sql = `
         SELECT
-            p.fk_lote,
-            p.fk_sensor,
-            l.codigo AS lote,
-            p.fk_tanque,
-            t.nome AS tanque,
-            p.dt_entrada,
-            p.dt_saida
-        FROM producao AS p
-        JOIN lote AS l
-            ON l.id = p.fk_lote
-        JOIN tanque AS t
-            ON t.id = p.fk_tanque
-        JOIN sensor s
-            ON s.id = p.fk_sensor
-        WHERE p.fk_lote = ${loteId}
-        ORDER BY p.dt_entrada DESC;
+            fk_lote,
+            fk_sensor,
+            lote,
+            fk_tanque,
+            tanque,
+            dt_entrada,
+            dt_saida
+        FROM vw_producao_detalhada
+        WHERE fk_lote = ${loteId}
+        ORDER BY dt_entrada DESC;
     `;
 
   return database.executar(sql);
@@ -62,26 +48,18 @@ async function listarProducoesPorLote(loteId) {
 async function listarProducoesPorUnidade(unidadeId) {
   var sql = `
         SELECT
-            p.fk_lote,
-            p.fk_sensor,
-            l.codigo AS lote,
-            p.fk_tanque,
-            t.nome AS tanque,
-            c.nome AS cerveja,
-            t.fk_unidade,
-            p.dt_entrada,
-            p.dt_saida
-        FROM producao AS p
-        JOIN lote AS l
-            ON l.id = p.fk_lote
-        JOIN tanque AS t
-            ON t.id = p.fk_tanque
-        JOIN sensor s
-            ON s.id = p.fk_sensor
-        JOIN cerveja AS c
-            ON c.id = l.fk_cerveja
-        WHERE t.fk_unidade = ${unidadeId}
-        ORDER BY p.dt_entrada DESC;
+            fk_lote,
+            fk_sensor,
+            lote,
+            fk_tanque,
+            tanque,
+            cerveja,
+            fk_unidade,
+            dt_entrada,
+            dt_saida
+        FROM vw_producao_detalhada
+        WHERE fk_unidade = ${unidadeId}
+        ORDER BY dt_entrada DESC;
     `;
 
   return database.executar(sql);
@@ -90,7 +68,7 @@ async function listarProducoesPorUnidade(unidadeId) {
 async function buscarProducao(loteId, tanqueId) {
   var sql = `
         SELECT fk_lote, fk_tanque, dt_entrada, dt_saida
-        FROM producao
+        FROM vw_producao
         WHERE fk_lote = ${loteId} AND fk_tanque = ${tanqueId};
     `;
 
@@ -98,13 +76,13 @@ async function buscarProducao(loteId, tanqueId) {
 }
 
 async function buscarTanque(tanqueId) {
-  var sql = `SELECT id FROM tanque WHERE id = ${tanqueId};`;
+  var sql = `SELECT id FROM vw_tanque WHERE id = ${tanqueId};`;
 
   return database.executar(sql);
 }
 
 async function buscarLote(loteId) {
-  var sql = `SELECT id FROM lote WHERE id = ${loteId};`;
+  var sql = `SELECT id FROM vw_lote WHERE id = ${loteId};`;
 
   return database.executar(sql);
 }
