@@ -226,9 +226,12 @@ function atualizarKPIAlerta(lote, cerveja, leiturasLote) {
     return;
   }
 
-  let cardAlertaEl = valorEl.querySelector(".kpi-card");
-  let alertaAberto = buscarAlertaAbertoDoLote(lote, leiturasLote);
+  let cardAlertaEl = document.getElementById("kpi-alerta");
 
+  console.log(cardAlertaEl)
+
+  let alertaAberto = buscarAlertaAbertoDoLote(lote, leiturasLote);
+  console.log(alertaAberto)
   if (!alertaAberto) {
     if (cardAlertaEl) {
       cardAlertaEl.classList.remove("kpi-card--alerta");

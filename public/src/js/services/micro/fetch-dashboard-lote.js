@@ -37,7 +37,7 @@ export async function getLeituraSensorLote(loteId) {
 export async function carregarDashboardLote(idUnidade, idLote) {
   try {
     const urlParams = new URLSearchParams(window.location.search);
-    const unidadeURL = 1 || urlParams.get("unidade");
+    const unidadeURL = idUnidade || urlParams.get("unidade");
     console.log(unidadeURL)
     const loteURL = idLote || urlParams.get("lote");
 console.log(loteURL, "lote url")
