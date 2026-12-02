@@ -708,11 +708,11 @@ FROM alerta AS a
     INNER JOIN tanque AS t
         ON t.id = ls.fk_tanque;
         
-CREATE OR REPLACE VIEW vw_cargo AS
+CREATE OR REPLACE VIEW  vw_cargo AS
 SELECT
     id,
     nome,
-    permisionamento
+    permissionamento
 FROM cargo;
 
 CREATE OR REPLACE VIEW vw_cerveja_empresa AS
