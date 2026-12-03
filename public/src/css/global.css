@@ -1,73 +1,136 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;700;800&display=swap");
+
+/*
+  TOKENS GLOBAIS DO ZYMOS
+  Regra: ninguém escreve número solto no CSS dos componentes, só var(--nome).
+*/
 
 :root {
-  /* Tons Quentes / Acento / Alerta */
-  --color-accent: #d0a06f;
-  --color-accent-brown: #50453b;
-  --color-eyebrow-warm: #7d562c;
-  --color-accent-amber: #f0bd8a;
-  --color-alert-red: #c05230;
-  --color-alert-terracotta: #bd5934;
-  --color-alert-border: #e7ab95;
-  --color-alert-light: #fdf3ef;
-  --color-badge-desvio: #c57b56;
+  /* ---------- Cores ---------- */
+  --color-primary: #254567; /* azul dos KPIs, textos e títulos */
+  --color-primary-dark: #1a3346; /* trilho da barra dentro do KPI azul */
+  --color-accent: #d0a06f; /* laranja: alerta, barra de desvio, destaque */
+  --color-accent-dark: #50453b; /* marrom: tag sobre fundo laranja */
 
-  /* Tons de Verde */
+  --color-page: #FFFF; /* fundo da página */
+  --color-surface: #ffffff; /* fundo dos painéis */
+  --color-border: #E2E8F0; /* borda dos painéis */
+  --color-surface-muted: #e9edf1; /* cabeçalho da tabela, rodapé "tempo médio" */
+  --color-track: #eef0ea; /* trilho das barras em fundo branco */
+  --color-text: #254567;
+  --color-text-muted: #556c80; /* subtítulos e textos de apoio */
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: #d3deea; /* textos de apoio sobre fundo azul */
+  --color-border-on-dark: rgba(255, 255, 255, 0.14); /* bordas sobre fundo azul */
+  --color-surface-on-dark: rgba(255, 255, 255, 0.06); /* cards sobre fundo azul */
+  --color-page-alt: #f8fafc; /* fundo alternado das seções do site e rodapé dos modais */
+
+  /* Erro de formulário */
+  --color-erro: #c05230;
+  --color-erro-fundo: #fdf3ef;
+
+  --color-badge-bg: #e3f0ff; /* badges do topo (Plano, unidades) */
+  --color-badge-border: #d1e4ff; 
+  --color-tag-on-dark: rgba(255, 255, 255, 0.15);
+  --color-tag-on-accent: #50453b;
+
+  /* Paleta do site institucional (cores originais dos cards e seções) */
+  --color-accent-brown: #50453b; /* textos de apoio do site */
+  --color-eyebrow-warm: #7d562c; /* rótulo marrom acima de títulos */
+  --color-accent-amber: #f0bd8a; /* rótulo sobre fundo azul */
+  --color-accent-texto: #58370f; /* texto sobre card laranja */
+  --color-green-light: #F0F3F7; /* cards e banners verdes claros */
   --color-green-dark: #5a6b5e;
   --color-green-forest: #4e5f52;
-  --color-green-light: #e8efe6;
-  --color-green-sage-light: #d1dbd1;
-  --color-green-sage-dark: #4a5a4f;
-
-  /* Tons de Azul */
-  --color-blue-dark: #254567;
-  --color-blue-navy: #1a3346;
-  --color-blue-petroleum: #233e54;
-  --color-blue-active: #2b495d;
-  --color-blue-muted: #556c80;
-  --color-blue-medium: #d1e4ff;
+  --color-bg-sage-light: #F0F3F7; /* fundo dos ícones e cards sálvia */
+  --color-neutral-gray: #F0F3F7; /* seções e cards cinza esverdeado */
+  --color-neutral-light: #254567; /* selos, opções e cards claros */
+  --color-blue-medium: #d1e4ff; /* textos sobre fundo azul */
   --color-blue-light: #e3f0ff;
+  --color-blue-muted: #556c80;
+  --color-orange-light: #fbf2ea; /* etiqueta laranja clara */
 
-  --color-gray-dark: #718092;
+  /* KPIs */
+  --color-kpi-contexto: #d3deea; /* texto à direita do título, card azul */
+  --color-kpi-ponto: #9fb0c5; /* bolinha neutra das informações, card azul */
+  --color-kpi-alerta-texto: #3b2a17; /* texto e bolinhas no card laranja */
+  --color-kpi-alerta-contexto: #4a3520; /* texto à direita do título, card laranja */
+  --color-sucesso: #8fcfb0; /* barra de lote concluído */
+  --color-sucesso-forte: #4fae83; /* selo de "ok" e ponto do estado vazio */
+  --color-sucesso-fundo: #e7f5ee; /* fundo da pílula do estado vazio */
+  --color-sucesso-texto: #2f7a57; /* texto da pílula do estado vazio */
 
-  /* Tons Neutros / Fundo */
-  --color-neutral-base: #fffaef;
-  --color-neutral-light: #f6fbf3;
-  --color-neutral-gray: #d8ddd6;
-  --color-bg-sage-light: #f0f5ee;
-  --color-neutral-sand: #f5ede1;
-  --color-neutral-warm: #faf6ee;
-  --color-neutral-hover: #faf7f2;
-  --color-neutral-border: #ece5da;
-  --color-neutral-border-light: #efe8dd;
-  --color-text-muted: #8c8275;
-  --white: #fff;
+  /* ---------- Fontes ---------- */
+  --font-primary: "Outfit", sans-serif; /* textos e títulos */
+  --font-numeric: "Inter", sans-serif; /* só números grandes dos KPIs */
 
-  --color-orange-dark: #b8622c;
-  --color-orange-light: #fbf2ea;
+  /* Escala tipográfica (rem, base 16px) */
+  --text-9: 0.5625rem; /* 09 */
+  --text-10: 0.625rem; /* 10 */
+  --text-11: 0.6875rem; /* 11 */
+  --text-12: 0.75rem; /* 12 */
+  --text-13: 0.8125rem; /* 13 */
+  --text-14: 0.875rem; /* 14 */
+  --text-15: 0.9375rem; /* 15 */
+  --text-16: 1rem; /* 16 */
+  --text-17: 1.0625rem; /* 17 */
+  --text-18: 1.125rem; /* 18 */
+  --text-19: 1.1875rem; /* 19 */
+  --text-20: 1.25rem; /* 20 */
+  --text-21: 1.3125rem; /* 21 */
+  --text-22: 1.375rem; /* 22 */
+  --text-23: 1.4375rem; /* 23 */
+  --text-24: 1.5rem; /* 24 */
+  --text-27: 1.6875rem; /* 27 */
+  --text-30: 1.875rem; /* 30 */
+  --text-32: 2rem; /* 32 */
+  --text-40: 2.5rem; /* 40 */
+  --text-48: 3rem; /* 48 */
 
-  /* Cores Adicionais do Dashboard */
-  --color-track-dark: #201d1d;
-  --color-border-warm: #e2dbce;
-  --color-accent-soft: #fdfaf7;
-  --color-blue-slate: #4f6070;
-  --color-filter-pill-border: rgba(226, 232, 240, 0.7);
-  --color-filter-pill-bg: rgba(226, 232, 240, 0.6);
-  --color-gray-light: #eeeeee;
-  --color-table-header: #f4f3ef;
-  --color-text-light: #fcfaf6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
 
-  /* Tipografia */
-  --font-primary: "Outfit", sans-serif;
-  --font-titulo: "Epilogue", sans-serif;
+  /* ---------- Espaçamentos ---------- */
+  --space-2xs: 0.1875rem; /* 3 */
+  --space-xs: 0.3125rem; /* 5 */
+  --space-sm: 0.625rem; /* 10 */
+  --space-md: 0.9375rem; /* 15 */
+  --space-lg: 1.25rem; /* 20 */
+  --space-xl: 1.5rem; /* 24 */
+  --space-2xl: 2.5rem; /* 40 */
+  --space-3xl: 4.5rem; /* 72 */
 
-  /* Espaçamento */
-  --horizontal-margin: 5%;
+  /* ---------- Raios ---------- */
+  --radius-sm: 0.3125rem; /* 5: tags pequenas */
+  --radius-md: 0.625rem; /* 10: botões, badges, itens de alerta */
+  --radius-lg: 1rem; /* 16: cards KPI e moldura da tabela */
+  --radius-full: 9999px; /* barras e pontos */
+
+  /* ---------- Largura do conteúdo ----------*/
+  --conteudo-largura: 102.25rem;
+  --conteudo-desconto: calc(var(--sidebar-largura) + 2 * var(--space-md));
+
+  /* ---------- Sidebar (Figma) ---------- */
+  --sidebar-largura: 15.875rem; /* 254px aberta */
+  --sidebar-largura-fechada: 4.5625rem; /* 73px fechada */
+  --kpi-largura: calc(
+    (min(102.25rem, 100vw - var(--sidebar-largura) - 2 * var(--space-md)) - 3 * var(--space-md)) / 4
+  );
+  --kpi-altura: min(7.4rem, ((100dvh - 7.125rem) * 1.12 / 2.2 - 1.25rem) / 3);
+
+  /* ---------- Sombra ---------- */
+  --shadow-panel: 0 1px 2px rgba(37, 69, 103, 0.04);
+  --shadow-hover: 0 8px 24px -8px rgba(37, 69, 103, 0.18); /* card do site ao passar o mouse */
+  --shadow-flutuante: 0 10px 25px rgba(26, 51, 70, 0.15); /* toast, modais e card de login */
 }
 
-/* Reset e Configurações Globais Base */
-* {
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -75,8 +138,9 @@
 
 body {
   font-family: var(--font-primary);
-  background-color: var(--white);
-  color: var(--color-blue-dark);
+  font-size: var(--text-14);
+  color: var(--color-text);
+  background-color: var(--color-page);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -86,83 +150,51 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-titulo);
+  font-family: var(--font-primary);
 }
 
 button {
+  font-family: inherit;
   cursor: pointer;
-}
-
-.btn {
-  padding: 14px 24px;
-  border-radius: 10px;
-  text-decoration: none;
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 50px;
-  box-sizing: border-box;
-}
-
-.btn-primary {
-  background-color: var(--color-blue-dark);
-  color: var(--white);
-  border: none;
-  border-radius: 0.5rem;
-  padding: 0.87rem 1.75rem;
-  font-family: var(--font-primary);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.1s ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--color-blue-navy);
-}
-
-.btn-primary:active,
-.btn-secondary:active {
-  transform: scale(0.98);
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
-/* Componente de Notificação (Toast) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   TOAST (notificação) — usado pelo site e pela plataforma
+   HTML gerado por js/notificacao/notificacao.js
+   ============================================================ */
 .toast {
   position: fixed;
-  top: 25px;
-  right: 25px;
+  top: var(--space-xl);
+  right: var(--space-xl);
   z-index: 9999;
-
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-
-  width: 360px;
-  max-width: calc(100% - 2rem);
-  padding: 1rem;
-
-  background-color: var(--white);
-  border-radius: 0.75rem;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-
+  gap: var(--space-sm);
+  width: 22.5rem;
+  max-width: calc(100% - 2 * var(--space-md));
+  padding: var(--space-md);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-flutuante);
   opacity: 0;
   transform: translateX(120%);
   transition: all 0.4s ease;
-
   pointer-events: none;
 }
 
@@ -172,25 +204,23 @@ a {
 }
 
 .toast-icone {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 50%;
+  width: 2.375rem;
+  height: 2.375rem;
+  min-width: 2.375rem;
+  border-radius: var(--radius-full);
 }
 
 .toast-sucesso .toast-icone {
-  background-color: #e6f4ea;
-  color: #23834b;
+  background-color: var(--color-sucesso-fundo);
+  color: var(--color-sucesso-texto);
 }
 
 .toast-alerta .toast-icone {
-  background-color: var(--color-alert-light);
-  color: var(--color-alert-red);
+  background-color: var(--color-erro-fundo);
+  color: var(--color-erro);
 }
 
 .toast-conteudo {
@@ -198,18 +228,15 @@ a {
 }
 
 .toast-titulo {
-  color: var(--color-blue-dark);
-  font-family: var(--font-primary);
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--text-14);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
 }
 
 .toast-descricao {
-  color: var(--color-green-dark);
-  font-family: var(--font-primary);
-  font-size: 0.75rem;
-  margin: 0;
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
 }
 
 .toast-progresso {
@@ -218,16 +245,14 @@ a {
   left: 0;
   width: 100%;
   height: 3px;
-  overflow: hidden;
-  border-radius: 0 0 0.75rem 0.75rem;
 }
 
 .toast-sucesso .toast-progresso {
-  background-color: #e6f4ea;
+  background-color: var(--color-sucesso-fundo);
 }
 
 .toast-alerta .toast-progresso {
-  background-color: var(--color-alert-light);
+  background-color: var(--color-erro-fundo);
 }
 
 .toast-progresso span {
@@ -238,11 +263,11 @@ a {
 }
 
 .toast-sucesso .toast-progresso span {
-  background-color: #29965a;
+  background-color: var(--color-sucesso-forte);
 }
 
 .toast-alerta .toast-progresso span {
-  background-color: var(--color-alert-red);
+  background-color: var(--color-erro);
 }
 
 .toast.ativo .toast-progresso span {
@@ -250,11 +275,6 @@ a {
 }
 
 @keyframes progressoToast {
-  from {
-    transform: scaleX(1);
-  }
-
-  to {
-    transform: scaleX(0);
-  }
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
 }

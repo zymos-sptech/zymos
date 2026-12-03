@@ -6,13 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zymos - Panorama</title>
   <link rel="shortcut icon" href="../../../assets/branding/simbolo.png" type="image/x-icon" />
-  <link rel="stylesheet" href="../../css/tokens.css"/>
+  <link rel="stylesheet" href="../../css/global.css"/>
   <link rel="stylesheet" href="../../css/components/dashboard.css"/>
   <link rel="stylesheet" href="../../css/dashboard/panorama/panorama.css"/>
   <link rel="stylesheet" href="../../css/components/sidebar.css"/>
   <link rel="stylesheet" href="../../css/modais.css" />
   <link rel="stylesheet" href="../../css/pages/suporte/suporte.css" />
-  <link rel="stylesheet" href="../../css/global.css" />
 
   <script src="https://kit.fontawesome.com/79924d81b1.js" crossorigin="anonymous"></script>
   <script type="module" src="../../js/notificacao/notificacao.js"></script>
@@ -43,46 +42,62 @@
 
       <section class="kpis">
         <article class="kpi-card" id="kpi-unidades">
-         <p class="kpi-card-rotulo">Unidades ativas</p>
-         <p class="kpi-card-valor">
-          <strong id="kpi-unidades-valor"></strong>
-          <span>unidades</span>
-        </p>
-         <div class="kpi-card-tags" id="kpi-unidades-tags"></div>
-         <p class="kpi-card-rodape">Todas unidades</p>
-      </article>
+          <header class="kpi-card-cabecalho">
+            <p class="kpi-card-rotulo">Unidades ativas</p>
+            <p class="kpi-card-contexto">Todas unidades</p>
+          </header>
+          <div class="kpi-card-linha">
+            <p class="kpi-card-valor">
+              <strong id="kpi-unidades-valor"></strong>
+              <span>unidades</span>
+            </p>
+          </div>
+          <div class="kpi-card-tags" id="kpi-unidades-tags"></div>
+        </article>
 
-       <article class="kpi-card" id="kpi-ocupacao">
-         <p class="kpi-card-rotulo">Ocupação dos tanques</p>
-         <p class="kpi-card-valor">
-          <strong id="kpi-ocupacao-valor"></strong>
-          <span id="kpi-ocupacao-complemento"></span>
-        </p>
-         <div class="barra barra--no-kpi">
-           <div class="barra-preenchimento" id="kpi-ocupacao-barra"></div>
-         </div>
-         <p class="kpi-card-rodape" id="kpi-ocupacao-rodape"></p>
-      </article>
+        <article class="kpi-card" id="kpi-ocupacao">
+          <header class="kpi-card-cabecalho">
+            <p class="kpi-card-rotulo">Ocupação dos tanques</p>
+          </header>
+          <div class="kpi-card-linha">
+            <p class="kpi-card-valor">
+              <strong id="kpi-ocupacao-valor"></strong>
+              <span id="kpi-ocupacao-complemento"></span>
+            </p>
+            <p class="kpi-card-lateral" id="kpi-ocupacao-rodape"></p>
+          </div>
+          <div class="barra barra--no-kpi">
+            <div class="barra-preenchimento" id="kpi-ocupacao-barra"></div>
+          </div>
+        </article>
 
-       <article class="kpi-card" id="kpi-ocorrencias">
-         <p class="kpi-card-rotulo">Fora da Faixa Ideal</p>
-         <p class="kpi-card-valor">
-          <strong id="kpi-ocorrencias-valor"></strong>
-          <span>ocorrências</span>
-        </p>
-         <div class="kpi-card-tags" id="kpi-ocorrencias-tags"></div>
-         <p class="kpi-card-rodape">Últimas 24 horas</p>
-      </article>
+        <article class="kpi-card" id="kpi-ocorrencias">
+          <header class="kpi-card-cabecalho">
+            <p class="kpi-card-rotulo">Fora da faixa ideal</p>
+            <p class="kpi-card-contexto">Últimas 24 horas</p>
+          </header>
+          <div class="kpi-card-linha">
+            <p class="kpi-card-valor">
+              <strong id="kpi-ocorrencias-valor"></strong>
+              <span>ocorrências</span>
+            </p>
+          </div>
+          <div class="kpi-card-tags" id="kpi-ocorrencias-tags"></div>
+        </article>
 
-       <article class="kpi-card" id="kpi-alerta">
-         <p class="kpi-card-rotulo">Alerta pendente</p>
-         <p class="kpi-card-valor">
-          <strong id="kpi-alerta-valor"></strong>
-          <span id="kpi-alerta-complemento"></span>
-        </p>
-         <div class="kpi-card-tags" id="kpi-alerta-tags"></div>
-         <p class="kpi-card-rodape" id="kpi-alerta-rodape"></p>
-      </article>
+        <article class="kpi-card" id="kpi-alerta">
+          <header class="kpi-card-cabecalho">
+            <p class="kpi-card-rotulo">Alerta pendente</p>
+            <p class="kpi-card-contexto" id="kpi-alerta-rodape"></p>
+          </header>
+          <div class="kpi-card-linha">
+            <p class="kpi-card-valor">
+              <strong id="kpi-alerta-valor"></strong>
+              <span id="kpi-alerta-complemento"></span>
+            </p>
+          </div>
+          <div class="kpi-card-tags" id="kpi-alerta-tags"></div>
+        </article>
     </section>
 
     <div class="conteudo">

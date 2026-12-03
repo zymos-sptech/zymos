@@ -53,7 +53,7 @@ window.handleFormLogin = async () => {
   }
 
   if (!tudoCerto) {
-    const primeiroInvalido = document.querySelector(".login-input.invalido.");
+    const primeiroInvalido = document.querySelector(".campo-entrada.invalido");
     if (primeiroInvalido) {
       primeiroInvalido.focus();
     }

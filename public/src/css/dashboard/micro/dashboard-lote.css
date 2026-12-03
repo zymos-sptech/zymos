@@ -58,6 +58,21 @@
   white-space: nowrap;
 }
 
+/* Seletores de unidade e de lote no topo, lado a lado */
+.topo-seletores {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* Unidade sem lotes: esconde os painéis (mantém o espaço) para não
+   mostrar os dados do lote anterior */
+.dashboard-lote--sem-lote .lote-superior,
+.dashboard-lote--sem-lote .lote-inferior {
+  visibility: hidden;
+}
+
 /* Seletor de lote no topo */
 .topo-seletor {
   position: relative;
@@ -98,24 +113,21 @@
 /* Área superior: Gráfico principal + Coluna de KPIs */
 .lote-superior {
   display: grid;
-  grid-template-columns: minmax(0, 1220fr) minmax(0, 340fr);
+  /* gráfico ocupa o resto; a coluna de KPIs tem a largura padrão (global.css) */
+  grid-template-columns: minmax(0, 1fr) var(--kpi-largura);
   gap: var(--space-md);
   min-height: 0;
   align-content: stretch;
 }
 
+/* 3 cards com a altura padrão (global.css), alinhados ao topo e à base do gráfico */
 .lote-kpis-coluna {
   display: grid;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, var(--kpi-altura));
+  align-content: space-between;
   gap: var(--space-sm);
   min-height: 0;
   height: 100%;
-}
-
-.lote-kpis-coluna .kpi-card {
-  height: 100%;
-  min-height: 0;
-  padding: var(--space-sm) var(--space-md);
 }
 
 /* Área inferior: Comparativo + Histórico de desvios */
@@ -175,6 +187,16 @@
 
 #historico-desvios-container tr:last-child td {
   border-bottom: none;
+}
+
+/* Sem histórico: a mensagem cabe no card, então não precisa de rolagem.
+   Com registros, a rolagem continua funcionando normalmente. */
+#historico-desvios-container:has(.tabela-vazio) {
+  overflow: hidden;
+}
+
+#historico-desvios-container .tabela-vazio td {
+  padding: 0;
 }
 
 /* Containers de gráficos */
@@ -280,7 +302,7 @@
   position: relative;
   width: 100%;
   flex: 1;
-  min-height: 200px;
+  min-height: 225px;
 }
 
 .historico-rodape-linha {
@@ -326,7 +348,7 @@
 }
 
 /* ============================================================
-   BOTÃO E POP-UP DE DETALHES DO LOTE (usando tokens.css)
+   BOTÃO E POP-UP DE DETALHES DO LOTE (usando global.css)
    ============================================================ */
 
 .btn-detalhes-lote {
@@ -456,3 +478,4 @@
   padding: var(--space-2xs) var(--space-sm);
   border-radius: var(--radius-full);
 }
+

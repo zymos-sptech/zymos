@@ -26,7 +26,7 @@ function validarNome (valor){
 function validarEmail(valor){
     const email = valor.trim();
     if(email === ""){
-        return("Digite seu e-amil.");
+        return("Digite seu e-mail.");
     }
     if(email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
         return("Digite um e-mail válido.");

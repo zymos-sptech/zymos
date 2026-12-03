@@ -1,4 +1,5 @@
 import { carregarMonitorTanques } from "../../services/monitor-tanques/fetch.js";
+import { formatarDuracao } from "../../utils/formatarDuracao.js";
 
 let DATA_REFERENCIA = new Date();
 let unidadesData = [];
@@ -327,7 +328,7 @@ function montarDetalhesTanque(tanque, producao, lote, cerveja, leitura) {
                     <span>${tanque.nome} · ${cerveja.nome}</span>
                 </div>
 
-                <a href="./dashboard-lote.html?lote=${lote.id}" class="link-dashboard-lote">
+                <a href="./dashboard-lote.html?unidade=${tanque.fk_unidade}&lote=${lote.id}" class="link-dashboard-lote">
                     Abrir no dashboard por lote →
                 </a>
             </div>
@@ -485,7 +486,19 @@ function atualizarDesviosPorTanque() {
   }
 
   if (tanquesComDesvio.length == 0) {
-    listaHTML = `<p class="desvios-mais">Nenhum desvio registrado no período.</p>`;
+    // Estado vazio: nenhum desvio nas últimas 24h (estilo em components/dashboard.css → ESTADO VAZIO)
+    listaHTML = `
+            <div class="estado-vazio">
+                <div class="estado-vazio-icone">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span class="estado-vazio-selo"><i class="fa-solid fa-check"></i></span>
+                </div>
+                <h3 class="estado-vazio-titulo">Nenhum desvio no período</h3>
+                <p class="estado-vazio-texto">
+                    Todos os tanques ficaram dentro da faixa ideal nas últimas 24 horas.
+                </p>
+            </div>
+        `;
   }
 
   lista.innerHTML = listaHTML;
@@ -499,7 +512,7 @@ function atualizarDesviosPorTanque() {
   // TEMPO MÉDIO DE RESPOSTA
   // ========================================================
 
-  let totalMinutos = 0;
+  let totalMs = 0;
   let totalAlertasResolvidos = 0;
 
   for (let i = 0; i < alertasData.length; i++) {
@@ -518,10 +531,10 @@ function atualizarDesviosPorTanque() {
         let dataResolucao = new Date(alerta.dt_resolucao);
 
         if (!isNaN(dataResolucao.getTime())) {
-          let minutos = (dataResolucao - dataInicio) / 60000;
+          let duracaoMs = dataResolucao - dataInicio;
 
-          if (minutos >= 0) {
-            totalMinutos += minutos;
+          if (duracaoMs >= 0) {
+            totalMs += duracaoMs;
             totalAlertasResolvidos++;
           }
         }
@@ -530,9 +543,9 @@ function atualizarDesviosPorTanque() {
   }
 
   if (totalAlertasResolvidos > 0) {
-    let media = Math.round(totalMinutos / totalAlertasResolvidos);
+    let mediaMs = totalMs / totalAlertasResolvidos;
 
-    tempoResposta.textContent = `${media} min`;
+    tempoResposta.textContent = formatarDuracao(mediaMs);
   } else {
     tempoResposta.textContent = "—";
   }
@@ -688,24 +701,14 @@ function atualizarKPIs() {
   let tagsAlertas = cardAlertas.querySelector(".kpi-card-tags");
 
   tagsAlertas.innerHTML = `
-        ${
-          alertasAcima > 0
-            ? `
-            <span class="tag tag--alerta">
-                <span class="tag-ponto tag-ponto--alerta"></span>
+            <span class="tag">
+                <span class="tag-ponto"></span>
                 ${alertasAcima} Acima do ideal
-            </span>`
-            : ""
-        }
-
-        ${
-          alertasAbaixo > 0 ? `
-            <span class="tag tag--alerta">
-                <span class="tag-ponto tag-ponto--alerta"></span>
+            </span>
+            <span class="tag">
+                <span class="tag-ponto"></span>
                 ${alertasAbaixo} Abaixo do ideal
-            </span>`
-            : ""
-        }
+            </span>
     `;
 
   // ========================================================
@@ -750,18 +753,8 @@ function atualizarKPIs() {
     let inicio = new Date(alertaMaisAntigo.dt_alerta);
     let agora = new Date(DATA_REFERENCIA);
 
-    let minutos = Math.floor((agora - inicio) / 60000);
-
-    if (minutos < 60) {
-      document.getElementById("kpi-antigo-tempo").textContent =
-        `há ${minutos} minutos`;
-    } else {
-      let horas = Math.floor(minutos / 60);
-      let restante = minutos % 60;
-
-      document.getElementById("kpi-antigo-tempo").textContent =
-        `há ${horas}h ${restante}min`;
-    }
+    document.getElementById("kpi-antigo-tempo").textContent =
+      `há ${formatarDuracao(agora - inicio)}`;
 
     let desvio = buscarDesvioAtual(tanqueMaisAntigo.id);
 
@@ -771,14 +764,17 @@ function atualizarKPIs() {
         `;
 
     document.getElementById("kpi-antigo-rodape").textContent =
-      `Desde ${alertaMaisAntigo.dt_alerta.slice(11, 19)} · aguardando revisão`;
+      `Desde ${alertaMaisAntigo.dt_alerta.slice(11, 19)}`;
   } else {
-    document.getElementById("kpi-antigo-tanque").textContent = "—";
+    document.getElementById("kpi-antigo-tanque").textContent = "Nenhum";
 
     document.getElementById("kpi-antigo-tempo").textContent =
-      "Nenhum tanque em desvio";
+      "alerta em aberto";
 
-    document.getElementById("kpi-antigo-tag").innerHTML = "";
+    document.getElementById("kpi-antigo-tag").innerHTML = `
+            <span class="tag-ponto"></span>
+            Nada aguardando revisão
+        `;
 
     document.getElementById("kpi-antigo-rodape").textContent = "";
   }
@@ -835,10 +831,9 @@ function atualizarKPIs() {
 
   if (alertaMaisAntigo != null) {
     document.getElementById("kpi-alerta-tempo").textContent =
-      `Desde ${alertaMaisAntigo.dt_alerta.slice(11, 19)} · aguardando revisão`;
+      `Desde ${alertaMaisAntigo.dt_alerta.slice(11, 19)}`;
   } else {
-    document.getElementById("kpi-alerta-tempo").textContent =
-      "Nenhum alerta pendente";
+    document.getElementById("kpi-alerta-tempo").textContent = "";
   }
 }
 
@@ -855,6 +850,7 @@ function atualizarTabelaTanques() {
 
   let tabelaHTML = "";
   let tanquesEmDesvio = 0;
+  let tanquesEmUso = 0; // só para o texto do estado vazio
 
   for (let i = 0; i < tanquesData.length; i++) {
     let tanque = tanquesData[i];
@@ -864,6 +860,7 @@ function atualizarTabelaTanques() {
       tanque.fk_unidade == unidadeSelecionada &&
       tanque.fk_status_tanque == 2
     ) {
+      tanquesEmUso++;
       let dados = buscarDadosAtuaisTanque(tanque.id);
 
       if (dados != null) {
@@ -957,10 +954,33 @@ function atualizarTabelaTanques() {
 
   // Atualiza a tabela.
   if (tabelaHTML == "") {
+    // Estado vazio: nenhum tanque em desvio (estilo em components/dashboard.css → ESTADO VAZIO)
+    let tanquesEstaveis = tanquesEmUso - tanquesEmDesvio;
+
+    // A pílula só aparece se houver tanques em uso
+    let pilulaHTML = "";
+    if (tanquesEmUso > 0) {
+      pilulaHTML = `
+                        <span class="estado-vazio-status">
+                            <span class="estado-vazio-ponto"></span>
+                            ${tanquesEstaveis} de ${tanquesEmUso} ${tanquesEmUso == 1 ? "tanque estável" : "tanques estáveis"}
+                        </span>`;
+    }
+
     tabelaHTML = `
-            <tr>
+            <tr class="tabela-vazio">
                 <td colspan="6">
-                    Nenhum tanque está fora da faixa ideal de temperatura.
+                    <div class="estado-vazio">
+                        <div class="estado-vazio-icone">
+                            <i class="fa-solid fa-jar"></i>
+                            <span class="estado-vazio-selo"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <h3 class="estado-vazio-titulo">Todos os tanques estáveis</h3>
+                        <p class="estado-vazio-texto">
+                            Nenhum tanque em desvio agora. Quando algum sair da faixa ideal, ele aparece nesta lista.
+                        </p>
+                        ${pilulaHTML}
+                    </div>
                 </td>
             </tr>
         `;

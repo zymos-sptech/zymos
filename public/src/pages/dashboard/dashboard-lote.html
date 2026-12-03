@@ -3,42 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="shortcut icon"
-      href="../../../assets/branding/simbolo.png"
-      type="image/x-icon"
-    />
-    <link rel="stylesheet" href="../../css/tokens.css" />
+    <link rel="shortcut icon" href="../../../assets/branding/simbolo.png" type="image/x-icon"/>
+    <link rel="stylesheet" href="../../css/global.css" />
     <link rel="stylesheet" href="../../css/components/sidebar.css" />
     <link rel="stylesheet" href="../../css/components/dashboard.css" />
-    <link
-      rel="stylesheet"
-      href="../../css/dashboard/micro/dashboard-lote.css"
-    />
-    <link rel="stylesheet" href="../../css/global.css" />
+    <link rel="stylesheet" href="../../css/dashboard/micro/dashboard-lote.css"/>
     <link rel="stylesheet" href="../../css/pages/suporte/suporte.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script
-      src="https://kit.fontawesome.com/79924d81b1.js"
-      crossorigin="anonymous"
-    ></script>
+    <script src="https://kit.fontawesome.com/79924d81b1.js" crossorigin="anonymous"></script>
     <script type="module" src="../../js/notificacao/notificacao.js"></script>
     <script type="module" src="../../js/sidebar/sidebar.js" defer></script>
-    <script
-      type="module"
-      src="../../js/dashboard/micro/dashboard-lote.js"
-      defer
-    ></script>
-    <script
-      type="module"
-      src="../../js/modalSuporte/modalSuporte.js"
-      defer
-    ></script>
-    <script
-      type="module"
-      src="../../js/services/helpDesk/fetch.js"
-      defer
-    ></script>
+    <script type="module" src="../../js/dashboard/micro/dashboard-lote.js" defer></script>
+    <script type="module" src="../../js/modalSuporte/modalSuporte.js" defer></script>
+    <script type="module" src="../../js/services/helpDesk/fetch.js" defer></script>
     <title>Zymos - Dashboard do Lote</title>
   </head>
 
@@ -65,9 +42,26 @@
           </button>
         </div>
 
-        <div class="filtro-select-wrapper topo-seletor">
-          <select class="filtro-select" id="lote" name="lote"></select>
-          <i class="fa-solid fa-angle-down filtro-seta" aria-hidden="true"></i>
+        <div class="topo-seletores">
+          <div class="filtro-select-wrapper topo-seletor">
+            <select
+              class="filtro-select"
+              id="unidade"
+              name="unidade"
+              aria-label="Unidade"
+            ></select>
+            <i class="fa-solid fa-angle-down filtro-seta" aria-hidden="true"></i>
+          </div>
+
+          <div class="filtro-select-wrapper topo-seletor">
+            <select
+              class="filtro-select"
+              id="lote"
+              name="lote"
+              aria-label="Lote"
+            ></select>
+            <i class="fa-solid fa-angle-down filtro-seta" aria-hidden="true"></i>
+          </div>
         </div>
       </header>
 
@@ -86,31 +80,44 @@
 
         <aside class="lote-kpis-coluna">
           <article class="kpi-card kpi-card--alerta" id="kpi-alerta">
-            <p class="kpi-card-rotulo">Alerta em aberto</p>
-            <div class="kpi-card-valor" id="kpi-alerta-valor"></div>
+            <header class="kpi-card-cabecalho">
+              <p class="kpi-card-rotulo">Alerta em aberto</p>
+              <p class="kpi-card-contexto" id="kpi-alerta-rodape"></p>
+            </header>
+            <div class="kpi-card-linha">
+              <div class="kpi-card-valor kpi-card-valor--texto" id="kpi-alerta-valor"></div>
+            </div>
             <div class="kpi-card-tags" id="kpi-alerta-tags"></div>
-            <p class="kpi-card-rodape" id="kpi-alerta-rodape"></p>
           </article>
 
           <article class="kpi-card">
-            <p class="kpi-card-rotulo">Aderência à faixa ideal</p>
-            <div class="kpi-card-valor" id="kpi-aderencia-valor"></div>
+            <header class="kpi-card-cabecalho">
+              <p class="kpi-card-rotulo">Aderência à faixa ideal</p>
+              <p class="kpi-card-contexto" id="kpi-aderencia-rodape"></p>
+            </header>
+            <div class="kpi-card-linha">
+              <div class="kpi-card-valor" id="kpi-aderencia-valor"></div>
+            </div>
             <div class="barra barra--no-kpi">
               <div
                 class="barra-preenchimento barra-preenchimento--destaque"
                 id="kpi-aderencia-barra"
               ></div>
             </div>
-            <p class="kpi-card-rodape" id="kpi-aderencia-rodape"></p>
           </article>
 
           <article class="kpi-card">
-            <p class="kpi-card-rotulo">Progresso da fermentação</p>
-            <div class="kpi-card-valor" id="kpi-progresso-valor"></div>
+            <header class="kpi-card-cabecalho">
+              <p class="kpi-card-rotulo">Progresso da fermentação</p>
+              <p class="kpi-card-contexto" id="kpi-progresso-rodape"></p>
+            </header>
+            <div class="kpi-card-linha">
+              <div class="kpi-card-valor" id="kpi-progresso-valor"></div>
+              <p class="kpi-card-lateral" id="kpi-progresso-lateral"></p>
+            </div>
             <div class="barra barra--no-kpi">
               <div class="barra-preenchimento" id="kpi-progresso-barra"></div>
             </div>
-            <p class="kpi-card-rodape" id="kpi-progresso-rodape"></p>
           </article>
         </aside>
       </section>

@@ -1,4 +1,5 @@
 import { formatarNumeroPtBr } from "../funcoes-globais.js";
+import { formatarDuracao } from "../../utils/formatarDuracao.js";
 import {
   carregarDashboardLote,
   carregarAoVivo,
@@ -119,6 +120,81 @@ function preencherSelectLotes(loteSelecionadoId) {
       "</option>";
   }
   selectEl.innerHTML = opcoesHTML;
+  selectEl.disabled = false;
+}
+
+// Preenche o seletor de unidade com as unidades ativas da empresa
+function preencherSelectUnidades(unidades, unidadeSelecionadaId) {
+  let selectEl = document.getElementById("unidade");
+
+  if (!selectEl || !unidades) {
+    return;
+  }
+
+  let opcoesHTML = "";
+
+  for (let i = 0; i < unidades.length; i++) {
+    let unidade = unidades[i];
+
+    let selected = "";
+    if (String(unidade.id) === String(unidadeSelecionadaId)) {
+      selected = " selected";
+    }
+
+    opcoesHTML =
+      opcoesHTML +
+      '<option value="' +
+      unidade.id +
+      '"' +
+      selected +
+      ">" +
+      unidade.nome +
+      "</option>";
+  }
+  selectEl.innerHTML = opcoesHTML;
+}
+
+// Unidade escolhida não tem lotes: avisa no topo e esconde os painéis
+function mostrarUnidadeSemLotes(unidade) {
+  let selectLoteEl = document.getElementById("lote");
+  if (selectLoteEl) {
+    selectLoteEl.innerHTML = "<option>Nenhum lote</option>";
+    selectLoteEl.disabled = true;
+  }
+
+  let tituloEl = document.getElementById("lote-titulo");
+  if (tituloEl) {
+    tituloEl.textContent = "Nenhum lote nesta unidade";
+  }
+
+  let subtituloEl = document.getElementById("lote-subtitulo");
+  if (subtituloEl) {
+    subtituloEl.textContent = unidade.nome;
+  }
+
+  let badgesEl = document.getElementById("lote-badges");
+  if (badgesEl) {
+    badgesEl.innerHTML = "";
+  }
+
+  definirPaginaSemLote(true);
+}
+
+function definirPaginaSemLote(semLote) {
+  let paginaEl = document.querySelector(".dashboard-lote");
+  if (paginaEl) {
+    paginaEl.classList.toggle("dashboard-lote--sem-lote", semLote);
+  }
+}
+
+// Guarda a unidade e o lote na URL, para o F5 abrir no mesmo lugar
+function atualizarURL(idUnidade, idLote) {
+  let params = new URLSearchParams();
+  params.set("unidade", idUnidade);
+  if (idLote) {
+    params.set("lote", idLote);
+  }
+  history.replaceState(null, "", "?" + params.toString());
 }
 
 function atualizarTopo(lote, cerveja, unidade, producao, tanque) {
@@ -236,9 +312,28 @@ function atualizarKPIAlerta(lote, cerveja, leiturasLote) {
     if (cardAlertaEl) {
       cardAlertaEl.classList.remove("kpi-card--alerta");
     }
-    valorEl.innerHTML = "<strong>Estável</strong>";
-    tagsEl.innerHTML = "";
-    rodapeEl.textContent = "Nenhum alerta pendente";
+
+    // Lote finalizado: mostra o resultado final, sem atualização
+    if (loteEstaFinalizado(lote)) {
+      valorEl.innerHTML = "<strong>Encerrado</strong><span>monitoramento</span>";
+      tagsEl.innerHTML =
+        '<span class="tag"><span class="tag-ponto"></span>Sem alertas em aberto ao finalizar</span>';
+      rodapeEl.textContent = "Lote " + lote.codigo;
+      return;
+    }
+
+    // Lote em andamento sem alerta: mostra a temperatura atual
+    let ultimaLeitura = buscarUltimaLeitura(leiturasLote);
+    let tempAtualHTML = "";
+    if (ultimaLeitura && !isNaN(Number(ultimaLeitura.temperatura))) {
+      tempAtualHTML =
+        "<span>" + formatarNumeroPtBr(Number(ultimaLeitura.temperatura), 1) + " °C</span>";
+    }
+
+    valorEl.innerHTML = "<strong>Dentro do ideal</strong>" + tempAtualHTML;
+    tagsEl.innerHTML =
+      '<span class="tag"><span class="tag-ponto"></span>Sem alertas em aberto</span>';
+    rodapeEl.textContent = "";
     return;
   }
 
@@ -265,8 +360,14 @@ function atualizarKPIAlerta(lote, cerveja, leiturasLote) {
     tituloAlerta = "Abaixo do ideal";
   }
 
-  valorEl.innerHTML = "<strong>" + tituloAlerta + "</strong>";
+  // Valor: tipo do alerta + temperatura que gerou o alerta
+  let tempAlertaHTML = "";
+  if (tempAlerta !== null && !isNaN(tempAlerta)) {
+    tempAlertaHTML = "<span>" + formatarNumeroPtBr(tempAlerta, 1) + " °C</span>";
+  }
+  valorEl.innerHTML = "<strong>" + tituloAlerta + "</strong>" + tempAlertaHTML;
 
+  // Informação: quanto passou do limite
   let tagTexto = "";
   if (tempAlerta !== null && !isNaN(tempAlerta)) {
     if (
@@ -275,31 +376,19 @@ function atualizarKPIAlerta(lote, cerveja, leiturasLote) {
       !isNaN(tempMax)
     ) {
       let diffAcima = Math.max(0, tempAlerta - tempMax);
-      tagTexto =
-        "+" +
-        formatarNumeroPtBr(diffAcima, 1) +
-        " °C acima do limite · " +
-        formatarNumeroPtBr(tempAlerta, 1) +
-        " °C";
+      tagTexto = "+" + formatarNumeroPtBr(diffAcima, 1) + " °C acima do limite";
     } else if (
       alertaAberto.fk_tipo_alerta === 1 &&
       tempMin !== null &&
       !isNaN(tempMin)
     ) {
       let diffAbaixo = Math.max(0, tempMin - tempAlerta);
-      tagTexto =
-        "-" +
-        formatarNumeroPtBr(diffAbaixo, 1) +
-        " °C abaixo do limite · " +
-        formatarNumeroPtBr(tempAlerta, 1) +
-        " °C";
-    } else {
-      tagTexto = formatarNumeroPtBr(tempAlerta, 1) + " °C";
+      tagTexto = "-" + formatarNumeroPtBr(diffAbaixo, 1) + " °C abaixo do limite";
     }
   }
 
   if(tagTexto){
-    tagsEl.innerHTML = '<span class="tag"><span class="tag-ponto tag-ponto--alerta"></span>' + tagTexto + "</span>";
+    tagsEl.innerHTML = '<span class="tag"><span class="tag-ponto"></span>' + tagTexto + "</span>";
   }else{
     tagsEl.innerHTML = "";
   }
@@ -310,10 +399,29 @@ function atualizarKPIAlerta(lote, cerveja, leiturasLote) {
   }
 
   if (horaAlerta) {
-    rodapeEl.textContent = "desde " + horaAlerta + " · aguardando revisão";
+    rodapeEl.textContent = "Desde " + horaAlerta;
   } else {
-    rodapeEl.textContent = "aguardando revisão";
+    rodapeEl.textContent = "";
   }
+}
+
+// status_lote 2 = Finalizado
+function loteEstaFinalizado(lote) {
+  return lote.fk_status_lote == 2;
+}
+
+// leitura com a data de medição mais recente
+function buscarUltimaLeitura(leiturasLote) {
+  let ultima = null;
+  for (let i = 0; i < leiturasLote.length; i++) {
+    if (
+      ultima === null ||
+      new Date(leiturasLote[i].dt_medicao) > new Date(ultima.dt_medicao)
+    ) {
+      ultima = leiturasLote[i];
+    }
+  }
+  return ultima;
 }
 
 function atualizarKPIAderencia(lote, cerveja, leiturasLote) {
@@ -325,10 +433,11 @@ function atualizarKPIAderencia(lote, cerveja, leiturasLote) {
     return;
   }
 
+  rodapeEl.textContent = "Lote " + lote.codigo;
+
   if (!cerveja || leiturasLote.length === 0) {
-    valorEl.innerHTML = "<strong>—</strong>";
+    valorEl.innerHTML = "<strong>—</strong><span>sem leituras</span>";
     barraEl.style.width = "0%";
-    rodapeEl.textContent = "Lote " + lote.codigo + " · sem leituras";
     return;
   }
 
@@ -348,9 +457,8 @@ function atualizarKPIAderencia(lote, cerveja, leiturasLote) {
   }
 
   if (totalValidas === 0) {
-    valorEl.innerHTML = "<strong>—</strong>";
+    valorEl.innerHTML = "<strong>—</strong><span>sem leituras</span>";
     barraEl.style.width = "0%";
-    rodapeEl.textContent = "Lote " + lote.codigo + " · sem leituras";
     return;
   }
 
@@ -358,18 +466,24 @@ function atualizarKPIAderencia(lote, cerveja, leiturasLote) {
   let percentualArredondado = Math.round(percentualExato * 10) / 10;
   let larguraBarra = Math.max(0, Math.min(100, percentualExato));
 
+  let complemento = "até agora";
+  if (loteEstaFinalizado(lote)) {
+    complemento = "resultado final";
+  }
+
   valorEl.innerHTML =
-    "<strong>" + formatarNumeroPtBr(percentualArredondado, 1) + "%</strong>";
+    "<strong>" + formatarNumeroPtBr(percentualArredondado, 1) + "%</strong>" +
+    "<span>" + complemento + "</span>";
   barraEl.style.width = larguraBarra + "%";
-  rodapeEl.textContent = "Lote " + lote.codigo + " · até agora";
 }
 
 function atualizarKPIProgresso(lote, cerveja) {
   let valorEl = document.getElementById("kpi-progresso-valor");
   let barraEl = document.getElementById("kpi-progresso-barra");
   let rodapeEl = document.getElementById("kpi-progresso-rodape");
+  let lateralEl = document.getElementById("kpi-progresso-lateral");
 
-  if (!valorEl || !barraEl || !rodapeEl) {
+  if (!valorEl || !barraEl || !rodapeEl || !lateralEl) {
     return;
   }
 
@@ -378,7 +492,13 @@ function atualizarKPIProgresso(lote, cerveja) {
     totalDias = Number(cerveja.tempo_fermentacao_dias);
   }
 
+  let loteFinalizado = loteEstaFinalizado(lote);
+
+  // Lote finalizado conta os dias até a data de fim, não até hoje
   let dataBase = new Date();
+  if (loteFinalizado && lote.dt_fim) {
+    dataBase = new Date(lote.dt_fim);
+  }
   let dataInicio = new Date(lote.dt_inicio);
 
   let diaAtual =
@@ -400,10 +520,18 @@ function atualizarKPIProgresso(lote, cerveja) {
   let larguraBarra = Math.max(0, Math.min(100, percentual));
 
   valorEl.innerHTML =
-    "<strong>" + diaAtual + "</strong><span>de " + totalDias + " Dias</span>";
-  barraEl.style.width = larguraBarra + "%";
-  rodapeEl.textContent =
-    "Lote " + lote.codigo + " · " + percentual + "% de progresso";
+    "<strong>" + diaAtual + "</strong><span>de " + totalDias + " dias</span>";
+  rodapeEl.textContent = "Lote " + lote.codigo;
+
+  if (loteFinalizado) {
+    barraEl.style.width = "100%";
+    barraEl.classList.add("barra-preenchimento--concluida");
+    lateralEl.textContent = "Concluída";
+  } else {
+    barraEl.style.width = larguraBarra + "%";
+    barraEl.classList.remove("barra-preenchimento--concluida");
+    lateralEl.textContent = percentual + "% de progresso";
+  }
 }
 
 function atualizarKPIs(lote, cerveja, leiturasLote) {
@@ -502,24 +630,7 @@ function formatarDuracaoTabela(alerta) {
     return "—";
   }
 
-  let minutos = Math.round((fimMs - inicioMs) / 60000);
-
-  if (minutos < 60) {
-    return minutos + " min";
-  }
-
-  let horas = Math.floor(minutos / 60);
-  let restoMinutos = minutos % 60;
-
-  if (restoMinutos === 0) {
-    return horas + "h";
-  }
-
-  let minutosFormatados = String(restoMinutos);
-  if (restoMinutos < 10) {
-    minutosFormatados = "0" + restoMinutos;
-  }
-  return horas + "h" + minutosFormatados;
+  return formatarDuracao(fimMs - inicioMs);
 }
 
 function atualizarTabelaDesvios(lote, leiturasLote) {
@@ -532,8 +643,21 @@ function atualizarTabelaDesvios(lote, leiturasLote) {
   let registros = buscarAlertasDoLote(lote, leiturasLote);
 
   if (registros.length === 0) {
+    // Estado vazio: lote sem desvios (estilo em components/dashboard.css → ESTADO VAZIO)
     corpoTabelaEl.innerHTML =
-      '<tr><td colspan="5">Nenhum desvio registrado para este lote.</td></tr>';
+      '<tr class="tabela-vazio"><td colspan="5">' +
+      '<div class="estado-vazio estado-vazio--compacto">' +
+      '<div class="estado-vazio-icone">' +
+      '<i class="fa-solid fa-clipboard-list"></i>' +
+      '<span class="estado-vazio-selo"><i class="fa-solid fa-check"></i></span>' +
+      "</div>" +
+      '<h3 class="estado-vazio-titulo">Nenhum desvio registrado para este lote</h3>' +
+      '<p class="estado-vazio-texto">' +
+      "A temperatura se manteve dentro da faixa ideal. Se acontecer algum desvio, ele aparece aqui." +
+      "</p>" +
+      '<span class="estado-vazio-status"><span class="estado-vazio-ponto"></span>Dentro da faixa ideal</span>' +
+      "</div>" +
+      "</td></tr>";
     return;
   }
 
@@ -683,13 +807,17 @@ function agendarAoVivo(versao) {
   }, INTERVALO_AO_VIVO_MS);
 }
 
-async function atualizarDashboardLote(idLote) {
+// idLote: lote escolhido (null = o fetch escolhe)
+// idUnidadeEscolhida: só é enviado quando o usuário troca de unidade
+async function atualizarDashboardLote(idLote, idUnidadeEscolhida) {
   versaoCarregamento = versaoCarregamento + 1;
   let versao = versaoCarregamento;
   clearTimeout(timerAoVivo);
 
   let idUnidade = null;
-  if (dados) {
+  if (idUnidadeEscolhida) {
+    idUnidade = idUnidadeEscolhida;
+  } else if (dados) {
     idUnidade = dados.unidade.id;
   }
 
@@ -709,8 +837,20 @@ async function atualizarDashboardLote(idLote) {
       return;
     }
 
+    // unidade sem lotes: atualiza só os seletores e o topo.
+    // "dados" continua o anterior e o ao vivo fica parado (já foi cancelado acima)
+    if (!resposta.lote) {
+      preencherSelectUnidades(resposta.unidades, resposta.unidade.id);
+      mostrarUnidadeSemLotes(resposta.unidade);
+      atualizarURL(resposta.unidade.id, null);
+      return;
+    }
+
     dados = resposta;
+    definirPaginaSemLote(false);
+    preencherSelectUnidades(dados.unidades, dados.unidade.id);
     preencherSelectLotes(dados.lote.id);
+    atualizarURL(dados.unidade.id, dados.lote.id);
     renderizarDashboardLote();
     agendarAoVivo(versao);
   } catch (error) {
@@ -729,6 +869,14 @@ function inicializarDashboardLote() {
   if (selectEl) {
     selectEl.addEventListener("change", function (event) {
       atualizarDashboardLote(event.target.value);
+    });
+  }
+
+  // troca de unidade: sem lote (null), o fetch abre o primeiro lote em andamento dela
+  let selectUnidadeEl = document.getElementById("unidade");
+  if (selectUnidadeEl) {
+    selectUnidadeEl.addEventListener("change", function (event) {
+      atualizarDashboardLote(null, event.target.value);
     });
   }
 
