@@ -1,4 +1,4 @@
-import { formatarNumeroPtBr } from "../funcoes-globais.js";
+import { formatarNumeroPtBr, formatarHora } from "../funcoes-globais.js";
 
 const COR_LINHA = "#426084";
 const COR_FAIXA = "#e8efe6A5";
@@ -136,7 +136,7 @@ export function renderizarGraficoTemperaturaReal(lote, cerveja, tanque, leituras
     if(!isNaN(temp)){
       let horario = "Leitura " + (i + 1);
       if(leitura.dt_medicao){
-        horario = String(leitura.dt_medicao).slice(11, 19);
+        horario = formatarHora(leitura.dt_medicao);
       }
 
       labels.push(horario);

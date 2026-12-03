@@ -1,5 +1,6 @@
 import { carregarPanorama } from "../../services/panorama/fetch.js";
 import { formatarDuracao } from "../../utils/formatarDuracao.js";
+import { formatarHora } from "../funcoes-globais.js";
 
 // ============================================================
 // FUNÇÕES AUXILIARES (Mantidas intactas)
@@ -359,7 +360,7 @@ function atualizarPanorama(dados) {
   </span>`;
 
   if (alertaMaisAntigoGeral) {
-    let horaInicio = alertaMaisAntigoGeral.dt_alerta.slice(11, 19);
+    let horaInicio = formatarHora(alertaMaisAntigoGeral.dt_alerta);
     document.getElementById("kpi-alerta-rodape").textContent =
       `Desde ${horaInicio}`;
   } else {
