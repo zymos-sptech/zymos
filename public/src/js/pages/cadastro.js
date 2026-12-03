@@ -38,9 +38,6 @@ window.confirmPasswordInvisible = function () {
   inputPassword.type = "password";
 };
 
-sessionStorage.CODIGO = "ZYM-AMB1-2026";
-sessionStorage.CARGO = "administrador";
-
 const iptCodigo = document.getElementById("iptCodigo");
 const iptNome = document.getElementById("iptNome");
 const iptEmail = document.getElementById("iptEmail");
@@ -161,9 +158,6 @@ window.handleFormCadastro = async () => {
   let tudoCerto = true;
   let msgCodigo = validarCodigo(codigoVal);
 
-  if (codigoVal !== sessionStorage.getItem("CODIGO") && msgCodigo === "") {
-    msgCodigo = "Código inválido.";
-  }
   mostrarErro(iptCodigo, erroCodigo, msgCodigo);
   if (msgCodigo !== "") {
     tudoCerto = false;
@@ -210,8 +204,7 @@ window.handleFormCadastro = async () => {
       nome: nomeVal,
       email: emailVal,
       senha: senhaVal,
-      empresaId: 1,
-      cargoId: 1,
+      codigo: codigoVal,
     }),
   })
     .then(function (response) {

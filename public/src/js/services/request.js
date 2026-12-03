@@ -16,6 +16,8 @@ export default async function request(endpoint, options = {}) {
     ...options.headers,
   };
 
+  let sessaoExpirada = false;
+
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
       ...options,
@@ -24,6 +26,7 @@ export default async function request(endpoint, options = {}) {
     });
 
     if (response.status === 401) {
+      sessaoExpirada = true;
       sessionStorage.clear();
       window.location.href = "/login.html";
       throw new Error("Sessão expirada. Faça login novamente.");
@@ -50,10 +53,21 @@ export default async function request(endpoint, options = {}) {
         endpoint,
         response: text,
       });
-
-      throw new Error(`O servidor retornou um JSON inválido: ${endpoint}`);
+      throw error;
     }
   } catch (error) {
+    if (!sessaoExpirada && endpoint !== "/helpdesk") {
+      if (error.name === "AbortError") {
+        window.openModalFetchErro?.(
+          "Tempo limite para tentar carregar os dados, tente novamente mais tarde. Ou entre em contato com o suporte.",
+        );
+      } else {
+        window.openModalFetchErro?.(
+          "Erro ao tentar carregar os dados, tente novamente mais tarde ou entre em contato com o nosso suporte.",
+        );
+      }
+    }
+
     if (error.name === "AbortError") {
       throw new Error(
         "Tempo limite de requisição excedido. Verifique sua conexão.",
