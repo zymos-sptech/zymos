@@ -555,5 +555,6 @@ async function initPanorama() {
 initPanorama();
 
 setInterval(() => {
-  atualizarPanorama();
+  const dados = carregarPanorama();
+  atualizarPanorama(dados);
 }, 2000);
