@@ -987,7 +987,28 @@ function atualizarTabelaTanques() {
         `;
   }
 
+  // Guarda quais tanques estão com os detalhes abertos antes de redesenhar,
+  // para que a atualização automática não feche o que o usuário abriu.
+  let tanquesAbertos = [];
+  let iconesAtivos = tabela.querySelectorAll(".btn-detalhes.ativo");
+  for (let i = 0; i < iconesAtivos.length; i++) {
+    tanquesAbertos.push(iconesAtivos[i].getAttribute("data-tanque"));
+  }
+
   tabela.innerHTML = tabelaHTML;
+
+  // Reabre os detalhes dos tanques que estavam abertos (se ainda estiverem na tabela).
+  for (let i = 0; i < tanquesAbertos.length; i++) {
+    let idTanque = tanquesAbertos[i];
+    let detalhes = document.getElementById(`detalhes-${idTanque}`);
+    let icone = tabela.querySelector(`.btn-detalhes[data-tanque="${idTanque}"]`);
+
+    if (detalhes != null && icone != null) {
+      detalhes.classList.add("aberto");
+      icone.classList.add("ativo");
+      icone.closest(".linha-tanque").classList.add("selecionada");
+    }
+  }
 
   // Controla a abertura dos detalhes.
   tabela.onclick = function (event) {
