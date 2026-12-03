@@ -480,12 +480,13 @@ async function initPanorama() {
   if (!loadingEl) {
     loadingEl = document.createElement("div");
     loadingEl.id = "panorama-loading";
-    loadingEl.innerHTML = `<p style="text-align:center; padding: 20px; color: #666;">Carregando dados do painel...</p>`;
+    loadingEl.className = "loader-overlay";
+    loadingEl.innerHTML = `<div class="loader"></div>`;
     document.body.prepend(loadingEl);
   }
 
   try {
-    loadingEl.style.display = "block";
+    loadingEl.style.display = "flex";
 
     const dados = await carregarPanorama();
 
