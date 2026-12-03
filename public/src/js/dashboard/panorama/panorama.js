@@ -6,15 +6,6 @@ import { formatarHora } from "../funcoes-globais.js";
 // FUNÇÕES AUXILIARES (Mantidas intactas)
 // ============================================================
 
-function buscarLeitura(idLeitura, leiturasSensoresData) {
-  for (let i = 0; i < leiturasSensoresData.length; i++) {
-    if (leiturasSensoresData[i].id === idLeitura) {
-      return leiturasSensoresData[i];
-    }
-  }
-  return null;
-}
-
 function buscarTanque(idTanque, tanquesData) {
   for (let i = 0; i < tanquesData.length; i++) {
     if (tanquesData[i].id === idTanque) {
@@ -46,12 +37,19 @@ function buscarLote(idLote, lotesData) {
   return null;
 }
 
-// No V4:
-// alerta -> leitura_sensor -> tanque
-function buscarTanqueDoAlerta(alerta, leiturasSensoresData, tanquesData) {
-  let leitura = buscarLeitura(alerta.fk_leitura, leiturasSensoresData);
-  if (leitura === null) return null;
-  return buscarTanque(leitura.fk_tanque, tanquesData);
+// A vw_alerta_detalhado já devolve fk_tanque, nome_tanque e fk_unidade em
+// cada alerta, então não é preciso cruzar com a lista de leituras.
+function buscarTanqueDoAlerta(alerta, tanquesData) {
+  if (alerta.fk_tanque == null) return null;
+
+  let tanque = buscarTanque(alerta.fk_tanque, tanquesData);
+  if (tanque !== null) return tanque;
+
+  return {
+    id: alerta.fk_tanque,
+    nome: alerta.nome_tanque,
+    fk_unidade: alerta.fk_unidade,
+  };
 }
 
 // No V4, o volume está armazenado em lote.volume_litros.
@@ -112,7 +110,6 @@ function atualizarPanorama(dados) {
     tanques: tanquesData,
     lotes: lotesData,
     producoes: producoesData,
-    leiturasSensores: leiturasSensoresData,
     alertas: alertasData,
   } = dados;
 
@@ -210,11 +207,7 @@ function atualizarPanorama(dados) {
     // Alertas Abertos
     let alertasAbertosUnidades = [];
     abertos.forEach((alerta) => {
-      let tanqueAlerta = buscarTanqueDoAlerta(
-        alerta,
-        leiturasSensoresData,
-        tanquesData,
-      );
+      let tanqueAlerta = buscarTanqueDoAlerta(alerta, tanquesData);
       if (tanqueAlerta && tanqueAlerta.fk_unidade === unidade.id) {
         alertasAbertosUnidades.push(alerta);
 
@@ -239,11 +232,7 @@ function atualizarPanorama(dados) {
 
     // Desvios 24h
     alertasUltimas24h.forEach((alerta) => {
-      let tanqueAlerta = buscarTanqueDoAlerta(
-        alerta,
-        leiturasSensoresData,
-        tanquesData,
-      );
+      let tanqueAlerta = buscarTanqueDoAlerta(alerta, tanquesData);
       if (tanqueAlerta && tanqueAlerta.fk_unidade === unidade.id) {
         totalDesvios24hUnidade++;
       }
@@ -506,8 +495,15 @@ function atualizarPanorama(dados) {
   let demaisSemDesvioCount = unidadesProcessadas.filter(
     (u) => u.totalDesvios === 0,
   ).length;
-  document.getElementById("desvios-demais").textContent =
-    `Demais ${demaisSemDesvioCount} ${demaisSemDesvioCount === 1 ? "unidade" : "unidades"} · 0 desvios`;
+  let desviosDemaisEl = document.getElementById("desvios-demais");
+  if (demaisSemDesvioCount > 0) {
+    desviosDemaisEl.textContent =
+      `Demais ${demaisSemDesvioCount} ${demaisSemDesvioCount === 1 ? "unidade" : "unidades"} · 0 desvios`;
+    desviosDemaisEl.hidden = false;
+  } else {
+    desviosDemaisEl.textContent = "";
+    desviosDemaisEl.hidden = true;
+  }
 
   // ============================================================
   // TEMPO MÉDIO DE RESOLUÇÃO
