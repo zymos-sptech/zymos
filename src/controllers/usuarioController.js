@@ -1,17 +1,16 @@
 var cargoModel = require("../models/cargoModel");
 var usuarioModel = require("../models/usuarioModel");
 var empresaModel = require("../models/empresaModel");
+var codigoAtivacaoModel = require("../models/codigoAtivacaoModel");
 
 async function criarUsuario(req, res) {
   const data = req.body;
 
-  console.log(data);
-
   const nome = data.nome;
   const email = data.email;
   const senha = data.senha;
-  const empresaId = data.empresaId;
-  const cargoId = data.cargoId;
+  const codigo = data.codigo;
+  const cargoId = 1;
 
   if (nome.length < 3)
     return res.status(400).send("O nome precisa ter pelo menos 3 caracteres.");
@@ -34,6 +33,12 @@ async function criarUsuario(req, res) {
   const cargoExite = await cargoModel.buscarCargo(cargoId);
 
   if (cargoExite == 0) return res.status(404).send("Cargo não encontrado.");
+
+  const codigoValido = await codigoAtivacaoModel.validarCodigo(codigo);
+
+  if (codigoValido == 0) return res.status(400).send("Código inválido.");
+
+  const empresaId = codigoValido[0].fk_empresa;
 
   const empresaExiste = await empresaModel.buscarEmpresa(empresaId);
 
