@@ -71,8 +71,9 @@ function buscarTipoAlerta(alerta) {
   return "abaixo";
 }
 
-function carregarDadosUsuario(userData) {
+function carregarDadosUsuario(userData, empresaData) {
   // Fallbacks para nome do usuário
+  let nomeUsuarioTopo = "Usuário Padrão";
   if (userData && userData.nome && userData.nome.trim() !== "") {
     nomeUsuarioTopo = userData.nome;
   } else if (sessionStorage.getItem("NOME_COMPLETO")) {
@@ -80,7 +81,17 @@ function carregarDadosUsuario(userData) {
   }
 
   let primeiroNome = nomeUsuarioTopo.trim().split(" ")[0];
+
   let nomeEmpresa = empresaData?.nome || "Sua Empresa";
+  if (userData?.nome_empresa && userData.nome_empresa.trim() !== "") {
+    nomeEmpresa = userData.nome_empresa;
+  }
+
+  let dataFormatada = new Date().toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
 
   document.getElementById("topo-titulo").textContent = `Olá, ${primeiroNome}!`;
   document.getElementById("topo-subtitulo").textContent =
@@ -106,18 +117,6 @@ function atualizarPanorama(dados) {
 
   let dataAtual = new Date(); // Substitui o DATA_REFERENCIA
   let JANELA_24H_MS = 24 * 60 * 60 * 1000;
-  let nomeUsuarioTopo = "Usuário Padrão";
-
-  if (userData?.nome_empresa && userData.nome_empresa.trim() !== "") {
-    nomeEmpresa = userData.nome_empresa;
-  }
-
-  // função para formatar data/hora --> SUBSTITUIR
-  let dataFormatada = dataAtual.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
 
   // ============================================================
   // PLANO DA EMPRESA
@@ -546,10 +545,11 @@ async function initPanorama() {
 
     const dados = await carregarPanorama();
 
-    carregarDadosUsuario(({ userData } = dados));
+    carregarDadosUsuario(dados.usuario, dados.empresa);
     loadingEl.style.display = "none";
     atualizarPanorama(dados);
   } catch (error) {
+    console.error("Erro ao iniciar o panorama:", error);
     loadingEl.style.display = "none";
   }
 }
@@ -557,7 +557,11 @@ async function initPanorama() {
 // Executa a inicialização
 initPanorama();
 
-setInterval(() => {
-  const dados = carregarPanorama();
-  atualizarPanorama(dados);
+setInterval(async () => {
+  try {
+    const dados = await carregarPanorama();
+    atualizarPanorama(dados);
+  } catch (error) {
+    console.error("Erro ao atualizar o panorama:", error);
+  }
 }, 2000);
