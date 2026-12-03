@@ -71,6 +71,18 @@ function buscarTipoAlerta(alerta) {
   return "abaixo";
 }
 
+function carregarDadosUsuario(userData) {
+  // Fallbacks para nome do usuário
+  if (userData && userData.nome && userData.nome.trim() !== "") {
+    nomeUsuarioTopo = userData.nome;
+  } else if (sessionStorage.getItem("NOME_COMPLETO")) {
+    nomeUsuarioTopo = sessionStorage.getItem("NOME_COMPLETO");
+  }
+
+  let primeiroNome = nomeUsuarioTopo.trim().split(" ")[0];
+  let nomeEmpresa = empresaData?.nome || "Sua Empresa";
+}
+
 // ============================================================
 // ATUALIZAÇÃO DO PANORAMA
 // ============================================================
@@ -91,16 +103,6 @@ function atualizarPanorama(dados) {
   let dataAtual = new Date(); // Substitui o DATA_REFERENCIA
   let JANELA_24H_MS = 24 * 60 * 60 * 1000;
   let nomeUsuarioTopo = "Usuário Padrão";
-
-  // Fallbacks para nome do usuário
-  if (userData && userData.nome && userData.nome.trim() !== "") {
-    nomeUsuarioTopo = userData.nome;
-  } else if (sessionStorage.getItem("NOME_COMPLETO")) {
-    nomeUsuarioTopo = sessionStorage.getItem("NOME_COMPLETO");
-  }
-
-  let primeiroNome = nomeUsuarioTopo.trim().split(" ")[0];
-  let nomeEmpresa = empresaData?.nome || "Sua Empresa";
 
   if (userData?.nome_empresa && userData.nome_empresa.trim() !== "") {
     nomeEmpresa = userData.nome_empresa;
@@ -544,6 +546,7 @@ async function initPanorama() {
 
     const dados = await carregarPanorama();
 
+    carregarDadosUsuario(({ userData } = dados));
     loadingEl.style.display = "none";
     atualizarPanorama(dados);
   } catch (error) {
