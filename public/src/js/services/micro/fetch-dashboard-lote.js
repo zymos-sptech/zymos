@@ -57,7 +57,9 @@ console.log(loteURL, "lote url")
       lotes.find((l) => l.fk_status_lote == 1) ||
       lotes[0];
 
-    if (!lote) return null;
+    // unidade sem nenhum lote: devolve a unidade e a lista de unidades,
+    // para o seletor de unidade continuar funcionando
+    if (!lote) return { unidade, unidades: unidadesAtivas, lote: null };
 
     // lotes da mesma receita, para o comparativo
     const mesmaReceita = lotes.filter((l) => l.fk_cerveja == lote.fk_cerveja);
@@ -74,6 +76,7 @@ console.log(loteURL, "lote url")
     console.log(leituras, "leituras do fetch");
     return {
       unidade,
+      unidades: unidadesAtivas, // opções do seletor de unidade
       lote,
       lotes,
       cervejas: (cervejas || []).map((c) => ({

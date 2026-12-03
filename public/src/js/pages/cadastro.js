@@ -188,7 +188,7 @@ window.handleFormCadastro = async () => {
   }
 
   if (!tudoCerto) {
-    const primeiroInvalido = document.querySelector(".cadastro-input.invalido");
+    const primeiroInvalido = document.querySelector(".campo-entrada.invalido");
     if (primeiroInvalido) {
       primeiroInvalido.focus();
     }

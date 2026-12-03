@@ -30,7 +30,6 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-md);
-  height: 7.4rem;
 }
 
 .conteudo {
@@ -272,12 +271,7 @@
   text-decoration: underline;
 }
 
-.tabela-vazio td {
-  padding: var(--space-lg);
-  text-align: center;
-  font-size: var(--text-14);
-  color: var(--color-text-muted);
-}
+/* Estado vazio (.tabela-vazio / .estado-vazio): ver components/dashboard.css */
 
 /* Ajustes apenas do modo compacto (sem repetir o que não muda) */
 @media (max-width: 1700px) {

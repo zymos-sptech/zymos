@@ -9,7 +9,6 @@
       href="../../../assets/branding/simbolo.png"
       type="image/x-icon"
     />
-    <link rel="stylesheet" href="../../css/tokens.css" />
     <link rel="stylesheet" href="../../css/components/dashboard.css" />
     <link
       rel="stylesheet"
@@ -86,34 +85,47 @@
       <!-- Indicadores principais -->
       <section class="kpis-macro">
         <article class="kpi-card" id="card-lotes-andamento">
-          <p class="kpi-card-rotulo">Tanques em uso</p>
-          <p class="kpi-card-valor">
-            <strong id="kpi-lotes-qtd"></strong>
-            <span id="kpi-ocupacao-total"></span>
-          </p>
+          <header class="kpi-card-cabecalho">
+            <p class="kpi-card-rotulo">Tanques em uso</p>
+            <p class="kpi-card-contexto" id="kpi-ocupacao-taxa"></p>
+          </header>
+          <div class="kpi-card-linha">
+            <p class="kpi-card-valor">
+              <strong id="kpi-lotes-qtd"></strong>
+              <span id="kpi-ocupacao-total"></span>
+            </p>
+          </div>
           <div class="kpi-card-tags">
             <span class="tag" id="tag-lotes-ale"></span>
             <span class="tag" id="tag-lotes-lager"></span>
           </div>
-          <p class="kpi-card-rodape" id="kpi-ocupacao-taxa"></p>
         </article>
         <article class="kpi-card" id="card-alerta-mais-antigo">
-          <p class="kpi-card-rotulo">Alerta mais antigo</p>
-          <p class="kpi-card-valor">
-            <strong id="kpi-antigo-tanque">—</strong>
-            <span id="kpi-antigo-tempo"></span>
-          </p>
+          <header class="kpi-card-cabecalho">
+            <p class="kpi-card-rotulo">Alerta mais antigo</p>
+            <p class="kpi-card-contexto" id="kpi-antigo-rodape"></p>
+          </header>
+          <div class="kpi-card-linha">
+            <p class="kpi-card-valor">
+              <strong id="kpi-antigo-tanque">—</strong>
+              <span id="kpi-antigo-tempo"></span>
+            </p>
+          </div>
           <div class="kpi-card-tags">
             <span class="tag" id="kpi-antigo-tag"></span>
           </div>
-          <p class="kpi-card-rodape" id="kpi-antigo-rodape"></p>
         </article>
         <article class="kpi-card" id="card-desvios-periodo">
-          <p class="kpi-card-rotulo">Fora da faixa ideal</p>
-          <p class="kpi-card-valor">
-            <strong id="kpi-desvios-qtd">0</strong>
-            <span>ocorrências</span>
-          </p>
+          <header class="kpi-card-cabecalho">
+            <p class="kpi-card-rotulo">Fora da faixa ideal</p>
+            <p class="kpi-card-contexto" id="kpi-desvios-unidade">Últimas 24 horas</p>
+          </header>
+          <div class="kpi-card-linha">
+            <p class="kpi-card-valor">
+              <strong id="kpi-desvios-qtd">0</strong>
+              <span>ocorrências</span>
+            </p>
+          </div>
           <div class="kpi-card-tags">
             <span class="tag">
               <span class="tag-ponto"></span>
@@ -124,19 +136,22 @@
               <span id="kpi-desvios-abertos">0 em aberto</span>
             </span>
           </div>
-          <p class="kpi-card-rodape" id="kpi-desvios-unidade"></p>
         </article>
         <article class="kpi-card kpi-card--alerta" id="card-alertas-pendentes">
-          <p class="kpi-card-rotulo">Alertas pendentes</p>
-          <p class="kpi-card-valor">
-            <strong id="kpi-alertas-qtd">0</strong>
-            <span>alertas</span>
-          </p>
+          <header class="kpi-card-cabecalho">
+            <p class="kpi-card-rotulo">Alertas pendentes</p>
+            <p class="kpi-card-contexto" id="kpi-alerta-tempo"></p>
+          </header>
+          <div class="kpi-card-linha">
+            <p class="kpi-card-valor">
+              <strong id="kpi-alertas-qtd">0</strong>
+              <span>alertas</span>
+            </p>
+          </div>
           <div class="kpi-card-tags">
             <span class="tag" id="kpi-alerta-tag-acima"></span>
             <span class="tag" id="kpi-alerta-tag-abaixo"></span>
           </div>
-          <p class="kpi-card-rodape" id="kpi-alerta-tempo"></p>
         </article>
       </section>
 

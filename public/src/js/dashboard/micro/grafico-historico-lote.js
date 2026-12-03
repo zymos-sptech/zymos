@@ -237,24 +237,30 @@ function atualizarExtremosSerie(serie, extremos) {
 }
 
 function calcularLimitesEixoY(tempMin, tempMax, serieAtual, serieRef) {
-  let extremos = {
-    menor: tempMin,
-    maior: tempMax
-  };
+  let intervalo = Math.abs(tempMax - tempMin);
+  if(intervalo === 0){
+    intervalo = 6;
+  }
 
+  let metadeIntervalo = intervalo / 2;
+  let minY = tempMin - metadeIntervalo;
+  let maxY = tempMax + metadeIntervalo;
+
+  let extremos = {
+    menor: Infinity,
+    maior: -Infinity
+  };
   atualizarExtremosSerie(serieAtual, extremos);
   atualizarExtremosSerie(serieRef, extremos);
 
-  let minY = Math.floor(extremos.menor - 2);
-  let maxY = Math.ceil(extremos.maior + 2);
-
-  if(maxY - minY < 6){
-    minY = Math.floor(tempMin - 2);
-    maxY = Math.ceil(tempMax + 2);
+  while(extremos.menor <= minY){
+    minY = minY - metadeIntervalo;
+  }
+  while(extremos.maior >= maxY){
+    maxY = maxY + metadeIntervalo;
   }
 
-  let passo = Math.max(2, Math.round((maxY - minY) / 4));
-  return {min: minY, max: maxY, stepSize: passo};
+  return {min: minY, max: maxY, stepSize: metadeIntervalo};
 }
 
 function atualizarCabecalhoEControles(controlesEl, loteAtual, cerveja, candidatos, loteRef, lotes, leituras) {
@@ -553,8 +559,11 @@ export function renderizarGraficoHistoricoLote(loteAtual, cerveja, lotes = [], l
           max: limitesY.max,
           ticks: {
             stepSize: limitesY.stepSize,
+            // a metade da faixa pode ser quebrada (ex.: 4,5), então mostra 1 casa decimal só quando precisa
             callback: function (value) {
-              return Math.round(Number(value)) + "°";
+              let numero = Number(value);
+              let casas = Number.isInteger(numero) ? 0 : 1;
+              return formatarNumeroPtBr(numero, casas) + "°";
             }
           },
           grid: {

@@ -1,4 +1,5 @@
 import { carregarPanorama } from "../../services/panorama/fetch.js";
+import { formatarDuracao } from "../../utils/formatarDuracao.js";
 
 // ============================================================
 // FUNÇÕES AUXILIARES (Mantidas intactas)
@@ -88,7 +89,6 @@ function atualizarPanorama(dados) {
   } = dados;
 
   let dataAtual = new Date(); // Substitui o DATA_REFERENCIA
-  let MS_POR_MINUTO = 60000;
   let JANELA_24H_MS = 24 * 60 * 60 * 1000;
   let nomeUsuarioTopo = "Usuário Padrão";
 
@@ -229,7 +229,7 @@ function atualizarPanorama(dados) {
     });
 
     // Alerta mais antigo da unidade
-    let minutosAntigos = null;
+    let msDesdeMaisAntigo = null;
     let alertaMaisAntigoUnidade = null;
     
     alertasAbertosUnidades.forEach(alerta => {
@@ -239,7 +239,7 @@ function atualizarPanorama(dados) {
     });
 
     if (alertaMaisAntigoUnidade) {
-      minutosAntigos = Math.floor((dataAtual - new Date(alertaMaisAntigoUnidade.dt_alerta)) / MS_POR_MINUTO);
+      msDesdeMaisAntigo = dataAtual - new Date(alertaMaisAntigoUnidade.dt_alerta);
     }
 
     let emDesvio = tanquesEmDesvioDestaUnidade.length > 0;
@@ -255,7 +255,7 @@ function atualizarPanorama(dados) {
       tanquesEmDesvio: tanquesEmDesvioDestaUnidade,
       volumeEmRisco: volumeRisco,
       alertasAbertosCount: alertasAbertosUnidades.length,
-      minutosDesdeMaisAntigos: minutosAntigos,
+      msDesdeMaisAntigo: msDesdeMaisAntigo,
       emDesvio: emDesvio,
       totalDesvios: totalDesvios24hUnidade
     });
@@ -272,8 +272,8 @@ function atualizarPanorama(dados) {
     <span class="tag-ponto"></span>
     ${unidadesEstaveisCount} ${unidadesEstaveisCount === 1 ? "estável" : "estáveis"}
   </span>
-  <span class="tag ${unidadesEmDesvioCount > 0 ? "tag--alerta" : ""}">
-    <span class="tag-ponto ${unidadesEmDesvioCount > 0 ? "tag-ponto--alerta" : ""}"></span>
+  <span class="tag">
+    <span class="tag-ponto tag-ponto--alerta"></span>
     ${unidadesEmDesvioCount} com desvios
   </span>`;
 
@@ -315,15 +315,20 @@ function atualizarPanorama(dados) {
   document.getElementById("kpi-alerta-valor").textContent = abertos.length;
   document.getElementById("kpi-alerta-complemento").textContent = abertos.length === 1 ? "alerta" : "alertas";
   document.getElementById("kpi-alerta-tags").innerHTML = `
-    ${acimaCount > 0 ? `<span class="tag tag--alerta"><span class="tag-ponto tag-ponto--alerta"></span>${acimaCount} Acima do ideal</span>` : ""}
-    ${abaixoCount > 0 ? `<span class="tag tag--alerta"><span class="tag-ponto tag-ponto--alerta"></span>${abaixoCount} Abaixo do ideal</span>` : ""}
-  `;
+  <span class="tag">
+    <span class="tag-ponto"></span>
+    ${acimaCount} Acima do ideal
+  </span>
+  <span class="tag">
+    <span class="tag-ponto"></span>
+    ${abaixoCount} Abaixo do ideal
+  </span>`;
 
   if (alertaMaisAntigoGeral) {
     let horaInicio = alertaMaisAntigoGeral.dt_alerta.slice(11, 19);
-    document.getElementById("kpi-alerta-rodape").textContent = `Desde ${horaInicio} · aguardando revisão`;
+    document.getElementById("kpi-alerta-rodape").textContent = `Desde ${horaInicio}`;
   } else {
-    document.getElementById("kpi-alerta-rodape").textContent = "Nenhum alerta pendente";
+    document.getElementById("kpi-alerta-rodape").textContent = "";
   }
 
   // ============================================================
@@ -335,7 +340,26 @@ function atualizarPanorama(dados) {
   
   let tabelaHTML = "";
   if (unidadesEmDesvioLista.length === 0) {
-    tabelaHTML = `<tr class="tabela-vazio"><td colspan="5">Nenhuma unidade em desvio no momento.</td></tr>`;
+    // Estado vazio: nenhuma unidade em desvio (estilo em panorama.css → ESTADO VAZIO)
+    tabelaHTML = `
+    <tr class="tabela-vazio">
+      <td colspan="5">
+        <div class="estado-vazio">
+          <div class="estado-vazio-icone">
+            <i class="fa-solid fa-jar"></i>
+            <span class="estado-vazio-selo"><i class="fa-solid fa-check"></i></span>
+          </div>
+          <h3 class="estado-vazio-titulo">Tudo certo por aqui</h3>
+          <p class="estado-vazio-texto">
+            Nenhuma unidade em desvio agora. Quando algum tanque sair da faixa ideal, ele aparece nesta lista.
+          </p>
+          <span class="estado-vazio-status">
+            <span class="estado-vazio-ponto"></span>
+            ${unidadesEstaveisCount} de ${unidadesAtivas.length} ${unidadesAtivas.length === 1 ? "unidade estável" : "unidades estáveis"}
+          </span>
+        </div>
+      </td>
+    </tr>`;
   } else {
     tabelaHTML = unidadesEmDesvioLista.map(u => {
       let tagsTanquesHTML = u.tanquesEmDesvio.map(tanque => {
@@ -348,7 +372,7 @@ function atualizarPanorama(dados) {
         </span>`;
       }).join('');
 
-      let tempoMsg = u.minutosDesdeMaisAntigos !== null ? `(há ${u.minutosDesdeMaisAntigos} min)` : "";
+      let tempoMsg = u.msDesdeMaisAntigo !== null ? `(há ${formatarDuracao(u.msDesdeMaisAntigo)})` : "";
 
       return `
       <tr class="tabela-linha">
@@ -389,7 +413,18 @@ function atualizarPanorama(dados) {
 
   let listaDesviosEl = document.getElementById("lista-desvios");
   if (todasUnidadesOrdenadas.length === 0) {
-    listaDesviosEl.innerHTML = `<p class="desvios-mais">Nenhuma unidade com ocorrências no período.</p>`;
+    // Estado vazio: nenhum desvio nas últimas 24h (estilo em panorama.css → ESTADO VAZIO)
+    listaDesviosEl.innerHTML = `
+    <div class="estado-vazio">
+      <div class="estado-vazio-icone">
+        <i class="fa-solid fa-chart-line"></i>
+        <span class="estado-vazio-selo"><i class="fa-solid fa-check"></i></span>
+      </div>
+      <h3 class="estado-vazio-titulo">Nenhum desvio no período</h3>
+      <p class="estado-vazio-texto">
+        Todas as unidades ficaram dentro da faixa ideal nas últimas 24 horas.
+      </p>
+    </div>`;
   } else {
     let desviosHTML = todasUnidadesOrdenadas.map((u, index) => {
       let larguraBarra = maxDesvios > 0 ? Math.round((u.totalDesvios / maxDesvios) * 100) : 0;
@@ -424,21 +459,13 @@ function atualizarPanorama(dados) {
   // ============================================================
   let temposResolvidos = resolvidos
     .filter(r => r.dt_resolucao && r.dt_alerta)
-    .map(r => (new Date(r.dt_resolucao) - new Date(r.dt_alerta)) / MS_POR_MINUTO)
+    .map(r => new Date(r.dt_resolucao) - new Date(r.dt_alerta))
     .filter(diff => !isNaN(diff) && diff >= 0);
 
   let tempoRespostaTexto = "—";
   if (temposResolvidos.length > 0) {
-    let tempoMedioMin = Math.round(temposResolvidos.reduce((acc, t) => acc + t, 0) / temposResolvidos.length);
-    
-    if (tempoMedioMin < 60) {
-      tempoRespostaTexto = `${tempoMedioMin} min`;
-    } else {
-      let h = Math.floor(tempoMedioMin / 60);
-      let m = tempoMedioMin % 60;
-      let mTexto = m < 10 ? "0" + m : m;
-      tempoRespostaTexto = m === 0 ? `${h}h` : `${h}h${mTexto}`;
-    }
+    let tempoMedioMs = temposResolvidos.reduce((acc, t) => acc + t, 0) / temposResolvidos.length;
+    tempoRespostaTexto = formatarDuracao(tempoMedioMs);
   }
 
   document.getElementById("tempo-resposta").textContent = tempoRespostaTexto;

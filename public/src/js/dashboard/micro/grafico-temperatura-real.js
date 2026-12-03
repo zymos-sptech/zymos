@@ -61,7 +61,12 @@ function atualizarCabecalhoELegenda(lote, cerveja, tanque, tempMin, tempMax) {
         sufixoLote = sufixoLote + " (" + nomeCerveja + ")";
       }
     }
-    tituloEl.innerHTML = "Temperatura real × Faixa ideal" + sufixoLote + ' <span class="tag"><span class="tag-ponto"></span>AO VIVO</span>';
+    // selo "AO VIVO" só para lote em andamento (status_lote 2 = Finalizado)
+    let seloAoVivo = "";
+    if(lote && lote.fk_status_lote != 2){
+      seloAoVivo = ' <span class="tag tag--ao-vivo"><span class="tag-ponto"></span>AO VIVO</span>';
+    }
+    tituloEl.innerHTML = "Temperatura real × Faixa ideal" + sufixoLote + seloAoVivo;
   }
 
   if(subtituloEl){

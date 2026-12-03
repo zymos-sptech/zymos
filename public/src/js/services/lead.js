@@ -80,7 +80,7 @@ async function criarLead() {
   }
 
   if (!tudoCerto) {
-    const primeiroInvalido = document.querySelector(".campo-input.invalido");
+    const primeiroInvalido = document.querySelector(".campo-entrada.invalido");
     if (primeiroInvalido) {
       primeiroInvalido.focus();
     }

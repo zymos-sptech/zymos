@@ -1,4 +1,4 @@
-/* Complementa o body do tokens.css para páginas de listagem com altura fixa */
+/* Complementa o body do global.css para páginas de listagem com altura fixa */
 body.pagina-fixa,
 body {
   display: flex;

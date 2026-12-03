@@ -1,0 +1,194 @@
+/*  LOGIN E CADASTRO  */
+
+.acesso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-2xl) var(--space-md);
+  background:
+    linear-gradient(rgba(94, 106, 120, 0.6), rgba(94, 106, 120, 0.6)),
+    url("../../../../assets/images/cadastro/fundo-cadastro.webp") center / cover no-repeat;
+}
+
+.acesso-card {
+  width: 100%;
+  max-width: 28rem;
+  gap: var(--space-lg);
+  padding: var(--space-2xl);
+}
+
+.acesso-cabecalho .card-texto {
+  color: var(--color-green-dark);
+}
+
+/* Campos cinza, como antes; ficam brancos ao focar */
+.acesso .campo-rotulo {
+  color: var(--color-primary);
+}
+
+.acesso .campo-entrada {
+  background-color: var(--color-neutral-gray);
+}
+
+.acesso .campo-entrada:focus {
+  background-color: var(--color-surface);
+}
+
+.acesso .campo-entrada.invalido {
+  background-color: var(--color-erro-fundo);
+}
+
+.acesso .campo-icone,
+.acesso .campo-acao {
+  color: var(--color-primary);
+}
+
+.acesso-card--largo {
+  max-width: 33.5rem;
+}
+
+.acesso-cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.acesso-logo {
+  width: 10.5rem;
+  height: auto;
+  margin-bottom: var(--space-sm);
+}
+
+.acesso-titulo {
+  font-size: var(--text-24);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+}
+
+.acesso-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.acesso-formulario .botao {
+  margin-top: var(--space-xs);
+}
+
+.acesso-divisor {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-12);
+  color: var(--color-green-dark);
+}
+
+.acesso-divisor::before,
+.acesso-divisor::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-green-dark);
+}
+
+.acesso-rodape {
+  font-size: var(--text-14);
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.acesso-rodape a {
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* Força da senha (cadastro) */
+.senha-forca {
+  margin-top: var(--space-2xs);
+}
+
+.senha-forca-barra {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.senha-forca-barra span {
+  flex: 1;
+  height: 0.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-neutral-gray);
+  transition: background-color 0.3s ease;
+}
+
+.senha-forca[data-nivel="1"] .senha-forca-barra span:nth-child(1) {
+  background-color: var(--color-erro);
+}
+
+.senha-forca[data-nivel="2"] .senha-forca-barra span:nth-child(-n + 2) {
+  background-color: #b8622c;
+}
+
+.senha-forca[data-nivel="3"] .senha-forca-barra span {
+  background-color: var(--color-green-forest);
+}
+
+.senha-forca-texto {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-12);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.senha-forca-texto:empty {
+  display: none;
+}
+
+.senha-requisitos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xs) var(--space-sm);
+  list-style: none;
+  font-size: var(--text-12);
+  color: var(--color-green-dark);
+}
+
+.senha-requisitos li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.senha-requisitos li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid #718092;
+  border-radius: var(--radius-full);
+}
+
+.senha-requisitos li.ok {
+  color: var(--color-green-forest);
+  font-weight: var(--weight-semibold);
+}
+
+.senha-requisitos li.ok::before {
+  background-color: var(--color-green-forest);
+  border-color: var(--color-green-forest);
+}
+
+@media (max-width: 520px) {
+  .acesso-card {
+    padding: var(--space-xl);
+  }
+
+  .senha-requisitos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

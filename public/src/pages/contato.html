@@ -1,198 +1,141 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link
-      rel="icon"
-      type="image/x-con"
-      href="../../assets/branding/favicon.png"
-    />
-    <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="../css/components/navbar.css" />
-    <link rel="stylesheet" href="../css/components/footer.css" />
-    <link rel="stylesheet" href="../css/pages/contato/section-main.css" />
-    <link rel="stylesheet" href="../css/pages/contato/section-formulario.css" />
-    <link rel="stylesheet" href="../css/pages/contato/section-canais.css" />
-    <link rel="stylesheet" href="../css/tokens.css" />
-    <link rel="stylesheet" href="../css/pages/suporte/suporte.css" />
-
-    <script
-      src="https://kit.fontawesome.com/79924d81b1.js"
-      crossorigin="anonymous"
-    ></script>
-    <script type="module" src="../js/notificacao/notificacao.js"></script>
-    <script src="../js/validations/validacoes.js" defer></script>
-    <script src="../js/pages/contato.js" defer></script>
-    <script src="../js/services/lead.js" defer></script>
-    <script
-      type="module"
-      src="../js/modalSuporte/modalSuporte.js"
-    ></script>
+    <link rel="icon" type="image/png" href="../../assets/branding/simbolo.png" />
+    <link rel="stylesheet" href="../../src/css/global.css" />
+    <link rel="stylesheet" href="../../src/css/components/site.css" />
+    <link rel="stylesheet" href="../../src/css/components/navbar.css" />
+    <link rel="stylesheet" href="../../src/css/components/footer.css" />
+    <link rel="stylesheet" href="../../src/css/pages/suporte/suporte.css" />
+    <link rel="stylesheet" href="../../src/css/pages/contato/contato.css" />
+    <script src="https://kit.fontawesome.com/79924d81b1.js" crossorigin="anonymous"></script>
+    <script src="../../src/js/notificacao/notificacao.js" type="module"></script>
+    <script src="../../src/js/services/helpDesk/fetch.js" type="module" defer></script>
+    <script src="../../src/js/modalSuporte/modalSuporte.js" type="module" defer></script>
+    <script src="../../src/js/validations/validacoes.js" defer></script>
+    <script src="../../src/js/pages/contato.js" defer></script>
+    <script src="../../src/js/services/lead.js" defer></script>
     <title>Zymos - Contato</title>
   </head>
-
-  <body>
+  <body class="site">
     <div id="notificacao"></div>
     <div id="modal-suporte"></div>
-    <header class="navBar">
-      <img
-        class="logo"
-        src="../../assets/branding/logo-bege.svg"
-        alt="zymos"
-        draggable="false"
-      />
-      <nav>
-        <ul>
-          <li><a href="../../index.html">Inicio</a></li>
-          <li><a href="./servicos.html">Serviços</a></li>
-          <li><a href="./planos.html">Planos</a></li>
-          <li><a href="./simulador.html">Simulador</a></li>
-          <li><a href="./contato.html" class="selecionado">Contato</a></li>
-        </ul>
-      </nav>
-
-      <div class="container-login-cadastro">
-        <a href="./login.html">
-          <button class="btn-login cursor">
-            <i
-              class="fa-solid fa-arrow-right-to-bracket"
-              style="color: var(--color-blue-dark)"
-            ></i>
+    <header class="navbar">
+      <div class="site-container navbar-conteudo">
+        <a class="navbar-logo" href="../../index.html">
+          <img src="../../assets/branding/logo-bege.svg" alt="Zymos" draggable="false" />
+        </a>
+        <nav class="navbar-links" aria-label="Navegação principal">
+          <a class="navbar-link" href="../../index.html">Inicio</a>
+          <a class="navbar-link" href="./servicos.html">Serviços</a>
+          <a class="navbar-link" href="./planos.html">Planos</a>
+          <a class="navbar-link" href="./simulador.html">Simulador</a>
+          <a class="navbar-link" href="./contato.html" aria-current="page">Contato</a>
+        </nav>
+        <div class="navbar-acoes">
+          <a class="botao botao--fantasma botao--pequeno" href="./login.html">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
             Entrar
-          </button>
-        </a>
-        <a href="./cadastro.html">
-          <button class="btn-cadastro cursor">Cadastre-se</button>
-        </a>
+          </a>
+          <a class="botao botao--primario botao--pequeno" href="./cadastro.html">Cadastre-se</a>
+        </div>
       </div>
     </header>
 
-    <section class="contato-section">
-      <div class="contato-conteudo">
-        <!-- COLUNA ESQUERDA -->
-        <div class="contato-coluna-formulario">
-          <p class="contato-etiqueta-atendimento">
-            <span class="contato-etiqueta-ponto-decorativo">●</span>
-            ATENDIMENTO PROPOSTAS
-          </p>
+    <main class="secao">
+      <div class="site-container contato">
+        <!-- COLUNA ESQUERDA: formulário -->
+        <div class="contato-coluna contato-coluna--formulario">
+          <div class="secao-cabecalho contato-cabecalho">
+            <span class="selo">
+              <i class="fa-solid fa-circle"></i>
+              Atendimento propostas
+            </span>
+            <h1 class="secao-titulo secao-titulo--pagina">
+              Vamos conversar sobre a fermentação da sua cervejaria?
+            </h1>
+            <p class="secao-descricao">
+              Veja como é simples ter visibilidade contínua da temperatura dos seus
+              tanques. Preencha o formulário para receber uma proposta sob medida e
+              tirar dúvidas com nossa equipe.
+            </p>
+          </div>
 
-          <h1 class="contato-titulo-principal">
-            Vamos conversar sobre a fermentação da sua cervejaria?
-          </h1>
-
-          <p class="contato-descricao-principal">
-            Veja como é simples ter visibilidade contínua da temperatura dos
-            seus tanques. Preencha o formulário para receber uma proposta sob
-            medida e tirar dúvidas com nossa equipe.
-          </p>
-
-          <div class="contato-card-formulario">
-            <div class="contato-card-formulario-cabecalho">
+          <div class="card contato-formulario-card">
+            <div class="contato-formulario-cabecalho">
               <div>
-                <h3 class="contato-card-formulario-titulo">
-                  Solicitar Demonstração &amp; Proposta
-                </h3>
-                <p class="contato-card-formulario-subtitulo">
-                  Resposta técnica detalhada em até 4 horas úteis.
-                </p>
+                <h2 class="card-titulo">Solicitar demonstração &amp; proposta</h2>
+                <p class="card-texto">Resposta técnica detalhada em até 4 horas úteis.</p>
               </div>
-              <div class="contato-selo-iot">
-                <i
-                  class="fa-regular fa-circle-check"
-                  style="color: var(--color-accent-brown)"
-                ></i>
-                <span>IoT Industrial</span>
-              </div>
+              <span class="selo">
+                <i class="fa-regular fa-circle-check"></i>
+                IoT industrial
+              </span>
             </div>
 
             <form class="contato-formulario" onsubmit="event.preventDefault()">
-              <div class="contato-formulario-linha-dupla">
-                <div class="contato-campo-grupo">
-                  <label class="contato-campo-rotulo" for="iptNome"
-                    >Nome completo *</label
-                  >
+              <div class="grade grade--2">
+                <div class="campo-grupo">
+                  <label class="campo-rotulo" for="iptNome">Nome completo *</label>
                   <input
-                    class="campo-input"
+                    class="campo-entrada"
                     type="text"
                     id="iptNome"
                     name="nome"
                     placeholder="Ex: Carlos Albuquerque"
+                    aria-describedby="erroNome"
                     required
                   />
-                  <p class="contato-erro" id="erroNome" aria-live="polite"></p>
+                  <p class="campo-erro" id="erroNome" aria-live="polite"></p>
                 </div>
-                <div class="contato-campo-grupo">
-                  <label class="contato-campo-rotulo" for="iptEmail"
-                    >E-mail corporativo *</label
-                  >
+                <div class="campo-grupo">
+                  <label class="campo-rotulo" for="iptEmail">E-mail corporativo *</label>
                   <input
-                    class="campo-input"
+                    class="campo-entrada"
                     type="email"
                     id="iptEmail"
                     name="email"
                     placeholder="carlos@cervejaria.com.br"
+                    aria-describedby="erroEmail"
                     required
                   />
-                  <p class="contato-erro" id="erroEmail"></p>
+                  <p class="campo-erro" id="erroEmail" aria-live="polite"></p>
                 </div>
               </div>
 
-              <div class="contato-formulario-linha-dupla">
-                <div class="contato-campo-grupo">
-                  <label class="contato-campo-rotulo" for="iptEmpresa"
-                    >Cervejaria / Empresa *</label
-                  >
+              <div class="grade grade--2">
+                <div class="campo-grupo">
+                  <label class="campo-rotulo" for="iptEmpresa">Cervejaria / Empresa *</label>
                   <input
-                    class="campo-input"
+                    class="campo-entrada"
                     type="text"
                     id="iptEmpresa"
                     name="empresa"
                     placeholder="Nome da sua fábrica, brewpub ou marca"
+                    aria-describedby="erroEmpresa"
                     required
                   />
-                  <p class="contato-erro" id="erroEmpresa"></p>
+                  <p class="campo-erro" id="erroEmpresa" aria-live="polite"></p>
                 </div>
-                <div class="contato-campo-grupo">
-                  <span class="contato-campo-rotulo"
-                    >Quantidade de tanques</span
-                  >
-                  <div class="contato-grupo-botoes-opcao">
-                    <button
-                      type="button"
-                      onclick="opcaoTanque('1 a 4')"
-                      class="contato-botao-opcao-tanque"
-                    >
-                      1 a 4
-                    </button>
-                    <button
-                      type="button"
-                      onclick="opcaoTanque('5 a 14')"
-                      class="contato-botao-opcao-tanque selecionado"
-                    >
-                      5 a 14
-                    </button>
-                    <button
-                      type="button"
-                      onclick="opcaoTanque('15 ou mais')"
-                      class="contato-botao-opcao-tanque"
-                    >
-                      15 ou mais tanques
-                    </button>
+                <div class="campo-grupo">
+                  <span class="campo-rotulo" id="rotuloTanques">Quantidade de tanques</span>
+                  <div class="opcoes" id="opcoesTanque" role="radiogroup" aria-labelledby="rotuloTanques">
+                    <button type="button" class="opcao" onclick="opcaoTanque('1 a 4')">1 a 4</button>
+                    <button type="button" class="opcao selecionado" onclick="opcaoTanque('5 a 14')">5 a 14</button>
+                    <button type="button" class="opcao" onclick="opcaoTanque('15 ou mais')">15 ou mais</button>
                   </div>
                 </div>
               </div>
 
-              <div class="contato-campo-grupo">
-                <div
-                  class="contato-campo-rotulo contato-campo-rotulo-com-opcional"
-                >
-                  <label for="iptMensagem">Mensagem / Perfil da Operação</label>
-                  <span class="contato-texto-opcional">Opcional</span>
-                </div>
+              <div class="campo-grupo contato-campo-mensagem">
+                <label class="campo-rotulo" for="iptMensagem">
+                  Mensagem / Perfil da operação
+                  <span class="campo-opcional">Opcional</span>
+                </label>
                 <textarea
-                  class="contato-campo-texto-area"
+                  class="campo-entrada"
                   id="iptMensagem"
                   name="mensagem"
                   rows="4"
@@ -200,186 +143,123 @@
                 ></textarea>
               </div>
 
-              <div class="contato-campo-grupo">
-                <label class="contato-consentimento">
+              <div class="campo-grupo">
+                <label class="campo-checkbox">
                   <input
                     type="checkbox"
                     id="chkConsentimento"
                     name="consentimento"
+                    aria-describedby="erroConsentimento"
                     required
                   />
-                  Concordo em receber diagnóstico térmico personalizado e
-                  contato consultivo da equipe Zymos.
+                  Concordo em receber diagnóstico térmico personalizado e contato
+                  consultivo da equipe Zymos.
                 </label>
-                <p class="contato-erro" id="erroConsentimento"></p>
+                <p class="campo-erro" id="erroConsentimento" aria-live="polite"></p>
               </div>
 
-              <button
-                type="button"
-                onclick="criarLead()"
-                class="contato-botao-enviar-formulario"
-              >
-                Enviar mensagem <i class="fa-solid fa-arrow-right"></i>
+              <button type="button" onclick="criarLead()" class="botao botao--primario botao--bloco contato-enviar">
+                Enviar mensagem
+                <i class="fa-solid fa-arrow-right"></i>
               </button>
             </form>
           </div>
         </div>
 
-        <!-- COLUNA DIREITA -->
-        <div class="contato-coluna-informacoes">
-          <div class="contato-card-imagem-monitoramento">
+        <!-- COLUNA DIREITA: informações -->
+        <aside class="contato-coluna">
+          <div class="card contato-imagem-card">
             <img
-              class="contato-imagem-fundo-cervejaria"
               src="../../assets/images/contato/monitoramento-fabrica.webp"
               alt="Cervejaria e monitoramento Zymos"
             />
-
-            <div class="contato-faixa-status-imagem">
-              <span class="contato-status-sensores-ativo">
+            <div class="contato-status">
+              <span class="contato-status-ativo">
                 <i class="fa-solid fa-circle"></i>
-                Rede de Sensores Ativa
+                Rede de sensores ativa
               </span>
               <span>Tanque F1-F4 • 18.4°C</span>
             </div>
           </div>
 
-          <div class="contato-card-canais-engenharia">
-            <h3 class="contato-titulo-canais-engenharia">
-              Canais Diretos de Engenharia
-            </h3>
+          <div class="card card--claro">
+            <h2 class="card-titulo">Canais diretos de engenharia</h2>
 
-            <div class="contato-item-canal-contato">
-              <span class="contato-icone-canal-box">
-                <i class="fa-regular fa-envelope"></i>
-              </span>
+            <div class="contato-canal">
+              <span class="card-icone"><i class="fa-regular fa-envelope"></i></span>
               <div>
-                <span class="contato-rotulo-pequeno-canal"
-                  >E-mail corporativo</span
-                >
-                <p class="contato-valor-canal-contato">contato@zymos.com.br</p>
+                <span class="card-rotulo">E-mail corporativo</span>
+                <p class="contato-canal-valor">contato@zymos.com.br</p>
               </div>
             </div>
 
-            <div class="contato-item-canal-contato">
-              <span class="contato-icone-canal-box">
-                <i class="fa-solid fa-phone"></i>
-              </span>
+            <div class="contato-canal">
+              <span class="card-icone"><i class="fa-solid fa-phone"></i></span>
               <div>
-                <span class="contato-rotulo-pequeno-canal"
-                  >Telefone comercial</span
-                >
-                <p class="contato-valor-canal-contato">(11) 3456-7890</p>
+                <span class="card-rotulo">Telefone comercial</span>
+                <p class="contato-canal-valor">(11) 3456-7890</p>
               </div>
             </div>
 
-            <div class="contato-bloco-diferenciais-atendimento">
-              <p class="contato-texto-diferencial">
+            <div class="contato-diferenciais">
+              <p class="item-icone card-texto">
                 <i class="fa-regular fa-clock"></i>
-                <span
-                  ><b>Resposta em até 4 horas úteis:</b> retorno ágil com nossa
-                  equipe de projetos.</span
-                >
+                <span><strong>Resposta em até 4 horas úteis:</strong> retorno ágil com nossa equipe de projetos.</span>
               </p>
-              <p class="contato-texto-diferencial">
+              <p class="item-icone card-texto">
                 <i class="fa-solid fa-shield-halved"></i>
-                <span
-                  ><b>Atendimento direto com especialistas:</b> cervejeiros e
-                  engenheiros dedicados.</span
-                >
+                <span><strong>Atendimento direto com especialistas:</strong> cervejeiros e engenheiros dedicados.</span>
               </p>
             </div>
           </div>
 
-          <div class="contato-card-base-operacional">
-            <div class="contato-base-operacional-conteudo">
+          <div class="card card--claro contato-base">
+            <div class="item-icone">
               <i class="fa-solid fa-location-dot"></i>
-              <p class="contato-descricao-base-operacional">
-                <strong>Base Operacional</strong><br />
+              <p class="card-texto">
+                <strong>Base operacional</strong><br />
                 Implantação em todo o Brasil sem parar sua produção
               </p>
             </div>
-            <span class="contato-selo-nacional">Nacional</span>
+            <span class="selo contato-selo-nacional">Nacional</span>
           </div>
-        </div>
+        </aside>
       </div>
-    </section>
+    </main>
 
-    <footer>
-      <div class="container-footer">
-        <div class="container-column">
-          <img
-            src="../../assets/branding/logo-branca.svg"
-            alt="Zymos qualidade na fermentação"
-            draggable="false"
-            style="width: 184px; height: 48px"
-          />
-          <p class="subTitulo">
-            Monitoramento térmico inteligente para fermentação cervejeira.
-          </p>
-          <div class="container-row">
-            <i
-              class="fa-solid fa-tower-broadcast"
-              style="color: var(--color-accent); font-size: 10px"
-            ></i>
-            <span>Telemetria de Precisão IoT</span>
-          </div>
+    <footer class="rodape">
+      <div class="site-container rodape-conteudo">
+        <div class="rodape-coluna">
+          <img class="rodape-logo" src="../../assets/branding/logo-branca.svg" alt="Zymos qualidade na fermentação" draggable="false" />
+          <p class="rodape-texto">Monitoramento térmico inteligente para fermentação cervejeira.</p>
+          <span class="rodape-item rodape-item--pequeno">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            Telemetria de Precisão IoT
+          </span>
         </div>
 
-        <div class="container-column">
-          <h1 class="title">Navegação</h1>
-          <nav>
-            <ul>
-              <li><a href="../../index.html">Inicio</a></li>
-              <li><a href="./servicos.html">Serviços</a></li>
-              <li><a href="./planos.html">Planos</a></li>
-              <li><a href="./simulador.html">Simulador</a></li>
-              <li><a href="./contato.html">Contato</a></li>
-            </ul>
-          </nav>
-        </div>
+        <nav class="rodape-coluna" aria-label="Navegação do rodapé">
+          <h2 class="rodape-titulo">Navegação</h2>
+          <a class="rodape-item" href="../../index.html">Inicio</a>
+          <a class="rodape-item" href="./servicos.html">Serviços</a>
+          <a class="rodape-item" href="./planos.html">Planos</a>
+          <a class="rodape-item" href="./simulador.html">Simulador</a>
+          <a class="rodape-item" href="./contato.html">Contato</a>
+        </nav>
 
-        <div class="container-column">
-          <h1 class="title">Contato</h1>
-          <div class="container-row row-margin-bottom">
-            <i
-              class="fa-solid fa-envelope"
-              style="color: var(--color-accent)"
-            ></i>
-            <p class="text-contato">contato@zymos.com.br</p>
-          </div>
-
-          <div class="container-row row-margin-bottom">
-            <i class="fa-solid fa-phone" style="color: var(--color-accent)"></i>
-            <p class="text-contato">(11) 3456-7890</p>
-          </div>
-
-          <div class="container-row row-margin-bottom">
-            <i
-              class="fa-solid fa-location-dot"
-              style="color: var(--color-accent)"
-            ></i>
-            <p class="text-contato">SP - Brasil</p>
-          </div>
-
-          <div
-            onclick="openModalSuporte()"
-            class="container-row row-margin-bottom"
-            style="cursor: pointer"
-          >
-            <i
-              class="fa-solid fa-headset"
-              style="color: var(--color-accent)"
-            ></i>
-            <p>Suporte</p>
-          </div>
+        <div class="rodape-coluna">
+          <h2 class="rodape-titulo">Contato</h2>
+          <span class="rodape-item"><i class="fa-solid fa-envelope"></i>contato@zymos.com.br</span>
+          <span class="rodape-item"><i class="fa-solid fa-phone"></i>(11) 3456-7890</span>
+          <span class="rodape-item"><i class="fa-solid fa-location-dot"></i>SP - Brasil</span>
+          <button type="button" class="rodape-item" onclick="openModalSuporte()">
+            <i class="fa-solid fa-headset"></i>Suporte
+          </button>
         </div>
       </div>
 
-      <div class="container-rodape">
-        <p class="text-rodape">
-          © 2026 Zymos Sistemas de Telemetria Cervejeira. Todos os direitos
-          reservados.
-        </p>
+      <div class="site-container rodape-base">
+        <p>© 2026 Zymos Sistemas de Telemetria Cervejeira. Todos os direitos reservados.</p>
       </div>
     </footer>
   </body>

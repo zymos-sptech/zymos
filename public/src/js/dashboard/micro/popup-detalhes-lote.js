@@ -93,11 +93,15 @@ export function preencherDetalhesLotePopup(lote, cerveja, unidade, tanque) {
     let nomeReceita = "Receita";
     let totalDias = 14;
 
-    if(cerveja){
-        // os nomes precisam vir no retorno de /cervejas (JOIN no model)
-        tipoTexto = cerveja.tipo_cerveja || cerveja.tipo || "—";
-        leveduraTexto = cerveja.nome_levedura || cerveja.levedura || "—";
+    // tipo e levedura já vêm prontos no lote (API /lotes usa a vw_lote_detalhado)
+    if (lote.estilo) {
+        tipoTexto = lote.estilo;
+    }
+    if (lote.levedura) {
+        leveduraTexto = lote.levedura;
+    }
 
+    if(cerveja){
         if(cerveja.nome){
             nomeReceita = cerveja.nome;
         }
