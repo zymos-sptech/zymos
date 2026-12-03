@@ -1,5 +1,6 @@
 import { carregarMonitorTanques } from "../../services/monitor-tanques/fetch.js";
 import { formatarDuracao } from "../../utils/formatarDuracao.js";
+import { formatarHora } from "../funcoes-globais.js";
 
 let DATA_REFERENCIA = new Date();
 let unidadesData = [];
@@ -764,7 +765,7 @@ function atualizarKPIs() {
         `;
 
     document.getElementById("kpi-antigo-rodape").textContent =
-      `Desde ${alertaMaisAntigo.dt_alerta.slice(11, 19)}`;
+      `Desde ${formatarHora(alertaMaisAntigo.dt_alerta)}`;
   } else {
     document.getElementById("kpi-antigo-tanque").textContent = "Nenhum";
 
@@ -831,7 +832,7 @@ function atualizarKPIs() {
 
   if (alertaMaisAntigo != null) {
     document.getElementById("kpi-alerta-tempo").textContent =
-      `Desde ${alertaMaisAntigo.dt_alerta.slice(11, 19)}`;
+      `Desde ${formatarHora(alertaMaisAntigo.dt_alerta)}`;
   } else {
     document.getElementById("kpi-alerta-tempo").textContent = "";
   }
@@ -1050,4 +1051,6 @@ document.getElementById("select-unidade").onchange = function (event) {
 };
 
 // Carregamento inicial.
-atualizarMonitor();
+setInterval(() => {
+  atualizarMonitor();
+}, 2000);

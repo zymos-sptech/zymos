@@ -61,7 +61,6 @@ export async function carregarPanorama() {
       tanques,
       lotes,
       producoes,
-      leiturasSensores,
       alertas,
     ] = await Promise.all([
       getUsuario(),
@@ -70,7 +69,6 @@ export async function carregarPanorama() {
       getTanques(),
       getLotes(),
       getProducoes(),
-      getLeiturasSensores(),
       getAlertas(),
     ]);
 
@@ -82,7 +80,6 @@ export async function carregarPanorama() {
       tanques: tanques || [],
       lotes: lotes || [],
       producoes: producoes || [],
-      leiturasSensores: leiturasSensores || [],
       alertas: alertas || [],
     };
   } catch (error) {

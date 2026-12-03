@@ -1,4 +1,4 @@
-import { formatarNumeroPtBr } from "../funcoes-globais.js";
+import { formatarNumeroPtBr, formatarHora } from "../funcoes-globais.js";
 import { formatarDuracao } from "../../utils/formatarDuracao.js";
 import {
   carregarDashboardLote,
@@ -395,7 +395,7 @@ function atualizarKPIAlerta(lote, cerveja, leiturasLote) {
 
   let horaAlerta = "";
   if (alertaAberto.dt_alerta) {
-    horaAlerta = String(alertaAberto.dt_alerta).slice(11, 19);
+    horaAlerta = formatarHora(alertaAberto.dt_alerta);
   }
 
   if (horaAlerta) {
@@ -584,7 +584,7 @@ function formatarInicioDuasLinhas(dtAlerta) {
   }
 
   let dataObj = new Date(dtAlerta);
-  let horaTexto = String(dtAlerta).slice(11, 19);
+  let horaTexto = formatarHora(dtAlerta);
 
   if (isNaN(dataObj.getTime())) {
     if (horaTexto) {

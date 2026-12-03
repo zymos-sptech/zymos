@@ -1,18 +1,10 @@
 import { carregarPanorama } from "../../services/panorama/fetch.js";
 import { formatarDuracao } from "../../utils/formatarDuracao.js";
+import { formatarHora } from "../funcoes-globais.js";
 
 // ============================================================
 // FUNÇÕES AUXILIARES (Mantidas intactas)
 // ============================================================
-
-function buscarLeitura(idLeitura, leiturasSensoresData) {
-  for (let i = 0; i < leiturasSensoresData.length; i++) {
-    if (leiturasSensoresData[i].id === idLeitura) {
-      return leiturasSensoresData[i];
-    }
-  }
-  return null;
-}
 
 function buscarTanque(idTanque, tanquesData) {
   for (let i = 0; i < tanquesData.length; i++) {
@@ -45,22 +37,29 @@ function buscarLote(idLote, lotesData) {
   return null;
 }
 
-// No V4:
-// alerta -> leitura_sensor -> tanque
-function buscarTanqueDoAlerta(alerta, leiturasSensoresData, tanquesData) {
-  let leitura = buscarLeitura(alerta.fk_leitura, leiturasSensoresData);
-  if (leitura === null) return null;
-  return buscarTanque(leitura.fk_tanque, tanquesData);
+// A vw_alerta_detalhado já devolve fk_tanque, nome_tanque e fk_unidade em
+// cada alerta, então não é preciso cruzar com a lista de leituras.
+function buscarTanqueDoAlerta(alerta, tanquesData) {
+  if (alerta.fk_tanque == null) return null;
+
+  let tanque = buscarTanque(alerta.fk_tanque, tanquesData);
+  if (tanque !== null) return tanque;
+
+  return {
+    id: alerta.fk_tanque,
+    nome: alerta.nome_tanque,
+    fk_unidade: alerta.fk_unidade,
+  };
 }
 
 // No V4, o volume está armazenado em lote.volume_litros.
 function buscarVolumeTanque(idTanque, producoesData, lotesData) {
   let producao = buscarProducaoTanque(idTanque, producoesData);
   if (producao === null) return 0;
-  
+
   let lote = buscarLote(producao.fk_lote, lotesData);
   if (lote === null) return 0;
-  
+
   return lote.volume_litros;
 }
 
@@ -69,6 +68,33 @@ function buscarTipoAlerta(alerta) {
   if (alerta.fk_tipo_alerta === 2) return "acima";
   if (alerta.fk_tipo_alerta === 1) return "abaixo";
   return "abaixo";
+}
+
+function carregarDadosUsuario(userData, empresaData) {
+  // Fallbacks para nome do usuário
+  let nomeUsuarioTopo = "Usuário Padrão";
+  if (userData && userData.nome && userData.nome.trim() !== "") {
+    nomeUsuarioTopo = userData.nome;
+  } else if (sessionStorage.getItem("NOME_COMPLETO")) {
+    nomeUsuarioTopo = sessionStorage.getItem("NOME_COMPLETO");
+  }
+
+  let primeiroNome = nomeUsuarioTopo.trim().split(" ")[0];
+
+  let nomeEmpresa = empresaData?.nome || "Sua Empresa";
+  if (userData?.nome_empresa && userData.nome_empresa.trim() !== "") {
+    nomeEmpresa = userData.nome_empresa;
+  }
+
+  let dataFormatada = new Date().toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
+  document.getElementById("topo-titulo").textContent = `Olá, ${primeiroNome}!`;
+  document.getElementById("topo-subtitulo").textContent =
+    `Bem-vindo(a) ao painel da ${nomeEmpresa} · ${dataFormatada}`;
 }
 
 // ============================================================
@@ -84,38 +110,11 @@ function atualizarPanorama(dados) {
     tanques: tanquesData,
     lotes: lotesData,
     producoes: producoesData,
-    leiturasSensores: leiturasSensoresData,
     alertas: alertasData,
   } = dados;
 
   let dataAtual = new Date(); // Substitui o DATA_REFERENCIA
   let JANELA_24H_MS = 24 * 60 * 60 * 1000;
-  let nomeUsuarioTopo = "Usuário Padrão";
-
-  // Fallbacks para nome do usuário
-  if (userData && userData.nome && userData.nome.trim() !== "") {
-    nomeUsuarioTopo = userData.nome;
-  } else if (sessionStorage.getItem("NOME_COMPLETO")) {
-    nomeUsuarioTopo = sessionStorage.getItem("NOME_COMPLETO");
-  }
-
-  let primeiroNome = nomeUsuarioTopo.trim().split(" ")[0];
-  let nomeEmpresa = empresaData?.nome || "Sua Empresa";
-
-  if (userData?.nome_empresa && userData.nome_empresa.trim() !== "") {
-    nomeEmpresa = userData.nome_empresa;
-  }
-
-  // função para formatar data/hora --> SUBSTITUIR
-  let dataFormatada = dataAtual.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-
-  document.getElementById("topo-titulo").textContent = `Olá, ${primeiroNome}!`;
-  document.getElementById("topo-subtitulo").textContent =
-    `Bem-vindo(a) ao painel da ${nomeEmpresa} · ${dataFormatada}`;
 
   // ============================================================
   // PLANO DA EMPRESA
@@ -140,15 +139,17 @@ function atualizarPanorama(dados) {
   // ============================================================
   // UNIDADES ATIVAS E TANQUES
   // ============================================================
-  let unidadesAtivas = unidadesData.filter(u => u.fk_status_unidade === 3);
-  let tanquesAtivos = tanquesData.filter(t => 
-    unidadesAtivas.some(u => u.id === t.fk_unidade)
+  let unidadesAtivas = unidadesData.filter((u) => u.fk_status_unidade === 3);
+  let tanquesAtivos = tanquesData.filter((t) =>
+    unidadesAtivas.some((u) => u.id === t.fk_unidade),
   );
 
   let totalTanquesGeral = tanquesAtivos.length;
 
-  document.getElementById("badge-unidades").textContent = `${unidadesAtivas.length} unidades ativas`;
-  document.getElementById("badge-tanques").textContent = `${totalTanquesGeral} tanques monitorados`;
+  document.getElementById("badge-unidades").textContent =
+    `${unidadesAtivas.length} unidades ativas`;
+  document.getElementById("badge-tanques").textContent =
+    `${totalTanquesGeral} tanques monitorados`;
 
   // ============================================================
   // PROCESSAMENTO DOS ALERTAS
@@ -160,10 +161,13 @@ function atualizarPanorama(dados) {
   let resolvidos24hCount = 0;
   let alertaMaisAntigoGeral = null;
 
-  alertasData.forEach(alerta => {
+  alertasData.forEach((alerta) => {
     if (alerta.dt_resolucao === null) {
       abertos.push(alerta);
-      if (!alertaMaisAntigoGeral || new Date(alerta.dt_alerta) < new Date(alertaMaisAntigoGeral.dt_alerta)) {
+      if (
+        !alertaMaisAntigoGeral ||
+        new Date(alerta.dt_alerta) < new Date(alertaMaisAntigoGeral.dt_alerta)
+      ) {
         alertaMaisAntigoGeral = alerta;
       }
     } else {
@@ -187,13 +191,13 @@ function atualizarPanorama(dados) {
   let unidadesEmDesvioCount = 0;
   let unidadesProcessadas = [];
 
-  unidadesAtivas.forEach(unidade => {
+  unidadesAtivas.forEach((unidade) => {
     let tanquesUsoUnidade = 0;
     let tanquesEmDesvioDestaUnidade = [];
     let totalDesvios24hUnidade = 0;
 
     // Tanques em uso
-    tanquesAtivos.forEach(tanque => {
+    tanquesAtivos.forEach((tanque) => {
       if (tanque.fk_unidade === unidade.id && tanque.fk_status_tanque === 2) {
         tanquesEmUsoGeral++;
         tanquesUsoUnidade++;
@@ -202,27 +206,33 @@ function atualizarPanorama(dados) {
 
     // Alertas Abertos
     let alertasAbertosUnidades = [];
-    abertos.forEach(alerta => {
-      let tanqueAlerta = buscarTanqueDoAlerta(alerta, leiturasSensoresData, tanquesData);
+    abertos.forEach((alerta) => {
+      let tanqueAlerta = buscarTanqueDoAlerta(alerta, tanquesData);
       if (tanqueAlerta && tanqueAlerta.fk_unidade === unidade.id) {
         alertasAbertosUnidades.push(alerta);
-        
-        let jaAdicionado = tanquesEmDesvioDestaUnidade.some(t => t.id === tanqueAlerta.id);
+
+        let jaAdicionado = tanquesEmDesvioDestaUnidade.some(
+          (t) => t.id === tanqueAlerta.id,
+        );
         if (!jaAdicionado) {
-          let volumeTanque = buscarVolumeTanque(tanqueAlerta.id, producoesData, lotesData);
+          let volumeTanque = buscarVolumeTanque(
+            tanqueAlerta.id,
+            producoesData,
+            lotesData,
+          );
           tanquesEmDesvioDestaUnidade.push({
             id: tanqueAlerta.id,
             nome: tanqueAlerta.nome,
             tipo: buscarTipoAlerta(alerta),
-            volume: volumeTanque
+            volume: volumeTanque,
           });
         }
       }
     });
 
     // Desvios 24h
-    alertasUltimas24h.forEach(alerta => {
-      let tanqueAlerta = buscarTanqueDoAlerta(alerta, leiturasSensoresData, tanquesData);
+    alertasUltimas24h.forEach((alerta) => {
+      let tanqueAlerta = buscarTanqueDoAlerta(alerta, tanquesData);
       if (tanqueAlerta && tanqueAlerta.fk_unidade === unidade.id) {
         totalDesvios24hUnidade++;
       }
@@ -231,21 +241,28 @@ function atualizarPanorama(dados) {
     // Alerta mais antigo da unidade
     let msDesdeMaisAntigo = null;
     let alertaMaisAntigoUnidade = null;
-    
-    alertasAbertosUnidades.forEach(alerta => {
-      if (!alertaMaisAntigoUnidade || new Date(alerta.dt_alerta) < new Date(alertaMaisAntigoUnidade.dt_alerta)) {
+
+    alertasAbertosUnidades.forEach((alerta) => {
+      if (
+        !alertaMaisAntigoUnidade ||
+        new Date(alerta.dt_alerta) < new Date(alertaMaisAntigoUnidade.dt_alerta)
+      ) {
         alertaMaisAntigoUnidade = alerta;
       }
     });
 
     if (alertaMaisAntigoUnidade) {
-      msDesdeMaisAntigo = dataAtual - new Date(alertaMaisAntigoUnidade.dt_alerta);
+      msDesdeMaisAntigo =
+        dataAtual - new Date(alertaMaisAntigoUnidade.dt_alerta);
     }
 
     let emDesvio = tanquesEmDesvioDestaUnidade.length > 0;
     if (emDesvio) unidadesEmDesvioCount++;
 
-    let volumeRisco = tanquesEmDesvioDestaUnidade.reduce((acc, t) => acc + t.volume, 0);
+    let volumeRisco = tanquesEmDesvioDestaUnidade.reduce(
+      (acc, t) => acc + t.volume,
+      0,
+    );
 
     unidadesProcessadas.push({
       id: unidade.id,
@@ -257,7 +274,7 @@ function atualizarPanorama(dados) {
       alertasAbertosCount: alertasAbertosUnidades.length,
       msDesdeMaisAntigo: msDesdeMaisAntigo,
       emDesvio: emDesvio,
-      totalDesvios: totalDesvios24hUnidade
+      totalDesvios: totalDesvios24hUnidade,
     });
   });
 
@@ -266,7 +283,8 @@ function atualizarPanorama(dados) {
   // ============================================================
   let unidadesEstaveisCount = unidadesAtivas.length - unidadesEmDesvioCount;
 
-  document.getElementById("kpi-unidades-valor").textContent = unidadesAtivas.length;
+  document.getElementById("kpi-unidades-valor").textContent =
+    unidadesAtivas.length;
   document.getElementById("kpi-unidades-tags").innerHTML = `
   <span class="tag">
     <span class="tag-ponto"></span>
@@ -277,16 +295,21 @@ function atualizarPanorama(dados) {
     ${unidadesEmDesvioCount} com desvios
   </span>`;
 
-  let percentualOcupacao = totalTanquesGeral > 0 
-    ? Math.round((tanquesEmUsoGeral / totalTanquesGeral) * 100) 
-    : 0;
+  let percentualOcupacao =
+    totalTanquesGeral > 0
+      ? Math.round((tanquesEmUsoGeral / totalTanquesGeral) * 100)
+      : 0;
 
   document.getElementById("kpi-ocupacao-valor").textContent = tanquesEmUsoGeral;
-  document.getElementById("kpi-ocupacao-complemento").textContent = ` de ${totalTanquesGeral} tanques`;
-  document.getElementById("kpi-ocupacao-barra").style.width = `${percentualOcupacao}%`;
-  document.getElementById("kpi-ocupacao-rodape").textContent = `${percentualOcupacao}% de ocupação`;
+  document.getElementById("kpi-ocupacao-complemento").textContent =
+    ` de ${totalTanquesGeral} tanques`;
+  document.getElementById("kpi-ocupacao-barra").style.width =
+    `${percentualOcupacao}%`;
+  document.getElementById("kpi-ocupacao-rodape").textContent =
+    `${percentualOcupacao}% de ocupação`;
 
-  document.getElementById("kpi-ocorrencias-valor").textContent = alertasUltimas24h.length;
+  document.getElementById("kpi-ocorrencias-valor").textContent =
+    alertasUltimas24h.length;
   document.getElementById("kpi-ocorrencias-tags").innerHTML = `
   <span class="tag">
     <span class="tag-ponto"></span>
@@ -306,14 +329,15 @@ function atualizarPanorama(dados) {
 
   let acimaCount = 0;
   let abaixoCount = 0;
-  abertos.forEach(alerta => {
+  abertos.forEach((alerta) => {
     let tipo = buscarTipoAlerta(alerta);
     if (tipo === "abaixo") abaixoCount++;
     if (tipo === "acima") acimaCount++;
   });
 
   document.getElementById("kpi-alerta-valor").textContent = abertos.length;
-  document.getElementById("kpi-alerta-complemento").textContent = abertos.length === 1 ? "alerta" : "alertas";
+  document.getElementById("kpi-alerta-complemento").textContent =
+    abertos.length === 1 ? "alerta" : "alertas";
   document.getElementById("kpi-alerta-tags").innerHTML = `
   <span class="tag">
     <span class="tag-ponto"></span>
@@ -325,8 +349,9 @@ function atualizarPanorama(dados) {
   </span>`;
 
   if (alertaMaisAntigoGeral) {
-    let horaInicio = alertaMaisAntigoGeral.dt_alerta.slice(11, 19);
-    document.getElementById("kpi-alerta-rodape").textContent = `Desde ${horaInicio}`;
+    let horaInicio = formatarHora(alertaMaisAntigoGeral.dt_alerta);
+    document.getElementById("kpi-alerta-rodape").textContent =
+      `Desde ${horaInicio}`;
   } else {
     document.getElementById("kpi-alerta-rodape").textContent = "";
   }
@@ -334,10 +359,11 @@ function atualizarPanorama(dados) {
   // ============================================================
   // TABELA: UNIDADES EM DESVIO
   // ============================================================
-  let unidadesEmDesvioLista = unidadesProcessadas.filter(u => u.emDesvio);
+  let unidadesEmDesvioLista = unidadesProcessadas.filter((u) => u.emDesvio);
 
-  document.getElementById("contador-desvio").textContent = `Em desvio · ${unidadesEmDesvioLista.length}`;
-  
+  document.getElementById("contador-desvio").textContent =
+    `Em desvio · ${unidadesEmDesvioLista.length}`;
+
   let tabelaHTML = "";
   if (unidadesEmDesvioLista.length === 0) {
     // Estado vazio: nenhuma unidade em desvio (estilo em panorama.css → ESTADO VAZIO)
@@ -361,20 +387,26 @@ function atualizarPanorama(dados) {
       </td>
     </tr>`;
   } else {
-    tabelaHTML = unidadesEmDesvioLista.map(u => {
-      let tagsTanquesHTML = u.tanquesEmDesvio.map(tanque => {
-        let seta = tanque.tipo === "acima" ? "up" : "down";
-        return `
+    tabelaHTML = unidadesEmDesvioLista
+      .map((u) => {
+        let tagsTanquesHTML = u.tanquesEmDesvio
+          .map((tanque) => {
+            let seta = tanque.tipo === "acima" ? "up" : "down";
+            return `
         <span class="tag-tanque tag-tanque--${tanque.tipo}">
           <i class="fa-solid fa-arrow-${seta}"></i>
           <strong>${tanque.nome}</strong>
           ${tanque.tipo} do ideal
         </span>`;
-      }).join('');
+          })
+          .join("");
 
-      let tempoMsg = u.msDesdeMaisAntigo !== null ? `(há ${formatarDuracao(u.msDesdeMaisAntigo)})` : "";
+        let tempoMsg =
+          u.msDesdeMaisAntigo !== null
+            ? `(há ${formatarDuracao(u.msDesdeMaisAntigo)})`
+            : "";
 
-      return `
+        return `
       <tr class="tabela-linha">
         <td>${u.nome}</td>
         <td>${u.volumeEmRisco.toLocaleString("pt-BR")} L</td>
@@ -391,11 +423,12 @@ function atualizarPanorama(dados) {
           <div class="tabela-tanques-conteudo">${tagsTanquesHTML}</div>
         </td>
       </tr>`;
-    }).join('');
+      })
+      .join("");
   }
 
   document.getElementById("tabela-unidades-corpo").innerHTML = tabelaHTML;
-  
+
   document.getElementById("tabela-rodape-resumo").innerHTML =
     `${unidadesEmDesvioLista.length} de ${unidadesAtivas.length} ` +
     `${unidadesAtivas.length === 1 ? "unidade" : "unidades"} em desvio · ` +
@@ -406,10 +439,13 @@ function atualizarPanorama(dados) {
   // GRÁFICO: DESVIOS POR UNIDADE
   // ============================================================
   let todasUnidadesOrdenadas = unidadesProcessadas
-    .filter(u => u.totalDesvios > 0)
+    .filter((u) => u.totalDesvios > 0)
     .sort((a, b) => b.totalDesvios - a.totalDesvios);
 
-  let maxDesvios = todasUnidadesOrdenadas.length > 0 ? todasUnidadesOrdenadas[0].totalDesvios : 0;
+  let maxDesvios =
+    todasUnidadesOrdenadas.length > 0
+      ? todasUnidadesOrdenadas[0].totalDesvios
+      : 0;
 
   let listaDesviosEl = document.getElementById("lista-desvios");
   if (todasUnidadesOrdenadas.length === 0) {
@@ -426,11 +462,16 @@ function atualizarPanorama(dados) {
       </p>
     </div>`;
   } else {
-    let desviosHTML = todasUnidadesOrdenadas.map((u, index) => {
-      let larguraBarra = maxDesvios > 0 ? Math.round((u.totalDesvios / maxDesvios) * 100) : 0;
-      let destaque = (index === 0 && u.totalDesvios > 0) ? " barra-preenchimento--destaque" : "";
-      
-       return `
+    let desviosHTML = todasUnidadesOrdenadas
+      .map((u, index) => {
+        let larguraBarra =
+          maxDesvios > 0 ? Math.round((u.totalDesvios / maxDesvios) * 100) : 0;
+        let destaque =
+          index === 0 && u.totalDesvios > 0
+            ? " barra-preenchimento--destaque"
+            : "";
+
+        return `
        <div class="desvio-barra">
          <p class="desvio-barra-nome">${u.nome}</p>
          <div class="desvio-barra-linha">
@@ -440,7 +481,8 @@ function atualizarPanorama(dados) {
            <span class="desvio-barra-contagem">${u.totalDesvios}</span>
          </div>
        </div>`;
-    }).join('');
+      })
+      .join("");
     listaDesviosEl.innerHTML = desviosHTML;
   }
 
@@ -450,21 +492,31 @@ function atualizarPanorama(dados) {
   let desviosMaisEl = document.getElementById("desvios-mais");
   if (desviosMaisEl) desviosMaisEl.hidden = true;
 
-  let demaisSemDesvioCount = unidadesProcessadas.filter(u => u.totalDesvios === 0).length;
-  document.getElementById("desvios-demais").textContent = 
-    `Demais ${demaisSemDesvioCount} ${demaisSemDesvioCount === 1 ? "unidade" : "unidades"} · 0 desvios`;
+  let demaisSemDesvioCount = unidadesProcessadas.filter(
+    (u) => u.totalDesvios === 0,
+  ).length;
+  let desviosDemaisEl = document.getElementById("desvios-demais");
+  if (demaisSemDesvioCount > 0) {
+    desviosDemaisEl.textContent =
+      `Demais ${demaisSemDesvioCount} ${demaisSemDesvioCount === 1 ? "unidade" : "unidades"} · 0 desvios`;
+    desviosDemaisEl.hidden = false;
+  } else {
+    desviosDemaisEl.textContent = "";
+    desviosDemaisEl.hidden = true;
+  }
 
   // ============================================================
   // TEMPO MÉDIO DE RESOLUÇÃO
   // ============================================================
   let temposResolvidos = resolvidos
-    .filter(r => r.dt_resolucao && r.dt_alerta)
-    .map(r => new Date(r.dt_resolucao) - new Date(r.dt_alerta))
-    .filter(diff => !isNaN(diff) && diff >= 0);
+    .filter((r) => r.dt_resolucao && r.dt_alerta)
+    .map((r) => new Date(r.dt_resolucao) - new Date(r.dt_alerta))
+    .filter((diff) => !isNaN(diff) && diff >= 0);
 
   let tempoRespostaTexto = "—";
   if (temposResolvidos.length > 0) {
-    let tempoMedioMs = temposResolvidos.reduce((acc, t) => acc + t, 0) / temposResolvidos.length;
+    let tempoMedioMs =
+      temposResolvidos.reduce((acc, t) => acc + t, 0) / temposResolvidos.length;
     tempoRespostaTexto = formatarDuracao(tempoMedioMs);
   }
 
@@ -490,12 +542,23 @@ async function initPanorama() {
 
     const dados = await carregarPanorama();
 
+    carregarDadosUsuario(dados.usuario, dados.empresa);
     loadingEl.style.display = "none";
     atualizarPanorama(dados);
   } catch (error) {
+    console.error("Erro ao iniciar o panorama:", error);
     loadingEl.style.display = "none";
   }
 }
 
 // Executa a inicialização
 initPanorama();
+
+setInterval(async () => {
+  try {
+    const dados = await carregarPanorama();
+    atualizarPanorama(dados);
+  } catch (error) {
+    console.error("Erro ao atualizar o panorama:", error);
+  }
+}, 2000);
