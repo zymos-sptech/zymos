@@ -2,7 +2,7 @@ USE zymos;
 
 INSERT INTO plano (id, nome, tanques_min, tanques_max, valor_setup_tanque, valor_mensal_tanque) VALUES
 (1, 'Basico', 1, 9, 1200.00, 290.00),
-(2, 'Padrao', 10, 49, 900.00, 240.00),
+(2, 'Padrão', 10, 49, 900.00, 240.00),
 (3, 'Industrial', 50, NULL, 600.00, 190.00);
 
 INSERT INTO cargo (id, nome, permissionamento) VALUES
@@ -137,17 +137,6 @@ INSERT INTO producao (fk_lote, fk_tanque, fk_sensor, dt_entrada, dt_saida) VALUE
 (111, 12, 12, '2026-09-24 08:00:00', NULL);
 
 INSERT INTO leitura_sensor (id, fk_lote, fk_tanque, temperatura, dt_medicao) VALUES
-(1001, 100, 1, 19.4, '2026-09-28 14:32:00'),
-(1002, 100, 1, 19.8, '2026-09-28 14:32:02'),
-(1003, 100, 1, 25.3, '2026-09-28 14:32:04'),
-(1004, 100, 1, 24.3, '2026-09-28 14:32:06'),
-(1005, 100, 1, 23.0, '2026-09-28 14:32:08'),
-(1006, 100, 1, 21.8, '2026-09-28 14:32:10'),
-(1007, 100, 1, 21.2, '2026-09-28 14:32:12'),
-(1008, 100, 1, 22.9, '2026-09-28 14:32:14'),
-(1009, 100, 1, 24.6, '2026-09-28 14:32:16'),
-(1010, 100, 1, 25.2, '2026-09-28 14:32:18'),
-(1011, 100, 1, 24.9, '2026-09-28 14:32:20'),
 (2001, 101, 2, 18.6, '2026-09-28 14:32:00'),
 (2002, 101, 2, 19.2, '2026-09-28 14:32:02'),
 (2003, 101, 2, 20.1, '2026-09-28 14:32:04'),
@@ -271,8 +260,6 @@ INSERT INTO leitura_sensor (id, fk_lote, fk_tanque, temperatura, dt_medicao) VAL
 (12011, 111, 12, 19.1, '2026-09-28 14:32:20');
 
 INSERT INTO alerta (id, fk_leitura, fk_tipo_alerta, descricao, dt_alerta, dt_resolucao) VALUES
-(1, 1003, 2, 'Temperatura acima do limite maximo (24.0 graus C)', '2026-09-28 14:32:04', '2026-09-28 14:32:08'),
-(2, 1010, 2, 'Temperatura acima do limite maximo (24.0 graus C)', '2026-09-28 14:32:16', NULL),
 (3, 2009, 2, 'Temperatura acima do limite maximo (24.0 graus C)', '2026-09-28 14:32:16', '2026-09-28 14:32:18'),
 (4, 3003, 1, 'Temperatura abaixo do limite minimo (8.0 graus C)', '2026-09-28 14:32:04', '2026-09-28 14:32:08'),
 (5, 3010, 1, 'Temperatura abaixo do limite minimo (8.0 graus C)', '2026-09-28 14:32:16', NULL),
