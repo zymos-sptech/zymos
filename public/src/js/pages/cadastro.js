@@ -61,12 +61,7 @@ const reqSimbolo = document.getElementById("reqSimbolo");
 if (iptCodigo) {
   iptCodigo.addEventListener("input", () => {
     let msgCodigo = validarCodigo(iptCodigo.value.trim());
-    if (
-      msgCodigo === "" &&
-      iptCodigo.value.trim() !== sessionStorage.getItem("CODIGO")
-    ) {
-      msgCodigo = "Código inválido.";
-    }
+
     mostrarErro(iptCodigo, erroCodigo, msgCodigo);
   });
 }
