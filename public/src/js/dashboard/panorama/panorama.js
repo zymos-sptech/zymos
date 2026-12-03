@@ -457,31 +457,15 @@ async function initPanorama() {
     document.body.prepend(loadingEl);
   }
 
-  let erroEl = document.getElementById("panorama-erro");
-  if (!erroEl) {
-    erroEl = document.createElement("div");
-    erroEl.id = "panorama-erro";
-    erroEl.style.display = "none";
-    erroEl.style.textAlign = "center";
-    erroEl.style.padding = "20px";
-    erroEl.style.color = "#d32f2f";
-    erroEl.innerHTML = `<p id="panorama-erro-msg"></p><button onclick="window.location.reload()" style="padding: 8px 16px; cursor: pointer; border-radius: 4px; border: 1px solid #d32f2f; background: transparent; color: #d32f2f; margin-top: 10px;">Tentar Novamente</button>`;
-    document.body.prepend(erroEl);
-  }
-
   try {
     loadingEl.style.display = "block";
-    erroEl.style.display = "none";
 
     const dados = await carregarPanorama();
-    
+
     loadingEl.style.display = "none";
     atualizarPanorama(dados);
-
   } catch (error) {
     loadingEl.style.display = "none";
-    erroEl.style.display = "block";
-    document.getElementById("panorama-erro-msg").textContent = error.message || "Erro ao carregar os dados. Tente novamente mais tarde.";
   }
 }
 
