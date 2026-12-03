@@ -81,6 +81,10 @@ function carregarDadosUsuario(userData) {
 
   let primeiroNome = nomeUsuarioTopo.trim().split(" ")[0];
   let nomeEmpresa = empresaData?.nome || "Sua Empresa";
+
+  document.getElementById("topo-titulo").textContent = `Olá, ${primeiroNome}!`;
+  document.getElementById("topo-subtitulo").textContent =
+    `Bem-vindo(a) ao painel da ${nomeEmpresa} · ${dataFormatada}`;
 }
 
 // ============================================================
@@ -114,10 +118,6 @@ function atualizarPanorama(dados) {
     month: "2-digit",
     year: "numeric",
   });
-
-  document.getElementById("topo-titulo").textContent = `Olá, ${primeiroNome}!`;
-  document.getElementById("topo-subtitulo").textContent =
-    `Bem-vindo(a) ao painel da ${nomeEmpresa} · ${dataFormatada}`;
 
   // ============================================================
   // PLANO DA EMPRESA
