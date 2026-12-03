@@ -1050,4 +1050,6 @@ document.getElementById("select-unidade").onchange = function (event) {
 };
 
 // Carregamento inicial.
-atualizarMonitor();
+setInterval(() => {
+  atualizarMonitor();
+}, 2000);
