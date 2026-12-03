@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../../assets/branding/simbolo.png" />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/components/site.css" />
+    <link rel="stylesheet" href="../css/pages/acesso/acesso.css" />
+    <script src="https://kit.fontawesome.com/79924d81b1.js" crossorigin="anonymous"></script>
+    <script type="module" src="../js/notificacao/notificacao.js"></script>
+    <script src="../js/validations/validacoes.js" defer></script>
+    <script src="../js/pages/cadastro.js" defer></script>
+    <title>Zymos - Cadastro</title>
+  </head>
+
+  <body class="acesso">
+    <div id="notificacao"></div>
+    <main class="card acesso-card acesso-card--largo">
+      <div class="acesso-cabecalho">
+        <a href="../../index.html">
+          <img class="acesso-logo" src="../../assets/branding/logo-azul.png" alt="Zymos Qualidade na fermentação" />
+        </a>
+        <h1 class="acesso-titulo">Ative sua conta</h1>
+        <p class="card-texto">Digite o código de ativação enviado pela Zymos e crie seu acesso</p>
+      </div>
+      <form class="acesso-formulario" onsubmit="event.preventDefault(); handleFormCadastro()">
+        <div class="campo-grupo">
+          <label for="iptCodigo" class="campo-rotulo">Código de ativação</label>
+          <input
+            type="text"
+            name="codigo"
+            id="iptCodigo"
+            placeholder="EX: ZYM-AMB1-2026"
+            class="campo-entrada"
+            aria-describedby="erroCodigo"
+          />
+          <p class="campo-erro" id="erroCodigo" aria-live="polite"></p>
+        </div>
+        <div class="campo-grupo">
+          <label for="iptNome" class="campo-rotulo">Nome completo</label>
+          <input
+            type="text"
+            name="nome"
+            id="iptNome"
+            placeholder="Carlos Silva Mestre"
+            class="campo-entrada"
+            aria-describedby="erroNome"
+          />
+          <p class="campo-erro" id="erroNome" aria-live="polite"></p>
+        </div>
+        <div class="campo-grupo">
+          <label for="iptEmail" class="campo-rotulo">E-mail</label>
+          <div class="campo-com-icone">
+            <i class="fa-regular fa-envelope campo-icone"></i>
+            <input
+              type="email"
+              name="email"
+              id="iptEmail"
+              placeholder="carlos@cervejaria.com.br"
+              class="campo-entrada"
+              aria-describedby="erroEmail"
+            />
+          </div>
+          <p class="campo-erro" id="erroEmail" aria-live="polite"></p>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="iptPassword" class="campo-rotulo">Senha</label>
+          <div class="campo-com-icone campo-com-icone--direita">
+            <i class="fa-solid fa-lock campo-icone"></i>
+            <input
+              type="password"
+              name="password"
+              id="iptPassword"
+              placeholder="Crie sua senha segura"
+              class="campo-entrada"
+              oninput="mostrarForca()"
+              aria-describedby="erroSenha"
+            />
+            <button type="button" class="campo-acao" id="iconPasswordInvisible" onclick="passwordVisible()" aria-label="Mostrar senha">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+            <button type="button" class="campo-acao oculto" id="iconPasswordVisible" onclick="passwordInvisible()" aria-label="Esconder senha">
+              <i class="fa-regular fa-eye-slash"></i>
+            </button>
+          </div>
+          <p class="campo-erro" id="erroSenha" aria-live="polite"></p>
+          <div class="senha-forca" id="divForca" data-nivel="0">
+            <div class="senha-forca-barra">
+              <span></span><span></span><span></span>
+            </div>
+            <p class="senha-forca-texto" id="textoForca" aria-live="polite"></p>
+          </div>
+          <ul class="senha-requisitos">
+            <li id="reqTamanho">Pelo menos 8 caracteres</li>
+            <li id="reqLetraMais">Uma letra maiúscula</li>
+            <li id="reqLetraMinus">Uma letra minúscula</li>
+            <li id="reqNumero">Um número</li>
+            <li id="reqSimbolo">Um caractere especial</li>
+          </ul>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="iptConfirmPassword" class="campo-rotulo">Confirmar senha</label>
+          <div class="campo-com-icone campo-com-icone--direita">
+            <i class="fa-solid fa-lock campo-icone"></i>
+            <input
+              type="password"
+              name="confirmPassword"
+              id="iptConfirmPassword"
+              placeholder="Repita a senha"
+              class="campo-entrada"
+              oninput="conferirSenha()"
+              aria-describedby="erroConfirmacao"
+            />
+            <button type="button" class="campo-acao" id="iconConfirmPasswordInvisible" onclick="confirmPasswordVisible()" aria-label="Mostrar senha">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+            <button type="button" class="campo-acao oculto" id="iconConfirmPasswordVisible" onclick="confirmPasswordInvisible()" aria-label="Esconder senha">
+              <i class="fa-regular fa-eye-slash"></i>
+            </button>
+          </div>
+          <p class="campo-erro" id="erroConfirmacao" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="botao botao--primario botao--bloco">
+          Criar conta
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="acesso-rodape">
+        Já tem conta? <a href="login.html">Fazer login</a>
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../../assets/branding/simbolo.png" />
+    <link rel="stylesheet" href="../../src/css/global.css" />
+    <link rel="stylesheet" href="../../src/css/components/site.css" />
+    <link rel="stylesheet" href="../../src/css/components/navbar.css" />
+    <link rel="stylesheet" href="../../src/css/components/footer.css" />
+    <link rel="stylesheet" href="../../src/css/pages/suporte/suporte.css" />
+    <link rel="stylesheet" href="../../src/css/pages/simulador/simulador.css" />
+    <script src="https://kit.fontawesome.com/79924d81b1.js" crossorigin="anonymous"></script>
+    <script src="../../src/js/notificacao/notificacao.js" type="module"></script>
+    <script src="../../src/js/services/helpDesk/fetch.js" type="module" defer></script>
+    <script src="../../src/js/modalSuporte/modalSuporte.js" type="module" defer></script>
+    <script src="../../src/js/pages/simulador.js" defer></script>
+    <title>Zymos - Simulador Financeiro</title>
+  </head>
+  <body class="site">
+    <div id="notificacao"></div>
+    <div id="modal-suporte"></div>
+    <header class="navbar">
+      <div class="site-container navbar-conteudo">
+        <a class="navbar-logo" href="../../index.html">
+          <img src="../../assets/branding/logo-bege.svg" alt="Zymos" draggable="false" />
+        </a>
+        <nav class="navbar-links" aria-label="Navegação principal">
+          <a class="navbar-link" href="../../index.html">Inicio</a>
+          <a class="navbar-link" href="./servicos.html">Serviços</a>
+          <a class="navbar-link" href="./planos.html">Planos</a>
+          <a class="navbar-link" href="./simulador.html" aria-current="page">Simulador</a>
+          <a class="navbar-link" href="./contato.html">Contato</a>
+        </nav>
+        <div class="navbar-acoes">
+          <a class="botao botao--fantasma botao--pequeno" href="./login.html">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            Entrar
+          </a>
+          <a class="botao botao--primario botao--pequeno" href="./cadastro.html">Cadastre-se</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="secao">
+        <div class="site-container">
+          <div class="card card--verde vitrine">
+            <div class="vitrine-texto">
+              <span class="selo selo--cinza">
+                <i class="fa-solid fa-calculator"></i>
+                Calculadora de precisão térmica
+              </span>
+              <h1 class="secao-titulo secao-titulo--pagina">
+                Calcule o quanto sua cervejaria economiza com a Zymos
+              </h1>
+              <p class="secao-descricao">
+                Descubra quanto dinheiro e volume de cerveja você deixa de perder ao
+                evitar oscilações de temperatura durante a fermentação.
+              </p>
+            </div>
+            <img
+              class="vitrine-imagem"
+              src="../../assets/images/simulador/bg-main-simulador.webp"
+              alt="Cervejeira usando o notebook"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="secao">
+        <div class="site-container">
+          <section class="simulador">
+            <h2>Simulador de Perdas Térmicas</h2>
+            <p class="simulador-sub">
+              Modelagem analítica para tanques de maturação & fermentação
+            </p>
+
+            <div class="simulador-conteudo">
+              <div class="painel">
+                <div class="painel-header">
+                  <h1>
+                    <i
+                      class="fa-solid fa-sliders"
+                      style="color: var(--color-accent)"
+                      aria-hidden="true"
+                    ></i>
+                    Parâmetros Fabris
+                  </h1>
+                  <span class="painel-etapa">Etapa 1 de 1</span>
+                </div>
+
+                <div class="campo">
+                  <label for="ipt_litros">
+                    <span>Produção anual da cervejaria (Litros)</span>
+                    <span class="label-dado" id="span_litros_preview">6.000 L</span>
+                  </label>
+                  <div class="input-icone">
+                    <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+                    <input
+                      type="number"
+                      id="ipt_litros"
+                      placeholder="6000"
+                      min="1"
+                    />
+                  </div>
+                </div>
+
+                <div class="linha-1">
+                  <div class="campo">
+                    <label for="ipt_custo_producao"
+                      >Custo médio para produzir 1 litro (R$)</label
+                    >
+                    <div class="input-icone input-moeda">
+                      <span class="icone-moeda">R$</span>
+                      <input
+                        type="number"
+                        id="ipt_custo_producao"
+                        placeholder="1.50"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="campo">
+                    <label for="ipt_preco_litro"
+                      >Preço médio de venda do litro (R$)</label
+                    >
+                    <div class="input-icone input-moeda">
+                      <span class="icone-moeda">R$</span>
+                      <input
+                        type="number"
+                        id="ipt_preco_litro"
+                        placeholder="15.00"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="campo">
+                  <label for="ipt_taxa">
+                    <span>Taxa média de descarte por falhas térmicas (%)</span>
+                    <span class="etiqueta">
+                      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                      5% Média Setor
+                    </span>
+                  </label>
+                  <div class="input-icone input-sufixo">
+                    <i class="fa-solid fa-temperature-half" aria-hidden="true"></i>
+                    <input
+                      type="number"
+                      id="ipt_taxa"
+                      placeholder="5.0"
+                      step="0.1"
+                      min="0"
+                      max="100"
+                    />
+                    <span class="sufixo-input">%</span>
+                  </div>
+                  <span class="campo-aviso">
+                    Na ausência do dado, será usado o desperdício aproximado de 5%
+                  </span>
+                </div>
+
+                <div class="campo">
+                  <label>Estilo predominante (Ale / Lager)</label>
+                  <div class="tipo-cerveja" id="div_estilos">
+                    <button
+                      type="button"
+                      class="estilo"
+                      id="btn_ale"
+                      onclick="escolherAle()"
+                    >
+                      <i class="fa-solid fa-beer-mug-empty" aria-hidden="true"></i>
+                      Ale (18°C - 22°C)
+                    </button>
+                    <button
+                      type="button"
+                      class="estilo"
+                      id="btn_lager"
+                      onclick="escolherLager()"
+                    >
+                      <i class="fa-regular fa-snowflake" aria-hidden="true"></i>
+                      Lager (8°C - 13°C)
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-simular" onclick="simular()">
+                  <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                  Simular Impacto Financeiro
+                </button>
+              </div>
+
+              <div id="div_exibir"></div>
+            </div>
+
+            <div class="simulador-cta">
+              <div>
+                <h3>Estes valores te incomodam?</h3>
+                <p>
+                  Proteja sua receita e garanta a repetibilidade exata de cada
+                  receita
+                </p>
+              </div>
+              <a href="./contato.html" class="btn-especialista">
+                <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                Falar com especialista
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="secao">
+        <div class="site-container">
+          <div class="faixa-foto simulador-faixa">
+            <span class="secao-rotulo">Controle em nível de grau Celsius</span>
+            <h2 class="secao-titulo">Precisão milimétrica para proteger seu trabalho</h2>
+            <p class="secao-descricao">
+              Sensores IoT intrusivos e de cinta ajustável conectados 24h/dia,
+              reportando variações térmicas instantâneas antes que o perfil sensorial
+              da cerveja seja comprometido.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao">
+        <div class="site-container">
+          <div class="card card--verde vitrine simulador-proximo">
+            <div class="vitrine-texto">
+              <span class="secao-rotulo">Próximo passo</span>
+              <h2 class="secao-titulo">Pronto para parar de perder lotes?</h2>
+              <p class="secao-descricao">
+                Descubra os planos de monitoramento contínuo calibrados
+                especificamente para a escala e o número de tanques da sua cervejaria.
+              </p>
+              <a href="./planos.html" class="botao botao--contorno">
+                Ver planos
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+            <img
+              class="vitrine-imagem"
+              src="../../assets/images/simulador/bg-footer-simulador.webp"
+              alt="Cervejeiro analisando os resultados"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="site-container rodape-conteudo">
+        <div class="rodape-coluna">
+          <img class="rodape-logo" src="../../assets/branding/logo-branca.svg" alt="Zymos qualidade na fermentação" draggable="false" />
+          <p class="rodape-texto">Monitoramento térmico inteligente para fermentação cervejeira.</p>
+          <span class="rodape-item rodape-item--pequeno">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            Telemetria de Precisão IoT
+          </span>
+        </div>
+
+        <nav class="rodape-coluna" aria-label="Navegação do rodapé">
+          <h2 class="rodape-titulo">Navegação</h2>
+          <a class="rodape-item" href="../../index.html">Inicio</a>
+          <a class="rodape-item" href="./servicos.html">Serviços</a>
+          <a class="rodape-item" href="./planos.html">Planos</a>
+          <a class="rodape-item" href="./simulador.html">Simulador</a>
+          <a class="rodape-item" href="./contato.html">Contato</a>
+        </nav>
+
+        <div class="rodape-coluna">
+          <h2 class="rodape-titulo">Contato</h2>
+          <span class="rodape-item"><i class="fa-solid fa-envelope"></i>contato@zymos.com.br</span>
+          <span class="rodape-item"><i class="fa-solid fa-phone"></i>(11) 3456-7890</span>
+          <span class="rodape-item"><i class="fa-solid fa-location-dot"></i>SP - Brasil</span>
+          <button type="button" class="rodape-item" onclick="openModalSuporte()">
+            <i class="fa-solid fa-headset"></i>Suporte
+          </button>
+        </div>
+      </div>
+
+      <div class="site-container rodape-base">
+        <p>© 2026 Zymos Sistemas de Telemetria Cervejeira. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>

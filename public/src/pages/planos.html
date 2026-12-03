@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../../assets/branding/simbolo.png" />
+    <link rel="stylesheet" href="../../src/css/global.css" />
+    <link rel="stylesheet" href="../../src/css/components/site.css" />
+    <link rel="stylesheet" href="../../src/css/components/navbar.css" />
+    <link rel="stylesheet" href="../../src/css/components/footer.css" />
+    <link rel="stylesheet" href="../../src/css/pages/suporte/suporte.css" />
+    <link rel="stylesheet" href="../../src/css/pages/planos/planos.css" />
+    <script src="https://kit.fontawesome.com/79924d81b1.js" crossorigin="anonymous"></script>
+    <script src="../../src/js/notificacao/notificacao.js" type="module"></script>
+    <script src="../../src/js/services/helpDesk/fetch.js" type="module" defer></script>
+    <script src="../../src/js/modalSuporte/modalSuporte.js" type="module" defer></script>
+    <title>Zymos - Planos</title>
+  </head>
+  <body class="site">
+    <div id="notificacao"></div>
+    <div id="modal-suporte"></div>
+    <header class="navbar">
+      <div class="site-container navbar-conteudo">
+        <a class="navbar-logo" href="../../index.html">
+          <img src="../../assets/branding/logo-bege.svg" alt="Zymos" draggable="false" />
+        </a>
+        <nav class="navbar-links" aria-label="Navegação principal">
+          <a class="navbar-link" href="../../index.html">Inicio</a>
+          <a class="navbar-link" href="./servicos.html">Serviços</a>
+          <a class="navbar-link" href="./planos.html" aria-current="page">Planos</a>
+          <a class="navbar-link" href="./simulador.html">Simulador</a>
+          <a class="navbar-link" href="./contato.html">Contato</a>
+        </nav>
+        <div class="navbar-acoes">
+          <a class="botao botao--fantasma botao--pequeno" href="./login.html">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            Entrar
+          </a>
+          <a class="botao botao--primario botao--pequeno" href="./cadastro.html">Cadastre-se</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="secao">
+        <div class="site-container">
+          <div class="secao-cabecalho secao-cabecalho--centro">
+            <span class="selo selo--cinza">
+              <i class="fa-regular fa-circle-check"></i>
+              Telemetria cervejeira de alta resolução
+            </span>
+            <h1 class="secao-titulo secao-titulo--pagina">
+              Planos pensados para o tamanho da sua produção
+            </h1>
+            <p class="secao-descricao">
+              Monitore seus tanques com tranquilidade: equipamento instalado,
+              sistema em tempo real e suporte dedicado por um valor mensal
+              acessível por tanque.
+            </p>
+            <ul class="planos-destaques">
+              <li><i class="fa-solid fa-tower-broadcast"></i>Hardware não invasivo</li>
+              <li><i class="fa-solid fa-chart-line"></i>Leitura em tempo real</li>
+              <li><i class="fa-regular fa-calendar-check"></i>Garantia permanente</li>
+            </ul>
+          </div>
+
+          <div class="faixa-foto planos-faixa">
+            <span class="secao-rotulo">Eficiência térmica operacional</span>
+            <p class="secao-titulo">
+              Controle milimétrico da cinética fermentativa do pitch ao crash.
+            </p>
+          </div>
+
+          <div class="grade grade--3 planos-precos">
+            <article class="card card--cinza plano">
+              <div class="plano-cabecalho">
+                <div>
+                  <h2 class="card-titulo">Básico</h2>
+                  <p class="card-texto">1 a 9 tanques</p>
+                </div>
+                <span class="card-icone"><i class="fa-solid fa-sliders"></i></span>
+              </div>
+              <p class="plano-preco">
+                <span class="plano-preco-rotulo">Mensalidade</span>
+                <strong>R$ 290,00</strong>
+                <span>/tanque/mês</span>
+              </p>
+              <p class="card-texto">
+                + Setup inicial de <strong>R$ 1.200,00</strong> por tanque
+              </p>
+              <a href="./contato.html" class="botao botao--neutro botao--bloco">
+                Solicitar proposta
+                <i class="fa-solid fa-angle-right"></i>
+              </a>
+            </article>
+
+            <article class="card card--primario plano">
+              <span class="selo selo--escuro plano-selo">Melhor custo-benefício</span>
+              <div class="plano-cabecalho">
+                <div>
+                  <h2 class="card-titulo">Padrão</h2>
+                  <p class="card-texto">10 a 49 tanques</p>
+                </div>
+                <span class="card-icone"><i class="fa-regular fa-star"></i></span>
+              </div>
+              <p class="plano-preco">
+                <span class="plano-preco-rotulo">Mensalidade</span>
+                <strong>R$ 240,00</strong>
+                <span>/tanque/mês</span>
+              </p>
+              <p class="card-texto">
+                + Setup inicial reduzido para <strong>R$ 900,00</strong> por tanque
+              </p>
+              <a href="./contato.html" class="botao botao--destaque botao--bloco">
+                Solicitar proposta
+                <i class="fa-solid fa-angle-right"></i>
+              </a>
+            </article>
+
+            <article class="card card--cinza plano">
+              <div class="plano-cabecalho">
+                <div>
+                  <h2 class="card-titulo">Industrial</h2>
+                  <p class="card-texto">50+ tanques</p>
+                </div>
+                <span class="card-icone"><i class="fa-solid fa-industry"></i></span>
+              </div>
+              <p class="plano-preco">
+                <span class="plano-preco-rotulo">Mensalidade</span>
+                <strong>R$ 190,00</strong>
+                <span>/tanque/mês</span>
+              </p>
+              <p class="card-texto">
+                + Setup sob medida a <strong>R$ 600,00</strong> por tanque
+              </p>
+              <a href="./contato.html" class="botao botao--neutro botao--bloco">
+                Falar com consultor
+                <i class="fa-solid fa-user-tie"></i>
+              </a>
+            </article>
+          </div>
+
+          <p class="planos-observacao">
+            * Rescisão antecipada sujeita a multa de 40% sobre o saldo das
+            mensalidades restantes do contrato.
+          </p>
+        </div>
+      </section>
+
+      <section class="secao">
+        <div class="site-container">
+          <div class="card card--primario planos-faq">
+          <div class="secao-cabecalho">
+            <span class="secao-rotulo">Transparência técnica</span>
+            <h2 class="secao-titulo">Perguntas frequentes sobre os planos</h2>
+          </div>
+
+          <div class="faq">
+            <details class="faq-item" name="faq">
+              <summary class="faq-pergunta">
+                O sensor interfere no controlador que já utilizo?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <p class="faq-resposta">
+                Não, o Zymos opera como uma camada totalmente independente de
+                medição, registro e alerta, sem interferir nem substituir os
+                controladores digitais, sensores PT100 ou válvulas solenoides que a
+                cervejaria já utiliza.
+              </p>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-pergunta">
+                Preciso furar o tanque ou mexer na tubulação de glicol?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <p class="faq-resposta">
+                Não, pois a instalação do sensor é realizada de forma segura em um
+                poço térmico de aço inoxidável com o tanque vazio e higienizado, sem
+                a necessidade de furar a estrutura existente ou alterar a tubulação
+                do sistema de refrigeração.
+              </p>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-pergunta">
+                Posso mudar de plano conforme compro novos tanques?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <p class="faq-resposta">
+                Sim, à medida que novos tanques são adicionados, cobra-se apenas a
+                taxa de setup do novo equipamento e toda a base de mensalidades é
+                automaticamente recalculada para a faixa do plano correspondente ao
+                novo total de tanques.
+              </p>
+            </details>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao">
+        <div class="site-container">
+          <div class="card card--destaque vitrine">
+            <div class="vitrine-texto">
+              <span class="secao-rotulo">Atendimento consultivo</span>
+              <h2 class="secao-titulo">Ainda tem dúvidas sobre o plano ideal?</h2>
+              <p class="secao-descricao">
+                Nossa equipe de engenharia e sommeliers de processo avalia sua planta
+                e dimensiona a telemetria sem compromisso.
+              </p>
+              <a href="./contato.html" class="botao botao--primario">
+                <i class="fa-regular fa-address-card"></i>
+                Falar com um especialista Zymos
+              </a>
+            </div>
+            <img
+              class="vitrine-imagem"
+              src="../../assets/images/planos/bg-footer-planos.webp"
+              alt="Cervejeiro consultando o tablet"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="site-container rodape-conteudo">
+        <div class="rodape-coluna">
+          <img class="rodape-logo" src="../../assets/branding/logo-branca.svg" alt="Zymos qualidade na fermentação" draggable="false" />
+          <p class="rodape-texto">Monitoramento térmico inteligente para fermentação cervejeira.</p>
+          <span class="rodape-item rodape-item--pequeno">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            Telemetria de Precisão IoT
+          </span>
+        </div>
+
+        <nav class="rodape-coluna" aria-label="Navegação do rodapé">
+          <h2 class="rodape-titulo">Navegação</h2>
+          <a class="rodape-item" href="../../index.html">Inicio</a>
+          <a class="rodape-item" href="./servicos.html">Serviços</a>
+          <a class="rodape-item" href="./planos.html">Planos</a>
+          <a class="rodape-item" href="./simulador.html">Simulador</a>
+          <a class="rodape-item" href="./contato.html">Contato</a>
+        </nav>
+
+        <div class="rodape-coluna">
+          <h2 class="rodape-titulo">Contato</h2>
+          <span class="rodape-item"><i class="fa-solid fa-envelope"></i>contato@zymos.com.br</span>
+          <span class="rodape-item"><i class="fa-solid fa-phone"></i>(11) 3456-7890</span>
+          <span class="rodape-item"><i class="fa-solid fa-location-dot"></i>SP - Brasil</span>
+          <button type="button" class="rodape-item" onclick="openModalSuporte()">
+            <i class="fa-solid fa-headset"></i>Suporte
+          </button>
+        </div>
+      </div>
+
+      <div class="site-container rodape-base">
+        <p>© 2026 Zymos Sistemas de Telemetria Cervejeira. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>

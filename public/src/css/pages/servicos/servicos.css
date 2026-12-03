@@ -1,0 +1,166 @@
+.hero-servicos .vitrine-imagem {
+  max-height: 24rem;
+}
+
+.hero-servicos .selo i {
+  font-size: 0.5rem;
+}
+
+/* Instalação física */
+.captacao {
+  gap: var(--space-md);
+}
+
+.captacao-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.captacao-topo .card-icone {
+  margin-bottom: 0;
+}
+
+.captacao-texto {
+  max-width: 64rem;
+  font-size: var(--text-16);
+}
+
+.captacao-beneficio {
+  padding: var(--space-md);
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.captacao-beneficio-rotulo {
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  color: var(--color-accent-brown);
+}
+
+.captacao-beneficio-valor {
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+/* Destaque do dashboard: texto + foto dos tanques */
+.destaque-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2xl);
+  margin-top: var(--space-md);
+  padding: var(--space-2xl);
+}
+
+.destaque-dashboard-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.destaque-dashboard-texto .card-rotulo {
+  color: var(--color-eyebrow-warm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.destaque-dashboard-imagem {
+  width: 100%;
+  height: 100%;
+  max-height: 18rem;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.destaque-dashboard-prova {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: var(--text-13);
+  color: var(--color-accent-brown);
+}
+
+.avatares {
+  display: flex;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: -0.5rem;
+  border: 2px solid var(--color-bg-sage-light);
+  border-radius: var(--radius-full);
+  font-size: var(--text-11);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-on-dark);
+}
+
+.avatar:first-child {
+  margin-left: 0;
+}
+
+.avatar--m1 {
+  background-color: var(--color-primary);
+}
+
+.avatar--m2 {
+  background-color: var(--color-accent);
+  color: var(--color-accent-texto);
+}
+
+.avatar--m3 {
+  background-color: var(--color-green-forest);
+}
+
+/* Jornada (passos) */
+.jornada {
+  list-style: none;
+}
+
+.jornada-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+  color: var(--color-accent);
+}
+
+.card--destaque .jornada-topo {
+  color: var(--color-accent-brown);
+}
+
+.jornada-cta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.jornada-cta .item-icone > i {
+  font-size: var(--text-18);
+}
+
+@media (max-width: 1100px) {
+  .destaque-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .destaque-dashboard {
+    padding: var(--space-xl);
+  }
+
+  .jornada-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,304 @@
+.sidebar-container,
+.sidebar-container-close {
+  --sb-bg: var(--color-blue-dark, #1f3d59);
+  --sb-text: var(--white, #ffffff);
+  --sb-muted: var(--color-blue-medium, #b8c7d4);
+  --sb-label: var(--color-neutral-gray, #9fb0be);
+  --sb-border: rgba(255, 255, 255, 0.14);
+  --sb-hover: rgba(255, 255, 255, 0.14);
+
+  box-sizing: border-box;
+  width: 16.25rem;
+  min-height: 100vh;
+  background-color: var(--sb-bg);
+  color: var(--sb-text);
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  z-index: 100;
+  transition: width 0.2s ease, padding 0.2s ease;
+}
+
+.sidebar-container *,
+.sidebar-container-close * {
+  box-sizing: border-box;
+}
+
+.sidebar-container-close {
+  display: flex;
+  width: 5rem;
+  padding: 1.75rem 0.75rem;
+  align-items: center;
+}
+
+/* Topo: Logo e setinha dentro da largura útil sem estourar a borda */
+.sidebar-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sidebar-top--close {
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.sidebar-logo-open {
+  max-width: 10.5rem;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.sidebar-logo-closed {
+  width: 2.25rem;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Botão da setinha: sem fundo por padrão, ganha fundo + branco no hover/active */
+.sidebar-btn-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  background-color: transparent;
+  border: none;
+  border-radius: 0.65rem;
+  color: var(--sb-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+
+.sidebar-btn-toggle:hover,
+.sidebar-btn-toggle:active {
+  background-color: var(--sb-hover);
+  color: var(--sb-text);
+}
+
+/* Na sidebar fechada, rotaciona o chevron para apontar para a direita */
+.sidebar-btn-toggle.btn-close {
+  transform: rotate(180deg);
+}
+
+/* Navegação e espaçamento claro entre seções */
+.sidebar-container nav,
+.sidebar-container-close nav {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-divider,
+.sidebar-line {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--sb-border);
+  margin: 1.25rem 0 1.25rem;
+}
+
+.sidebar-container nav > .sidebar-divider:first-child {
+  margin-top: 0;
+}
+
+.sidebar-title {
+  color: var(--sb-label);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 1.0rem 0 0.5rem;
+  padding: 0 0.25rem;
+}
+
+.sidebar-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0.35rem;
+}
+
+.sidebar-link {
+  position: relative;
+  width: 100%;
+  list-style: none;
+  border-radius: 0.65rem;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-link a,
+button.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  color: var(--sb-muted);
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 400;
+  border-radius: 0.65rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    font-weight 0.2s ease;
+}
+
+.sidebar-link a i,
+button.sidebar-link i {
+  width: 1.20rem;
+  text-align: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.sidebar-container-close .sidebar-link a,
+.sidebar-container-close button.sidebar-link {
+  justify-content: center;
+  padding: 0.65rem 0;
+}
+
+/* Indicador laranja na borda esquerda da sidebar */
+.sidebar-link::before {
+  content: "";
+  position: absolute;
+  left: -1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.3125rem;
+  height: 1.5rem;
+  background-color: var(--color-accent, #e08a4b);
+  border-radius: 0 0.25rem 0.25rem 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-container-close .sidebar-link::before {
+  left: -0.75rem;
+}
+
+.sidebar-link:hover,
+.sidebar-link-active {
+  background-color: var(--sb-hover);
+}
+
+.sidebar-link:hover a,
+.sidebar-link-active a,
+button.sidebar-link:hover,
+button.sidebar-link.sidebar-link-active {
+  color: var(--sb-text);
+  font-weight: 600;
+}
+
+.sidebar-link:hover::before,
+.sidebar-link-active::before {
+  opacity: 1;
+}
+
+/* Rodapé do usuário */
+.sidebar-footer {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebar-footer .sidebar-divider {
+  margin: 0 0 0.25rem;
+}
+
+.sidebar-user {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.sidebar-container-close .sidebar-user {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.sidebar-user-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--sb-hover);
+  color: var(--sb-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  line-height: 1.25;
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-user-name {
+  color: var(--sb-text);
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+  color: var(--sb-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.btn-logout {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0.625rem;
+  padding: 0.45rem;
+  color: var(--sb-muted);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-logout:hover {
+  background-color: var(--sb-hover);
+  color: var(--color-accent, #e08a4b);
+}

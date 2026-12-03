@@ -1,0 +1,79 @@
+/* ============================================================
+   NAVBAR DO SITE INSTITUCIONAL
+   .navbar > .site-container.navbar-conteudo
+     .navbar-logo | .navbar-links (.navbar-link) | .navbar-acoes (.botao)
+   Página atual: aria-current="page" no .navbar-link
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  height: 4.25rem;
+}
+
+.navbar-logo img {
+  width: 7.1875rem;
+  height: 2.625rem;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.navbar-link {
+  position: relative;
+  padding: var(--space-xs) 0;
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  color: var(--color-accent-brown);
+  transition: color 0.2s ease;
+}
+
+.navbar-link:hover,
+.navbar-link[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+.navbar-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.25rem;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+}
+
+.navbar-acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 860px) {
+  .navbar-conteudo {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: var(--space-sm);
+  }
+
+  .navbar-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    overflow-x: auto;
+  }
+}

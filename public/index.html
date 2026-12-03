@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./assets/branding/simbolo.png" />
+    <link rel="stylesheet" href="./src/css/global.css" />
+    <link rel="stylesheet" href="./src/css/components/site.css" />
+    <link rel="stylesheet" href="./src/css/components/navbar.css" />
+    <link rel="stylesheet" href="./src/css/components/footer.css" />
+    <link rel="stylesheet" href="./src/css/pages/suporte/suporte.css" />
+    <link rel="stylesheet" href="./src/css/pages/inicio/inicio.css" />
+    <script src="https://kit.fontawesome.com/79924d81b1.js" crossorigin="anonymous"></script>
+    <script src="./src/js/notificacao/notificacao.js" type="module"></script>
+    <script src="./src/js/services/helpDesk/fetch.js" type="module" defer></script>
+    <script src="./src/js/modalSuporte/modalSuporte.js" type="module" defer></script>
+    <title>Zymos - Inicio</title>
+  </head>
+  <body class="site">
+    <div id="notificacao"></div>
+    <div id="modal-suporte"></div>
+    <header class="navbar">
+      <div class="site-container navbar-conteudo">
+        <a class="navbar-logo" href="./index.html">
+          <img src="./assets/branding/logo-bege.svg" alt="Zymos" draggable="false" />
+        </a>
+        <nav class="navbar-links" aria-label="Navegação principal">
+          <a class="navbar-link" href="./index.html" aria-current="page">Inicio</a>
+          <a class="navbar-link" href="./src/pages/servicos.html">Serviços</a>
+          <a class="navbar-link" href="./src/pages/planos.html">Planos</a>
+          <a class="navbar-link" href="./src/pages/simulador.html">Simulador</a>
+          <a class="navbar-link" href="./src/pages/contato.html">Contato</a>
+        </nav>
+        <div class="navbar-acoes">
+          <a class="botao botao--fantasma botao--pequeno" href="./src/pages/login.html">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            Entrar
+          </a>
+          <a class="botao botao--primario botao--pequeno" href="./src/pages/cadastro.html">Cadastre-se</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-inicio">
+        <div class="site-container hero-inicio-conteudo">
+          <h1 class="hero-inicio-titulo">
+            Controle de temperatura em tempo real, sem alterar sua cervejaria.
+          </h1>
+          <p class="hero-inicio-texto">
+            A Zymos acompanha a temperatura de cada tanque dia e noite, dando
+            visibilidade total no seu dashboard sobre qualquer oscilação antes que
+            ela estrague o lote ou altere o sabor da cerveja — sem precisar mexer
+            nos seus equipamentos ou na refrigeração.
+          </p>
+          <div class="hero-inicio-botoes">
+            <a href="./src/pages/servicos.html" class="botao botao--primario">
+              Conheça o serviço
+              <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+            <a href="./src/pages/simulador.html" class="botao botao--contorno-claro">
+              <i class="fa-regular fa-handshake"></i>
+              Simular economia
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao secao--cinza problemas">
+        <div class="site-container">
+          <div class="secao-cabecalho secao-cabecalho--centro">
+            <span class="secao-rotulo">Sensibilidade biológica</span>
+            <h2 class="secao-titulo">A fermentação não perdoa desvios</h2>
+            <p class="secao-descricao">
+              Na fermentação, qualquer grau fora do planejado pode gerar sabores
+              indesejados (off-flavors), travar o trabalho da levedura ou jogar dias
+              de produção fora. Sem monitoramento contínuo, oscilações térmicas
+              passam despercebidas por horas e colocam o lote em risco.
+            </p>
+          </div>
+
+          <div class="grade grade--3">
+            <div class="card">
+              <span class="card-icone"><i class="fa-solid fa-temperature-high"></i></span>
+              <span class="card-rotulo">Risco invisível</span>
+              <h3 class="card-titulo">+1.8°C no pico de fermentação</h3>
+            </div>
+            <div class="card">
+              <span class="card-icone"><i class="fa-solid fa-triangle-exclamation"></i></span>
+              <span class="card-rotulo">Consequência direta</span>
+              <h3 class="card-titulo">Alteração do sabor &amp; aroma</h3>
+            </div>
+            <div class="card">
+              <span class="card-icone"><i class="fa-regular fa-circle-check"></i></span>
+              <span class="card-rotulo">Solução Zymos</span>
+              <h3 class="card-titulo">Gestão térmica preventiva</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao">
+        <div class="site-container valores">
+          <img
+            class="valores-imagem"
+            src="./assets/images/inicio/valores-cerveja.webp"
+            alt="Foto servindo cerveja"
+          />
+          <div>
+            <div class="secao-cabecalho">
+              <span class="secao-rotulo secao-rotulo--marrom">Fundamentos técnicos</span>
+              <h2 class="secao-titulo">Nossos valores</h2>
+            </div>
+            <div class="grade grade--3">
+              <div class="card card--transparente card--interativo">
+                <span class="card-icone"><i class="fa-solid fa-shield"></i></span>
+                <h3 class="card-titulo">Integridade e clareza</h3>
+                <p class="card-texto">
+                  Fornecemos dados verdadeiros e com impacto real para sua indústria.
+                </p>
+              </div>
+              <div class="card card--transparente card--interativo">
+                <span class="card-icone"><i class="fa-solid fa-gears"></i></span>
+                <h3 class="card-titulo">Qualidade no produto</h3>
+                <p class="card-texto">
+                  Proteção contínua da integridade do perfil da sua marca e cerveja.
+                </p>
+              </div>
+              <div class="card card--transparente card--interativo">
+                <span class="card-icone"><i class="fa-solid fa-cubes"></i></span>
+                <h3 class="card-titulo">Padronização</h3>
+                <p class="card-texto">
+                  Proteção da identidade da marca através do monitoramento de cada tanque.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao secao--escura">
+        <div class="site-container">
+          <div class="secao-cabecalho">
+            <span class="secao-rotulo">Arquitetura de solução</span>
+            <h2 class="secao-titulo">O que a Zymos oferece</h2>
+            <p class="secao-descricao">
+              Tecnologia desenvolvida especificamente para a realidade de brassagem
+              e adegas industriais brasileiras.
+            </p>
+          </div>
+
+          <div class="grade grade--4">
+            <div class="card card--interativo">
+              <span class="card-icone"><i class="fa-solid fa-tower-broadcast"></i></span>
+              <h3 class="card-titulo">Acompanhamento em tempo real</h3>
+              <p class="card-texto">
+                Monitoramento térmico 24/7 no computador, com visibilidade de desvios
+                direto no dashboard.
+              </p>
+            </div>
+            <div class="card card--interativo">
+              <span class="card-icone"><i class="fa-solid fa-clock-rotate-left"></i></span>
+              <h3 class="card-titulo">Histórico e rastreabilidade</h3>
+              <p class="card-texto">
+                Registros completos por lote e tanque, sempre prontos para auditorias
+                e auditoria de qualidade.
+              </p>
+            </div>
+            <div class="card card--interativo">
+              <span class="card-icone"><i class="fa-solid fa-star"></i></span>
+              <h3 class="card-titulo">Padrão e qualidade da cerveja</h3>
+              <p class="card-texto">
+                Padronização do processo a cada lote, preservando a identidade da
+                marca e a fidelidade dos clientes.
+              </p>
+            </div>
+            <div class="card card--interativo">
+              <span class="card-icone"><i class="fa-solid fa-file-lines"></i></span>
+              <h3 class="card-titulo">Relatórios oficiais</h3>
+              <p class="card-texto">
+                Conformidade automática com a Lei do Autocontrole (Lei nº 14.515/2022)
+                e normas do setor.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao secao--cinza">
+        <div class="site-container">
+          <div class="card vitrine">
+            <div class="vitrine-texto">
+              <span class="secao-rotulo secao-rotulo--marrom">Calculadora de retorno sobre investimento</span>
+              <h2 class="secao-titulo">Quanto sua cervejaria tem a ganhar?</h2>
+              <p class="secao-descricao">
+                Descubra em 2 minutos a economia da sua cervejaria ao evitar lotes
+                fora do padrão e paradas de fermentação.
+              </p>
+              <a href="./src/pages/simulador.html" class="botao botao--primario">
+                Ir para o simulador
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+            <img
+              class="vitrine-imagem"
+              src="./assets/images/inicio/simulador-cervejeiro.webp"
+              alt="Ilustração de cervejeiro usando o simulador"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="site-container rodape-conteudo">
+        <div class="rodape-coluna">
+          <img class="rodape-logo" src="./assets/branding/logo-branca.svg" alt="Zymos qualidade na fermentação" draggable="false" />
+          <p class="rodape-texto">Monitoramento térmico inteligente para fermentação cervejeira.</p>
+          <span class="rodape-item rodape-item--pequeno">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            Telemetria de Precisão IoT
+          </span>
+        </div>
+
+        <nav class="rodape-coluna" aria-label="Navegação do rodapé">
+          <h2 class="rodape-titulo">Navegação</h2>
+          <a class="rodape-item" href="./index.html">Inicio</a>
+          <a class="rodape-item" href="./src/pages/servicos.html">Serviços</a>
+          <a class="rodape-item" href="./src/pages/planos.html">Planos</a>
+          <a class="rodape-item" href="./src/pages/simulador.html">Simulador</a>
+          <a class="rodape-item" href="./src/pages/contato.html">Contato</a>
+        </nav>
+
+        <div class="rodape-coluna">
+          <h2 class="rodape-titulo">Contato</h2>
+          <span class="rodape-item"><i class="fa-solid fa-envelope"></i>contato@zymos.com.br</span>
+          <span class="rodape-item"><i class="fa-solid fa-phone"></i>(11) 3456-7890</span>
+          <span class="rodape-item"><i class="fa-solid fa-location-dot"></i>SP - Brasil</span>
+          <button type="button" class="rodape-item" onclick="openModalSuporte()">
+            <i class="fa-solid fa-headset"></i>Suporte
+          </button>
+        </div>
+      </div>
+
+      <div class="site-container rodape-base">
+        <p>© 2026 Zymos Sistemas de Telemetria Cervejeira. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>

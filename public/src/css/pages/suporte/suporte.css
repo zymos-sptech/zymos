@@ -1,0 +1,184 @@
+#modal-suporte:not(:empty) {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  position: relative;
+  z-index: 1000;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-flutuante);
+  padding: 0;
+  margin: auto;
+  width: 95%;
+  max-height: 90vh;
+  overflow: hidden;
+  font-family: var(--font-primary);
+}
+
+.modal-formulario {
+  max-width: 600px;
+}
+
+.modal-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.modal-cabecalho-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-titulo {
+  font-size: var(--text-18);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+  margin-bottom: 2px;
+}
+
+.modal-subtitulo {
+  font-size: var(--text-13);
+  color: var(--color-text-muted);
+}
+
+.modal-fechar {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-18);
+  padding: 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.modal-fechar:hover {
+  color: var(--color-primary);
+}
+
+.modal-corpo {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  overflow-y: auto;
+}
+
+.suporte {
+  --suporte-largura: 102.25rem;
+  width: min(
+    var(--suporte-largura),
+    calc(100vw - var(--sidebar-largura) - 2 * var(--space-md))
+  );
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0 auto;
+  height: 100%;
+  padding: var(--space-md) 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: var(--space-md);
+  overflow: hidden;
+}
+
+.suporte-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Campos do modal de suporte: mesmo visual de .campo-* (site.css / modais.css) */
+.suporte-campo-grupo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.suporte-campo-rotulo {
+  font-size: var(--text-11);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.suporte-campo-input,
+.suporte-campo-texto-area {
+  width: 100%;
+  padding: var(--space-sm) 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-family: var(--font-primary);
+  font-size: var(--text-14);
+  color: var(--color-text);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.suporte-campo-texto-area {
+  min-height: 5.5rem;
+  max-height: 7.5rem;
+  resize: vertical;
+}
+
+.suporte-campo-input:focus,
+.suporte-campo-texto-area:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-badge-bg);
+}
+
+.suporte-campo-input.invalido,
+.suporte-campo-texto-area.invalido {
+  border-color: var(--color-erro);
+  background-color: var(--color-erro-fundo);
+}
+
+.suporte-erro {
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  color: var(--color-erro);
+}
+
+.suporte-erro:empty {
+  display: none;
+}
+
+.suporte-botao-enviar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  height: 2.75rem;
+  margin-top: var(--space-xs);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  font-family: var(--font-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-on-dark);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.suporte-botao-enviar:hover {
+  background-color: var(--color-primary-dark);
+}

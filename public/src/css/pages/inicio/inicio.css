@@ -1,0 +1,84 @@
+.hero-inicio {
+  display: flex;
+  align-items: center;
+  min-height: 40rem;
+  padding-block: var(--space-3xl);
+  background:
+    linear-gradient(rgba(37, 69, 103, 0.75), rgba(37, 69, 103, 0.75)),
+    url("../../../../assets/images/inicio/hero-bg.webp") center / cover no-repeat;
+  color: var(--color-text-on-dark);
+}
+
+.hero-inicio-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.hero-inicio-titulo {
+  max-width: 48rem;
+  font-size: var(--text-48);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-inicio-texto {
+  max-width: 40rem;
+  font-size: var(--text-16);
+  line-height: 1.7;
+  font-weight: var(--weight-medium);
+  color: var(--color-blue-medium);
+}
+
+/* Problemas: ícones em caixa verde clara, como antes */
+.problemas .card-icone {
+  background: var(--color-green-light);
+}
+
+.problemas .card-rotulo {
+  color: var(--color-accent-brown);
+}
+
+.hero-inicio-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* Valores: foto + cards */
+.valores {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.valores-imagem {
+  width: 100%;
+  max-height: 30rem;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+@media (max-width: 1100px) {
+  .valores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .valores-imagem {
+    max-height: 18rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-inicio {
+    min-height: auto;
+  }
+
+  .hero-inicio-titulo {
+    font-size: var(--text-30);
+  }
+}

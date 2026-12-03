@@ -1,0 +1,538 @@
+/* Topo e badges */
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  height: 3.375rem;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.topo-saudacao {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.topo-titulo {
+  font-family: var(--font-primary);
+  font-size: var(--text-18);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.topo-subtitulo {
+  font-size: var(--text-14);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topo-badges {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 2.0625rem;
+  padding: 0 1.125rem;
+  background: var(--color-badge-bg);
+  border: 1px solid var(--color-badge-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-12);
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   KPIs (Panorama, Monitor de Tanques e Dashboard do Lote)
+
+   .kpi-card
+     .kpi-card-cabecalho -> .kpi-card-rotulo (esquerda) + .kpi-card-contexto (direita)
+     .kpi-card-linha     -> .kpi-card-valor (número + complemento) + .kpi-card-lateral (direita)
+     .kpi-card-tags      -> .tag (bolinha + texto, sem fundo)  OU  .barra.barra--no-kpi
+
+   Card azul = normal | .kpi-card--alerta (laranja) = alerta em aberto
+   ============================================================ */
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  height: var(--kpi-altura); /* tamanho padrão: ver global.css */
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-primary);
+  color: var(--color-text-on-dark);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-primary);
+  min-width: 0;
+}
+
+/* align-items: center mantém o título na mesma altura com ou sem contexto */
+.kpi-card-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 1.25rem;
+}
+
+.kpi-card-rotulo {
+  margin: 0;
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.kpi-card-contexto {
+  margin: 0;
+  font-size: var(--text-12);
+  line-height: 1.2;
+  color: var(--color-kpi-contexto);
+  white-space: nowrap;
+}
+
+.kpi-card-linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: 0.25rem;
+}
+
+.kpi-card-valor {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.kpi-card-valor strong {
+  font-size: var(--text-22);
+  font-weight: var(--weight-bold);
+}
+
+/* Valor em palavras ("Abaixo do ideal") fica um pouco menor */
+.kpi-card-valor--texto strong {
+  font-size: var(--text-22);
+}
+
+.kpi-card-valor span {
+  font-size: var(--text-15);
+  font-weight: var(--weight-regular);
+}
+
+.kpi-card-lateral {
+  margin: 0;
+  font-size: var(--text-12);
+  white-space: nowrap;
+}
+
+/* Linha de informações: fica sempre no pé do card */
+.kpi-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.375rem;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  font-size: var(--text-13);
+}
+
+/* Dentro do KPI a tag não tem fundo: só bolinha + texto */
+.kpi-card .tag {
+  height: auto;
+  gap: 0.5rem;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.kpi-card .tag:empty {
+  display: none;
+}
+
+.kpi-card .tag-ponto {
+  flex: none;
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--color-kpi-ponto);
+}
+
+.kpi-card .tag-ponto--alerta {
+  background: var(--color-accent);
+}
+
+/* Estado de alerta (card laranja) */
+.kpi-card--alerta {
+  background: var(--color-accent);
+  color: var(--color-kpi-alerta-texto);
+}
+
+.kpi-card--alerta .kpi-card-contexto {
+  color: var(--color-kpi-alerta-contexto);
+}
+
+.kpi-card--alerta .tag-ponto,
+.kpi-card--alerta .tag-ponto--alerta {
+  background: var(--color-kpi-alerta-texto);
+}
+
+/* Tag padrão (fora dos KPIs, ex.: selo "AO VIVO" do gráfico) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.375rem;
+  padding: 0 var(--space-sm);
+  background: var(--color-tag-on-dark);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-numeric);
+  font-size: var(--text-10);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-on-dark);
+  white-space: nowrap;
+}
+
+.tag-ponto {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.tag-ponto--alerta {
+  background: var(--color-accent);
+}
+
+/* Selo "AO VIVO" no título do gráfico (fundo claro) */
+.tag--ao-vivo {
+  margin-left: var(--space-xs);
+  vertical-align: middle;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  font-family: var(--font-primary);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.tag--ao-vivo .tag-ponto {
+  background: #fff;
+}
+
+/* Barras de progresso */
+.barra {
+  height: 0.5rem;
+  background: var(--color-track);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.barra-preenchimento {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease;
+}
+
+.barra-preenchimento--destaque {
+  background-color: #D0A06F;
+}
+
+/* Barra dentro do KPI: fica no pé do card */
+.barra--no-kpi {
+  height: 0.375rem;
+  margin-top: 0.95rem;
+  background: var(--color-primary-dark);
+}
+
+.barra--no-kpi .barra-preenchimento {
+  background: var(--color-accent);
+}
+
+.barra--no-kpi .barra-preenchimento--concluida {
+  background: var(--color-sucesso);
+}
+
+.barra--grossa {
+  height: 0.9375rem;
+}
+
+/* Painéis */
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 0;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.painel-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.painel-titulos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.painel-titulos--linha {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.painel-titulo {
+  font-family: var(--font-primary);
+  font-size: var(--text-18);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.painel-subtitulo {
+  font-size: var(--text-14);
+  color: var(--color-text-muted);
+}
+
+.painel-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: var(--text-14);
+  color: var(--color-text-muted);
+}
+
+.painel-rodape strong {
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.botao-contador {
+  display: inline-flex;
+  align-items: center;
+  height: 1.6875rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   ESTADO VAZIO (sem alertas / sem desvios)
+   Compartilhado pelo Panorama e pelo Monitor de Tanques.
+   O HTML é escrito pelo JS de cada página quando a lista está vazia:
+     tabela -> <tr class="tabela-vazio"><td colspan="..."> .estado-vazio </td></tr>
+     lista  -> .estado-vazio direto dentro da lista
+   ============================================================ */
+.tabela-vazio td {
+  padding: var(--space-lg);
+  text-align: center;
+  font-size: var(--text-14);
+  color: var(--color-text-muted);
+  vertical-align: middle;
+}
+
+/* Quando a tabela está vazia, ela ocupa o painel todo
+   para o estado vazio ficar centralizado */
+table:has(.tabela-vazio) {
+  height: 100%;
+}
+
+.estado-vazio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+/* Círculo com o ícone principal */
+.estado-vazio-icone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-badge-bg);
+  color: var(--color-primary);
+  font-size: 2.25rem;
+}
+
+/* Selo de "ok" no canto do círculo */
+.estado-vazio-selo {
+  position: absolute;
+  top: -0.125rem;
+  right: -0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: var(--color-text-on-dark);
+  font-size: var(--text-14);
+}
+
+.estado-vazio-titulo {
+  font-size: var(--text-19);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.estado-vazio-texto {
+  max-width: 22.5rem;
+  font-size: var(--text-14);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Pílula com o resumo (ex.: "3 de 3 unidades estáveis") */
+.estado-vazio-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--space-sm);
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: #fff;
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+
+.estado-vazio-ponto {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: var(--radius-full);
+  background: var(--color-kpi-ponto);
+}
+
+/* Variação compacta: para painéis pequenos (ex.: Histórico de desvios do lote) */
+.estado-vazio--compacto {
+  padding: var(--space-md);
+}
+
+.estado-vazio--compacto .estado-vazio-icone {
+  width: 4.25rem;
+  height: 4.25rem;
+  margin-bottom: var(--space-xs);
+  font-size: 1.75rem;
+}
+
+.estado-vazio--compacto .estado-vazio-selo {
+  width: 1.625rem;
+  height: 1.625rem;
+  font-size: var(--text-11);
+}
+
+.estado-vazio--compacto .estado-vazio-titulo {
+  font-size: var(--text-17);
+}
+
+.estado-vazio--compacto .estado-vazio-texto {
+  max-width: 21rem;
+  font-size: var(--text-13);
+}
+
+/* Estado vazio menor em telas menores */
+@media (max-width: 1700px) {
+  .estado-vazio-icone {
+    width: 4.25rem;
+    height: 4.25rem;
+    font-size: 1.75rem;
+  }
+  .estado-vazio-selo {
+    width: 1.625rem;
+    height: 1.625rem;
+    font-size: var(--text-11);
+  }
+  .estado-vazio-titulo { font-size: var(--text-16); }
+  .estado-vazio-texto { font-size: var(--text-12); }
+  .estado-vazio-status { font-size: var(--text-12); }
+
+  .estado-vazio--compacto .estado-vazio-icone {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.375rem;
+  }
+  .estado-vazio--compacto .estado-vazio-selo {
+    width: 1.375rem;
+    height: 1.375rem;
+    font-size: var(--text-10);
+  }
+  .estado-vazio--compacto .estado-vazio-titulo { font-size: var(--text-14); }
+  .estado-vazio--compacto .estado-vazio-texto { font-size: var(--text-12); }
+}
+
+/* Telas baixas (notebooks): versão compacta ainda menor, para caber sem rolagem */
+@media (max-height: 820px) {
+  .estado-vazio--compacto {
+    gap: var(--space-2xs);
+    padding: var(--space-xs) var(--space-md);
+  }
+  .estado-vazio--compacto .estado-vazio-icone {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: var(--space-2xs);
+    font-size: 1.125rem;
+  }
+  .estado-vazio--compacto .estado-vazio-selo {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-width: 2px;
+    font-size: var(--text-9);
+  }
+  .estado-vazio--compacto .estado-vazio-titulo { font-size: var(--text-13); }
+  .estado-vazio--compacto .estado-vazio-texto {
+    font-size: var(--text-11);
+    line-height: 1.35;
+  }
+  .estado-vazio--compacto .estado-vazio-status {
+    margin-top: var(--space-2xs);
+    padding: 0.25rem 0.75rem;
+    font-size: var(--text-11);
+  }
+}
+
+/* Telas muito baixas: esconde a pílula, que é só um reforço da mensagem */
+@media (max-height: 700px) {
+  .estado-vazio--compacto .estado-vazio-status {
+    display: none;
+  }
+}

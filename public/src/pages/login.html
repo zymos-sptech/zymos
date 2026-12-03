@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../../assets/branding/simbolo.png" />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/components/site.css" />
+    <link rel="stylesheet" href="../css/pages/acesso/acesso.css" />
+    <script src="https://kit.fontawesome.com/79924d81b1.js" crossorigin="anonymous"></script>
+    <script type="module" src="../js/notificacao/notificacao.js"></script>
+    <script src="../js/validations/validacoes.js" defer></script>
+    <script src="../js/pages/login.js" defer></script>
+    <title>Zymos - Login</title>
+  </head>
+
+  <body class="acesso">
+    <div id="notificacao"></div>
+    <main class="card acesso-card">
+      <div class="acesso-cabecalho">
+        <a href="../../index.html">
+          <img class="acesso-logo" src="../../assets/branding/logo-azul.png" alt="Zymos Qualidade na fermentação" />
+        </a>
+        <h1 class="acesso-titulo">Acesse sua conta</h1>
+        <p class="card-texto">Monitoramento térmico contínuo para sua cervejaria</p>
+      </div>
+
+      <form class="acesso-formulario" onsubmit="event.preventDefault(); handleFormLogin()">
+        <div class="campo-grupo">
+          <label for="iptEmail" class="campo-rotulo">E-mail corporativo</label>
+          <div class="campo-com-icone">
+            <i class="fa-regular fa-envelope campo-icone"></i>
+            <input
+              type="email"
+              name="email"
+              id="iptEmail"
+              placeholder="seuemail@cervejaria.com.br"
+              class="campo-entrada"
+              aria-describedby="erroEmail"
+            />
+          </div>
+          <p class="campo-erro" id="erroEmail" aria-live="polite"></p>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="iptPassword" class="campo-rotulo">Senha</label>
+          <div class="campo-com-icone campo-com-icone--direita">
+            <i class="fa-solid fa-lock campo-icone"></i>
+            <input
+              type="password"
+              name="password"
+              id="iptPassword"
+              placeholder="••••••••••••"
+              class="campo-entrada"
+              aria-describedby="erroSenha"
+            />
+            <button type="button" class="campo-acao" id="iconPasswordInvisible" onclick="passwordVisible()" aria-label="Mostrar senha">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+            <button type="button" class="campo-acao oculto" id="iconPasswordVisible" onclick="passwordInvisible()" aria-label="Esconder senha">
+              <i class="fa-regular fa-eye-slash"></i>
+            </button>
+          </div>
+          <p class="campo-erro" id="erroSenha" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="botao botao--primario botao--bloco">
+          Entrar
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="acesso-divisor">ou</p>
+
+      <p class="acesso-rodape">
+        Primeiro acesso? <a href="cadastro.html">Ativar minha conta</a>
+      </p>
+    </main>
+  </body>
+</html>
