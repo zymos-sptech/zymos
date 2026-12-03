@@ -176,9 +176,16 @@
   font-weight: var(--weight-semibold);
   color: var(--color-text-on-dark);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.suporte-botao-enviar:hover {
+.suporte-botao-enviar:hover:not(:disabled) {
   background-color: var(--color-primary-dark);
+}
+
+.suporte-botao-enviar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }

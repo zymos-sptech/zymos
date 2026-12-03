@@ -55,7 +55,7 @@ const modal = `
           ></textarea>
           <p class="suporte-erro" id="erroDescricaoSuporte"></p>
         </div>
-        <button onclick="criarChamado()" type="button" class="suporte-botao-enviar">Enviar chamado</button>
+        <button onclick="criarChamado()" type="button" id="btnEnviarSuporte" class="suporte-botao-enviar">Enviar chamado</button>
       </div>
       </aside>
 `;
@@ -128,6 +128,12 @@ async function criarChamado() {
   }
 
   const { email, titulo, descricao } = dados;
+  const btnEnviar = modalSuporte.querySelector("#btnEnviarSuporte");
+
+  if (btnEnviar) {
+    btnEnviar.disabled = true;
+    btnEnviar.innerHTML = `<span class="loader"></span>`;
+  }
 
   try {
     const response = await createChamado(email, titulo, descricao);
@@ -149,6 +155,11 @@ async function criarChamado() {
       "alerta",
       "Não foi possível enviar o chamado. Tente novamente.",
     );
+  } finally {
+    if (btnEnviar) {
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Enviar chamado";
+    }
   }
 }
 
