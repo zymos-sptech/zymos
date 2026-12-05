@@ -145,7 +145,7 @@ Os arquivos `.yaml` na raiz são coleções do Insomnia. Dá para importar no In
 ## Equipe
 
 - Alexandre Ramos Maciel
-- Einer Sulivan Mamani Choqeutopa
+- Einer Sulivan Mamani Choquetopa
 - Eduardo Rodrigues Lima
 - Elysvandro Reis dos Santos
 - Pedro Ramos Paraiso
